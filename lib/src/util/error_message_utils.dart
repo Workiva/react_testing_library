@@ -18,6 +18,7 @@ library react_testing_library.src.util.error_message_utils;
 import 'dart:html' show Element;
 
 import 'package:js/js.dart' show JS;
+import 'package:js/js_util.dart' as js_util;
 
 import 'package:react_testing_library/src/dom/config/configure.dart' show configure;
 
@@ -40,11 +41,24 @@ T withErrorInterop<T>(T Function() getJsQueryResult) {
   try {
     return getJsQueryResult();
   } catch (e, st) {
-    if (e is JsError && e.name == 'TestingLibraryElementError') {
+    if (_isJsError(e) && js_util.getProperty<Object?>(e as Object, 'name') == 'TestingLibraryElementError') {
       throw TestingLibraryElementError.fromJs(e, st);
     } else {
       rethrow;
     }
+  }
+}
+
+/// Whether [e] is a native JS `Error`.
+///
+/// An `is JsError` check on a `@JS` interop class is not reliable in Dart 3 (it is false for
+/// thrown native errors), so duck-type on the `name` property instead.
+bool _isJsError(Object? e) {
+  if (e == null || e is TestingLibraryElementError) return false;
+  try {
+    return js_util.getProperty<Object?>(e, 'name') is String;
+  } catch (_) {
+    return false;
   }
 }
 
@@ -54,8 +68,8 @@ class TestingLibraryElementError extends Error {
 
   factory TestingLibraryElementError.fromJs(/*JsError*/ dynamic jsError, [StackTrace? jsStackTrace]) {
     StackTrace? stack;
-    if (jsError is JsError) {
-      final jsErrorStack = jsError.stack;
+    if (_isJsError(jsError)) {
+      final jsErrorStack = js_util.getProperty<Object?>(jsError as Object, 'stack') as String?;
       stack = jsStackTrace ?? (jsErrorStack != null ? StackTrace.fromString(jsErrorStack) : null);
     }
     return TestingLibraryElementError(jsError.toString(), stack);
