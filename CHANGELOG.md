@@ -1,6 +1,6 @@
 # React Testing Library Changelog
 
-## Unreleased
+## 3.1.3
 * [#103](https://github.com/Workiva/react_testing_library/pull/103) Upgrade project to Dart 3.13
 
 ## 3.1.3
