@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: [ 2.19.6 ]
+        sdk: [ 3.13.5 ]
     steps:
       - uses: actions/checkout@v3
       - uses: dart-lang/setup-dart@v1
@@ -32,7 +32,7 @@ jobs:
       - id: build-docs
         name: Build Docs
         run: dart pub get && dart doc .
-        if: ${{ matrix.sdk == '2.19.6' }}
+        if: ${{ matrix.sdk == '3.13.5' }}
 
       # Upload the artifact as required by actions/deploy-pages
       - name: Archive Dartdoc Artifact

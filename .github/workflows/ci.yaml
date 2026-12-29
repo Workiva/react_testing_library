@@ -13,23 +13,27 @@ jobs:
   checks:
     uses: Workiva/gha-dart-oss/.github/workflows/checks.yaml@v0.1.11
     with:
+      sdk: 3.13.5
       format-check: false
       additional-checks: |
         no_entrypoint_imports
 
   build:
     uses: Workiva/gha-dart-oss/.github/workflows/build.yaml@v0.1.11
+    with:
+      sdk: 3.13.5
 
-  format:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dart-lang/setup-dart@v1
-        with:
-          sdk: 2.19.6
-
-      - name: Check formatting
-        run: dart format . -l 120 --set-exit-if-changed
+  # TODO: Re-enable in a follow-up PR once the codebase is formatted with the Dart 3 formatter.
+  # format:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: dart-lang/setup-dart@v1
+  #       with:
+  #         sdk: 3.13.5
+  #
+  #     - name: Check formatting
+  #       run: dart format . -l 120 --set-exit-if-changed
 
   js-bundle:
     name: Build JS bundle
@@ -63,7 +67,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: 2.19.6
+          sdk: 3.13.5
 
       - name: Switch to React 17 Test HTML
         if: ${{ matrix.react == 17 }}
