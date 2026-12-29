@@ -41,7 +41,7 @@ T withErrorInterop<T>(T Function() getJsQueryResult) {
   try {
     return getJsQueryResult();
   } catch (e, st) {
-    if (_isJsError(e) && js_util.getProperty<Object?>(e as Object, 'name') == 'TestingLibraryElementError') {
+    if (_isJsError(e) && js_util.getProperty<Object?>(e, 'name') == 'TestingLibraryElementError') {
       throw TestingLibraryElementError.fromJs(e, st);
     } else {
       rethrow;
