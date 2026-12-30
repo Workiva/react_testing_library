@@ -23,17 +23,16 @@ jobs:
     with:
       sdk: 3.13.5
 
-  # TODO: Re-enable in a follow-up PR once the codebase is formatted with the Dart 3 formatter.
-  # format:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: dart-lang/setup-dart@v1
-  #       with:
-  #         sdk: 3.13.5
-  #
-  #     - name: Check formatting
-  #       run: dart format . -l 120 --set-exit-if-changed
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.13.5
+
+      - name: Check formatting
+        run: dart format . -l 120 --set-exit-if-changed
 
   js-bundle:
     name: Build JS bundle

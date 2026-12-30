@@ -32,8 +32,8 @@ external dynamic _act(void Function([dynamic, dynamic, dynamic]) callback);
 /// See React docs: https://react.dev/reference/react/act
 Future<void> act(FutureOr<void> Function() callback) async {
   final callbackReturnValue = callback();
-  final jsCallback =
-      ([_, __, ___]) => callbackReturnValue is Future ? futureToPromise(callbackReturnValue) : callbackReturnValue;
+  final jsCallback = ([_, __, ___]) =>
+      callbackReturnValue is Future ? futureToPromise(callbackReturnValue) : callbackReturnValue;
   final promise = _act(allowInterop(jsCallback)) as Object;
   await promiseToFuture<void>(promise);
 }
@@ -44,15 +44,18 @@ Future<void> act(FutureOr<void> Function() callback) async {
 /// See also:
 /// - [promiseToFuture]
 Promise futureToPromise<T>(Future<T> future) {
-  return Promise(allowInterop((resolve, reject) {
-    future.then((result) => resolve(result), onError: reject);
-  }));
+  return Promise(
+    allowInterop((resolve, reject) {
+      future.then((result) => resolve(result), onError: reject);
+    }),
+  );
 }
 
 @JS()
 abstract class Promise {
   external factory Promise(
-      Function(dynamic Function(dynamic value) resolve, dynamic Function(dynamic error) reject) executor);
+    Function(dynamic Function(dynamic value) resolve, dynamic Function(dynamic error) reject) executor,
+  );
 
   external Promise then(dynamic Function(dynamic value) onFulfilled, [dynamic Function(dynamic error) onRejected]);
 }

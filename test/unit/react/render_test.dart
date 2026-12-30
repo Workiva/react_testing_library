@@ -50,25 +50,25 @@ void main() {
           testAsyncQuery = false,
           renderMultipleElsMatchingQuery,
         }) {
-          final elsForQuerying =
-              elementsForQuerying(scopeName, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery);
-          final els =
-              testAsyncQuery! ? DelayedRenderOf({'childrenToRenderAfterDelay': elsForQuerying}) : elsForQuerying;
+          final elsForQuerying = elementsForQuerying(
+            scopeName,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          );
+          final els = testAsyncQuery!
+              ? DelayedRenderOf({'childrenToRenderAfterDelay': elsForQuerying})
+              : elsForQuerying;
           // TODO: Someday, we should update `renderAndGetQueries` logic when `testAsyncQuery` is true to not rely on legacyRoot. Currently it does not work - most likely due to timing differences.
           return ScopedQueriesTestWrapper(rtl.render(els, legacyRoot: testAsyncQuery));
         });
       });
 
       test('that contains a debug method', () {
-        final view = rtl.render(react.div({}, [
-          react.label({'htmlFor': 'number-input', 'key': 1}),
-          react.input({
-            'id': 'number-input',
-            'type': 'number',
-            'defaultValue': '3',
-            'key': 2,
-          })
-        ]));
+        final view = rtl.render(
+          react.div({}, [
+            react.label({'htmlFor': 'number-input', 'key': 1}),
+            react.input({'id': 'number-input', 'type': 'number', 'defaultValue': '3', 'key': 2}),
+          ]),
+        );
 
         final printCalls = recordPrintCalls(view.debug);
         expect(printCalls, [
@@ -120,9 +120,12 @@ void main() {
             calls.clear();
           });
 
-          rtl.render(react.div({'id': 'root'}, 'oh hai'), onDidTearDown: () {
-            calls.add('autoTearDownCallback');
-          });
+          rtl.render(
+            react.div({'id': 'root'}, 'oh hai'),
+            onDidTearDown: () {
+              calls.add('autoTearDownCallback');
+            },
+          );
         });
 
         group('unless autoTearDown is false', () {
@@ -181,9 +184,7 @@ void main() {
 
     group('prints react warnings', () {
       test('for custom component', () {
-        final printCalls = recordPrintCalls(
-          () => rtl.render(testComponent({'name': '123456789012345678901'})),
-        );
+        final printCalls = recordPrintCalls(() => rtl.render(testComponent({'name': '123456789012345678901'})));
         if (runtimeSupportsPropTypeWarnings()) {
           expect(
             printCalls,
@@ -195,9 +196,7 @@ void main() {
         } else {
           expect(
             printCalls,
-            unorderedEquals([
-              contains('⚠️  Warning: Each child in a list should have a unique "key" prop.'),
-            ]),
+            unorderedEquals([contains('⚠️  Warning: Each child in a list should have a unique "key" prop.')]),
           );
         }
       });
@@ -212,14 +211,10 @@ void main() {
       });
 
       test('for dom elements', () {
-        final printCalls = recordPrintCalls(
-          () => rtl.render(react.input({'value': 'abc'})),
-        );
+        final printCalls = recordPrintCalls(() => rtl.render(react.input({'value': 'abc'})));
         expect(
           printCalls,
-          equals([
-            contains('⚠️  Warning: You provided a `value` prop to a form field without an `onChange` handler.'),
-          ]),
+          equals([contains('⚠️  Warning: You provided a `value` prop to a form field without an `onChange` handler.')]),
         );
       });
     });
@@ -233,9 +228,7 @@ void main() {
         }, onPrint: printCalls.add);
       }, throwsA(isA<ExceptionForTesting>()));
 
-      expect(printCalls, [
-        contains('⚠️  Warning: The above error occurred in one of your React components:'),
-      ]);
+      expect(printCalls, [contains('⚠️  Warning: The above error occurred in one of your React components:')]);
     });
   });
 }
@@ -260,14 +253,14 @@ final PortalComponent = react.registerComponent2(() => _PortalComponent());
 class _TestComponent extends react.Component2 {
   @override
   Map<String, react.PropValidator<Map>> get propTypes => {
-        'name': (props, info) {
-          final propValue = props[info.propName] as String;
-          if (propValue.length > 20) {
-            return ArgumentError('($propValue) is too long. $propValue has a max length of 20 characters.');
-          }
-          return null;
-        },
-      };
+    'name': (props, info) {
+      final propValue = props[info.propName] as String;
+      if (propValue.length > 20) {
+        return ArgumentError('($propValue) is too long. $propValue has a max length of 20 characters.');
+      }
+      return null;
+    },
+  };
 
   @override
   dynamic render() {

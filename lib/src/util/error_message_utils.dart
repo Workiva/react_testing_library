@@ -25,11 +25,14 @@ import 'package:react_testing_library/src/dom/config/configure.dart' show config
 /// Builds and configures react-testing-library to use a custom value for `JsConfig.getElementError`
 /// if any queries fail in the current test.
 void setEphemeralElementErrorMessage(
-    Object? Function(Object? originalMessage, Element container) customErrorMessageBuilder,
-    {StackTrace? jsStackTrace}) {
+  Object? Function(Object? originalMessage, Element container) customErrorMessageBuilder, {
+  StackTrace? jsStackTrace,
+}) {
   TestingLibraryElementError buildCustomDartGetElementError(Object? originalMessage, Element container) {
     return TestingLibraryElementError.fromJs(
-        buildJsGetElementError(customErrorMessageBuilder(originalMessage, container), container), jsStackTrace);
+      buildJsGetElementError(customErrorMessageBuilder(originalMessage, container), container),
+      jsStackTrace,
+    );
   }
 
   configure(getElementError: buildCustomDartGetElementError);
@@ -79,7 +82,8 @@ class TestingLibraryElementError extends Error {
   final StackTrace? jsStackTrace;
 
   @override
-  String toString() => '$message\n\n'
+  String toString() =>
+      '$message\n\n'
       '------------------------------\n'
       'Query Failure Stack Trace:\n'
       '$jsStackTrace\n'

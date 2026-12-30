@@ -97,14 +97,13 @@ mixin ByTextQueries on IQueries {
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
     /*String|bool*/ dynamic ignore = 'script',
-  }) =>
-      withErrorInterop(
-        () => _jsGetByText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
+    ) as E,
+  );
 
   /// Returns a list of elements with the given [text] content, defaulting to an [exact] match.
   ///
@@ -134,14 +133,13 @@ mixin ByTextQueries on IQueries {
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
     /*String|bool*/ dynamic ignore = 'script',
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single element with the given [text] content, defaulting to an [exact] match.
   ///
@@ -171,12 +169,11 @@ mixin ByTextQueries on IQueries {
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
     /*String|bool*/ dynamic ignore = 'script',
-  }) =>
-      _jsQueryByText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
-      ) as E?;
+  }) => _jsQueryByText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
+  ) as E?;
 
   /// Returns a list of elements with the given [text] content, defaulting to an [exact] match.
   ///
@@ -206,12 +203,11 @@ mixin ByTextQueries on IQueries {
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
     /*String|bool*/ dynamic ignore = 'script',
-  }) =>
-      _jsQueryAllByText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single element value with the given [text] content, defaulting to an [exact] match after
   /// waiting 1000ms (or the provided [timeout] duration).
@@ -259,13 +255,7 @@ mixin ByTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByText` instead of an
     // interop like `_jsFindByText` to give consumers better async stack traces.
     return waitFor(
-      () => getByText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        ignore: ignore,
-      ),
+      () => getByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -320,13 +310,7 @@ mixin ByTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByText` instead of an
     // interop like `_jsFindAllByText` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        ignore: ignore,
-      ),
+      () => getAllByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -337,28 +321,20 @@ mixin ByTextQueries on IQueries {
 }
 
 @JS('rtl.getByText')
-external Element _jsGetByText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.getAllByText')
-external List< /*Element*/ dynamic> _jsGetAllByText(
+external List</*Element*/ dynamic> _jsGetAllByText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByText')
-external Element? _jsQueryByText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByText')
-external List< /*Element*/ dynamic> _jsQueryAllByText(
+external List</*Element*/ dynamic> _jsQueryAllByText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,

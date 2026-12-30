@@ -32,12 +32,7 @@ void main() {
       setUp(() {
         final elementToRender = react.div({}, [
           react.input({}),
-          react.div({
-            defaultTestIdKey: 'container'
-          }, [
-            react.input({}),
-            react.input({}),
-          ]),
+          react.div({defaultTestIdKey: 'container'}, [react.input({}), react.input({})]),
         ]);
 
         view = rtl.render(elementToRender);
@@ -93,10 +88,6 @@ void main() {
       });
     });
 
-    testEventHandlerErrors(
-      ['onFocus'],
-      (_) => UserEvent.tab(),
-      react.input,
-    );
+    testEventHandlerErrors(['onFocus'], (_) => UserEvent.tab(), react.input);
   });
 }

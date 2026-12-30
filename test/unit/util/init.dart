@@ -33,10 +33,7 @@ void initConfigForInternalTesting([Function()? additionalSetup]) {
 
   setUp(() {
     additionalSetup?.call();
-    rtl.configure(
-      throwSuggestions: false,
-      asyncUtilTimeout: asyncQueryTimeout.inMilliseconds,
-    );
+    rtl.configure(throwSuggestions: false, asyncUtilTimeout: asyncQueryTimeout.inMilliseconds);
     expect(document.body!.children, isEmpty);
   });
 }

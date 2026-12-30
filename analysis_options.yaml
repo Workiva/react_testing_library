@@ -7,3 +7,6 @@ analyzer:
     must_call_super: error
   strong-mode:
     implicit-casts: false
+
+formatter:
+  page_width: 120

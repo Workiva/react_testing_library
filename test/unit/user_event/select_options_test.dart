@@ -32,17 +32,22 @@ void main() {
         setUp(() {
           calls = [];
 
-          view = rtl.render(react.select({
-            'id': 'root',
-            'onClick': (event) {
-              calls.add((event as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
-            },
-            'multiple': isMultiSelect,
-          }, [
-            react.option({'value': '1'}, 'A'),
-            react.option({'value': '2'}, 'B'),
-            react.option({'value': '3'}, 'C'),
-          ]));
+          view = rtl.render(
+            react.select(
+              {
+                'id': 'root',
+                'onClick': (event) {
+                  calls.add((event as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
+                },
+                'multiple': isMultiSelect,
+              },
+              [
+                react.option({'value': '1'}, 'A'),
+                react.option({'value': '2'}, 'B'),
+                react.option({'value': '3'}, 'C'),
+              ],
+            ),
+          );
 
           select = view.getByRole(isMultiSelect ? 'listbox' : 'combobox');
 
@@ -56,9 +61,7 @@ void main() {
           expect((view.getByText('C') as OptionElement).selected, isFalse);
         });
 
-        void _verifySelectEvent({
-          bool hasClickInit = false,
-        }) {
+        void _verifySelectEvent({bool hasClickInit = false}) {
           expect((view.getByText('A') as OptionElement).selected, isMultiSelect);
           expect((view.getByText('B') as OptionElement).selected, isFalse);
           expect((view.getByText('C') as OptionElement).selected, isTrue);
@@ -84,28 +87,29 @@ void main() {
         });
 
         test('clickInit', () {
-          UserEvent.selectOptions(
-            select,
-            isMultiSelect ? ['1', '3'] : ['3'],
-            clickInit: {'shiftKey': true},
-          );
+          UserEvent.selectOptions(select, isMultiSelect ? ['1', '3'] : ['3'], clickInit: {'shiftKey': true});
           _verifySelectEvent(hasClickInit: true);
         });
 
         test('skipPointerEventsCheck', () {
           var wasClicked = false;
-          view.rerender(react.select({
-            'style': {'pointer-events': 'none'},
-            'id': 'root',
-            'onClick': (event) {
-              wasClicked = true;
-            },
-            'multiple': isMultiSelect,
-          }, [
-            react.option({'value': '1'}, 'A'),
-            react.option({'value': '2'}, 'B'),
-            react.option({'value': '3'}, 'C'),
-          ]));
+          view.rerender(
+            react.select(
+              {
+                'style': {'pointer-events': 'none'},
+                'id': 'root',
+                'onClick': (event) {
+                  wasClicked = true;
+                },
+                'multiple': isMultiSelect,
+              },
+              [
+                react.option({'value': '1'}, 'A'),
+                react.option({'value': '2'}, 'B'),
+                react.option({'value': '3'}, 'C'),
+              ],
+            ),
+          );
 
           UserEvent.selectOptions(select, isMultiSelect ? ['1', '3'] : ['3'], skipPointerEventsCheck: true);
 
@@ -139,18 +143,23 @@ void main() {
       setUp(() {
         calls = [];
 
-        view = rtl.render(react.select({
-          'id': 'root',
-          'onClick': (event) {
-            calls.add((event as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
-          },
-          'multiple': true,
-          'defaultValue': ['1', '2', '3'],
-        }, [
-          react.option({'value': '1'}, 'A'),
-          react.option({'value': '2'}, 'B'),
-          react.option({'value': '3'}, 'C'),
-        ]));
+        view = rtl.render(
+          react.select(
+            {
+              'id': 'root',
+              'onClick': (event) {
+                calls.add((event as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
+              },
+              'multiple': true,
+              'defaultValue': ['1', '2', '3'],
+            },
+            [
+              react.option({'value': '1'}, 'A'),
+              react.option({'value': '2'}, 'B'),
+              react.option({'value': '3'}, 'C'),
+            ],
+          ),
+        );
 
         select = view.getByRole('listbox');
 
@@ -160,9 +169,7 @@ void main() {
         expect((view.getByText('C') as OptionElement).selected, isTrue);
       });
 
-      void _verifyDeselectEvent({
-        bool hasClickInit = false,
-      }) {
+      void _verifyDeselectEvent({bool hasClickInit = false}) {
         expect((view.getByText('A') as OptionElement).selected, isFalse);
         expect((view.getByText('B') as OptionElement).selected, isTrue);
         expect((view.getByText('C') as OptionElement).selected, isFalse);
@@ -180,43 +187,37 @@ void main() {
       });
 
       test('listing elements', () {
-        UserEvent.deselectOptions(
-          select,
-          [view.getByText('A'), view.getByText('C')],
-        );
+        UserEvent.deselectOptions(select, [view.getByText('A'), view.getByText('C')]);
         _verifyDeselectEvent();
       });
 
       test('clickInit', () {
-        UserEvent.deselectOptions(
-          select,
-          ['1', '3'],
-          clickInit: {'shiftKey': true},
-        );
+        UserEvent.deselectOptions(select, ['1', '3'], clickInit: {'shiftKey': true});
         _verifyDeselectEvent(hasClickInit: true);
       });
 
       test('skipPointerEventsCheck', () {
         var wasClicked = false;
-        view.rerender(react.select({
-          'style': {'pointer-events': 'none'},
-          'id': 'root',
-          'onClick': (event) {
-            wasClicked = true;
-          },
-          'multiple': true,
-          'defaultValue': ['1', '2', '3'],
-        }, [
-          react.option({'value': '1'}, 'A'),
-          react.option({'value': '2'}, 'B'),
-          react.option({'value': '3'}, 'C'),
-        ]));
-
-        UserEvent.deselectOptions(
-          select,
-          [view.getByText('A'), view.getByText('C')],
-          skipPointerEventsCheck: true,
+        view.rerender(
+          react.select(
+            {
+              'style': {'pointer-events': 'none'},
+              'id': 'root',
+              'onClick': (event) {
+                wasClicked = true;
+              },
+              'multiple': true,
+              'defaultValue': ['1', '2', '3'],
+            },
+            [
+              react.option({'value': '1'}, 'A'),
+              react.option({'value': '2'}, 'B'),
+              react.option({'value': '3'}, 'C'),
+            ],
+          ),
         );
+
+        UserEvent.deselectOptions(select, [view.getByText('A'), view.getByText('C')], skipPointerEventsCheck: true);
 
         expect(wasClicked, isTrue);
       });
@@ -232,7 +233,7 @@ void main() {
         ],
         additionalProps: {
           'multiple': true,
-          'defaultValue': ['1', '2', '3']
+          'defaultValue': ['1', '2', '3'],
         },
       );
     });

@@ -25,9 +25,11 @@ import 'package:react_testing_library/src/dom/matches/types.dart';
 ///
 /// > See: <https://testing-library.com/docs/queries/about#normalization>
 NormalizerFn Function([NormalizerOptions?]) getDefaultNormalizer([NormalizerOptions? options]) {
-  return _jsGetDefaultNormalizer(NormalizerOptions()
-    ..trim = options?.trim ?? true
-    ..collapseWhitespace = options?.collapseWhitespace ?? true);
+  return _jsGetDefaultNormalizer(
+    NormalizerOptions()
+      ..trim = options?.trim ?? true
+      ..collapseWhitespace = options?.collapseWhitespace ?? true,
+  );
 }
 
 @JS('rtl.getDefaultNormalizer')

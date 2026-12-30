@@ -94,12 +94,12 @@ class _HasDescription extends CustomMatcher with ElementTextContentMatcherMixin 
   final bool normalizeWhitespace;
 
   _HasDescription(dynamic expectedDescription, {this.normalizeWhitespace = true})
-      : expectedDescription = ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedDescription),
-        super(
-          'An HTML Element that is described by HTML Element(s) that have description value of',
-          'description',
-          ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedDescription),
-        );
+    : expectedDescription = ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedDescription),
+      super(
+        'An HTML Element that is described by HTML Element(s) that have description value of',
+        'description',
+        ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedDescription),
+      );
 
   @override
   dynamic featureValueOf(dynamic item) {
@@ -107,8 +107,10 @@ class _HasDescription extends CustomMatcher with ElementTextContentMatcherMixin 
 
     if (elementsWithDescriptions.isEmpty) return null;
     return elementsWithDescriptions
-        .map((el) =>
-            ElementTextContentMatcherMixin.getNormalizedTextContentOf(el, normalizeWhitespace: normalizeWhitespace))
+        .map(
+          (el) =>
+              ElementTextContentMatcherMixin.getNormalizedTextContentOf(el, normalizeWhitespace: normalizeWhitespace),
+        )
         .join(' ');
   }
 
@@ -119,10 +121,11 @@ class _HasDescription extends CustomMatcher with ElementTextContentMatcherMixin 
     } else if (_idsOfElementsThatDescribe(item) == null) {
       return mismatchDescription..add('does not have an aria-describedby attribute.');
     } else if (_elementsThatDescribe(item).isEmpty) {
-      return mismatchDescription
-        ..add('has an aria-described by attribute value '
-            'of "${item.getAttribute('aria-describedby')}", which does not match the id attribute of '
-            'any Element in the DOM.');
+      return mismatchDescription..add(
+        'has an aria-described by attribute value '
+        'of "${item.getAttribute('aria-describedby')}", which does not match the id attribute of '
+        'any Element in the DOM.',
+      );
     }
 
     return super.describeMismatch(item, mismatchDescription, matchState, verbose);

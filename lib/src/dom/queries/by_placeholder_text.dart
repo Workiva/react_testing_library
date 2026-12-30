@@ -89,14 +89,13 @@ mixin ByPlaceholderTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByPlaceholderText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByPlaceholderText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ) as E,
+  );
 
   /// Returns a list of elements with the given [text] as the value of the `placeholder` attribute,
   /// defaulting to an [exact] match.
@@ -123,14 +122,13 @@ mixin ByPlaceholderTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByPlaceholderText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByPlaceholderText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single element with the given [text] as the value of the `placeholder` attribute,
   /// defaulting to an [exact] match.
@@ -157,12 +155,11 @@ mixin ByPlaceholderTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryByPlaceholderText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ) as E?;
+  }) => _jsQueryByPlaceholderText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ) as E?;
 
   /// Returns a list of elements with the given [text] as the value of the `placeholder` attribute,
   /// defaulting to an [exact] match.
@@ -189,12 +186,11 @@ mixin ByPlaceholderTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryAllByPlaceholderText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByPlaceholderText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single element value with the given [text] as the value of the `placeholder` attribute,
   /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -238,11 +234,7 @@ mixin ByPlaceholderTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByPlaceholderText` instead of an
     // interop like `_jsFindByPlaceholderText` to give consumers better async stack traces.
     return waitFor(
-      () => getByPlaceholderText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getByPlaceholderText<E>(text, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -293,11 +285,7 @@ mixin ByPlaceholderTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByPlaceholderText` instead of an
     // interop like `_jsFindAllByPlaceholderText` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByPlaceholderText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getAllByPlaceholderText<E>(text, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -308,28 +296,20 @@ mixin ByPlaceholderTextQueries on IQueries {
 }
 
 @JS('rtl.getByPlaceholderText')
-external Element _jsGetByPlaceholderText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByPlaceholderText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.getAllByPlaceholderText')
-external List< /*Element*/ dynamic> _jsGetAllByPlaceholderText(
+external List</*Element*/ dynamic> _jsGetAllByPlaceholderText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByPlaceholderText')
-external Element? _jsQueryByPlaceholderText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByPlaceholderText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByPlaceholderText')
-external List< /*Element*/ dynamic> _jsQueryAllByPlaceholderText(
+external List</*Element*/ dynamic> _jsQueryAllByPlaceholderText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,

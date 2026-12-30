@@ -77,10 +77,7 @@ import '../user_event/user_event.dart';
 bool fireEvent(Element element, Event event) => eventHandlerErrorCatcher(() => _fireEvent(element, event));
 
 @JS('rtl.fireEvent')
-external bool _fireEvent(
-  Element element,
-  Event event,
-);
+external bool _fireEvent(Element element, Event event);
 
 @JS('rtl.fireEventObj')
 external JsMap get _fireEventObj;

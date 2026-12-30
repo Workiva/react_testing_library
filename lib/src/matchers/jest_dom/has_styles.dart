@@ -77,8 +77,8 @@ class _HasStyles extends CustomMatcher {
   final Map<String, dynamic> _expectedStyles;
 
   _HasStyles(Map<String, dynamic> expectedStyles)
-      : _expectedStyles = _normalizeMapValues(expectedStyles),
-        super('A element with styles', 'styles', _normalizeMapValues(expectedStyles));
+    : _expectedStyles = _normalizeMapValues(expectedStyles),
+      super('A element with styles', 'styles', _normalizeMapValues(expectedStyles));
 
   @override
   dynamic featureValueOf(dynamic item) {
@@ -89,11 +89,15 @@ class _HasStyles extends CustomMatcher {
 
     final allComputedStyles = element.getComputedStyle();
     final stylesToCompare = <String, dynamic>{};
-    final invalidPropertyNames =
-        _expectedStyles.keys.where((propertyName) => !allComputedStyles.supportsProperty(propertyName));
+    final invalidPropertyNames = _expectedStyles.keys.where(
+      (propertyName) => !allComputedStyles.supportsProperty(propertyName),
+    );
     if (invalidPropertyNames.isNotEmpty) {
-      throw ArgumentError.value(invalidPropertyNames, 'style',
-          'One or more property names is not supported by the browser you are testing in.');
+      throw ArgumentError.value(
+        invalidPropertyNames,
+        'style',
+        'One or more property names is not supported by the browser you are testing in.',
+      );
     }
     for (final stylePropertyToCheck in _expectedStyles.keys) {
       final actualValue = allComputedStyles.getPropertyValue(stylePropertyToCheck);
@@ -112,8 +116,9 @@ class _HasStyles extends CustomMatcher {
   }
 
   static Map<String, dynamic> _normalizeMapValues(Map<String, dynamic> styleMap) {
-    return styleMap
-        .map((propertyName, value) => MapEntry(_camelToDashCase(propertyName), normalizeValue(propertyName, value)));
+    return styleMap.map(
+      (propertyName, value) => MapEntry(_camelToDashCase(propertyName), normalizeValue(propertyName, value)),
+    );
   }
 
   /// Perform various normalization tasks on the provided [value].
@@ -126,11 +131,14 @@ class _HasStyles extends CustomMatcher {
       normalizedValue = normalizeColorValue(normalizedValue);
     }
 
-    normalizedValue = normalizedValue.toString().replaceAllMapped(RegExp(r',(\S)'), (match) {
-      return ', ${match.group(1)}';
-    }).replaceAllMapped(RegExp(r'(?<=\D)0(\.\d)'), (match) {
-      return match.group(1)!;
-    });
+    normalizedValue = normalizedValue
+        .toString()
+        .replaceAllMapped(RegExp(r',(\S)'), (match) {
+          return ', ${match.group(1)}';
+        })
+        .replaceAllMapped(RegExp(r'(?<=\D)0(\.\d)'), (match) {
+          return match.group(1)!;
+        });
 
     if (normalizedValue is String) {
       normalizedValue = num.tryParse(normalizedValue) ?? normalizedValue;

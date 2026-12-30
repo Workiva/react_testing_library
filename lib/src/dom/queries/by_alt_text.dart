@@ -93,14 +93,13 @@ mixin ByAltTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByAltText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByAltText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ) as E,
+  );
 
   /// Returns a list of [ImageElement]s, [InputElement]s and/or [AreaElement]s  with the given [text] as the value of
   /// the `alt` attribute, defaulting to an [exact] match.
@@ -127,14 +126,13 @@ mixin ByAltTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByAltText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByAltText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single [ImageElement], [InputElement] or [AreaElement] with the given [text] as the value of
   /// the `alt` attribute, defaulting to an [exact] match.
@@ -161,12 +159,11 @@ mixin ByAltTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryByAltText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ) as E?;
+  }) => _jsQueryByAltText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ) as E?;
 
   /// Returns a list of [ImageElement]s, [InputElement]s and/or [AreaElement]s  with the given [text] as the value of
   /// the `alt` attribute, defaulting to an [exact] match.
@@ -193,12 +190,11 @@ mixin ByAltTextQueries on IQueries {
     /*TextMatch*/ dynamic text, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryAllByAltText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByAltText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single [ImageElement], [InputElement] or [AreaElement] value with the given [text]
   /// as the value of the `alt` attribute, defaulting to an [exact] match after waiting `1000ms`
@@ -243,11 +239,7 @@ mixin ByAltTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByAltText` instead of an
     // interop like `_jsFindByAltText` to give consumers better async stack traces.
     return waitFor(
-      () => getByAltText(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getByAltText(text, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -299,11 +291,7 @@ mixin ByAltTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByAltText` instead of an
     // interop like `_jsFindAllByAltText` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByAltText(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getAllByAltText(text, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -314,28 +302,20 @@ mixin ByAltTextQueries on IQueries {
 }
 
 @JS('rtl.getByAltText')
-external Element _jsGetByAltText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByAltText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.getAllByAltText')
-external List< /*Element*/ dynamic> _jsGetAllByAltText(
+external List</*Element*/ dynamic> _jsGetAllByAltText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByAltText')
-external Element? _jsQueryByAltText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByAltText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByAltText')
-external List< /*Element*/ dynamic> _jsQueryAllByAltText(
+external List</*Element*/ dynamic> _jsQueryAllByAltText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,

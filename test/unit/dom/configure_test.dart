@@ -34,9 +34,13 @@ void main() {
       });
 
       test('with the expected testIdAttribute value', () {
-        expect(rtl.getConfig().testIdAttribute, defaultTestIdKey,
-            reason: 'The value of Config.testIdAttribute should default to what we use in the OverReact ecosystem, '
-                'rather than the `data-testid` value that the JS testing-library uses by default.');
+        expect(
+          rtl.getConfig().testIdAttribute,
+          defaultTestIdKey,
+          reason:
+              'The value of Config.testIdAttribute should default to what we use in the OverReact ecosystem, '
+              'rather than the `data-testid` value that the JS testing-library uses by default.',
+        );
       });
     });
   });
@@ -45,16 +49,17 @@ void main() {
     test('updates the underlying JS config object as expected', () {
       final initialConfig = rtl.getConfig();
       rtl.configure(
-          testIdAttribute: 'not-$defaultTestIdKey',
-          asyncUtilTimeout: initialConfig.asyncUtilTimeout + 100,
-          computedStyleSupportsPseudoElements: !initialConfig.computedStyleSupportsPseudoElements,
-          defaultHidden: !initialConfig.defaultHidden,
-          showOriginalStackTrace: !initialConfig.showOriginalStackTrace,
-          throwSuggestions: !initialConfig.throwSuggestions,
-          getElementError: (message, container) {
-            final customMessage = [message, 'something custom'].join('\n\n');
-            return TestingLibraryElementError(customMessage);
-          });
+        testIdAttribute: 'not-$defaultTestIdKey',
+        asyncUtilTimeout: initialConfig.asyncUtilTimeout + 100,
+        computedStyleSupportsPseudoElements: !initialConfig.computedStyleSupportsPseudoElements,
+        defaultHidden: !initialConfig.defaultHidden,
+        showOriginalStackTrace: !initialConfig.showOriginalStackTrace,
+        throwSuggestions: !initialConfig.throwSuggestions,
+        getElementError: (message, container) {
+          final customMessage = [message, 'something custom'].join('\n\n');
+          return TestingLibraryElementError(customMessage);
+        },
+      );
 
       final newConfig = rtl.getConfig();
       expect(newConfig.testIdAttribute, 'not-$defaultTestIdKey');
@@ -64,12 +69,15 @@ void main() {
       expect(newConfig.showOriginalStackTrace, !initialConfig.showOriginalStackTrace);
       expect(newConfig.throwSuggestions, !initialConfig.throwSuggestions);
       expect(
-          () => rtl.screen.getByText('does-not-exist'),
-          throwsA(allOf(
+        () => rtl.screen.getByText('does-not-exist'),
+        throwsA(
+          allOf(
             isA<TestingLibraryElementError>(),
             hasToStringValue(contains('something custom')),
             hasToStringValue(contains('</body>')),
-          )));
+          ),
+        ),
+      );
 
       // Set things back to the initial value
       jsConfigure(initialConfig);

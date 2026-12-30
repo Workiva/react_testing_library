@@ -52,14 +52,7 @@ import 'package:js/js.dart';
 /// > **At this time, formatting plugins and syntax highlighting are not supported.**
 ///
 /// See the [JS `prettyDOM` docs](https://testing-library.com/docs/dom-testing-library/api-debugging/#prettydom) for more details and examples.
-String prettyDOM(
-  Node? node, {
-  int? maxLength,
-  int? indent,
-  int? maxDepth,
-  bool? min,
-  bool Function(Node)? filterNode,
-}) {
+String prettyDOM(Node? node, {int? maxLength, int? indent, int? maxDepth, bool? min, bool Function(Node)? filterNode}) {
   final options = PrettyDomOptions();
   if (indent != null) options.indent = indent;
   if (maxDepth != null) options.maxDepth = maxDepth;
@@ -75,11 +68,7 @@ String prettyDOM(
 }
 
 @JS('rtl.prettyDOM')
-external String _jsPrettyDOM([
-  Node? dom,
-  int? maxLength,
-  PrettyDomOptions? options,
-]);
+external String _jsPrettyDOM([Node? dom, int? maxLength, PrettyDomOptions? options]);
 
 /// A subset of <https://github.com/facebook/jest/tree/master/packages/pretty-format#usage-with-options>
 /// that make sense given that [prettyDOM] is intended to format HTML output only.

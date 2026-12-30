@@ -151,13 +151,13 @@ Matcher excludesClasses(dynamic classes) => _ElementClassNameMatcher(_ClassNameM
 /// Match a list of class names on a component.
 class _ClassNameMatcher extends Matcher {
   _ClassNameMatcher.expected(_expectedClasses, {this.allowExtraneous = true})
-      : expectedClasses = getClassIterable(_expectedClasses).toSet(),
-        unexpectedClasses = {};
+    : expectedClasses = getClassIterable(_expectedClasses).toSet(),
+      unexpectedClasses = {};
 
   _ClassNameMatcher.unexpected(_unexpectedClasses)
-      : unexpectedClasses = getClassIterable(_unexpectedClasses).toSet(),
-        allowExtraneous = true,
-        expectedClasses = {};
+    : unexpectedClasses = getClassIterable(_unexpectedClasses).toSet(),
+      allowExtraneous = true,
+      expectedClasses = {};
 
   // Class names that are expected
   final Set expectedClasses;
@@ -202,8 +202,11 @@ class _ClassNameMatcher extends Matcher {
     final expectedClassList = expectedClasses.toList();
     final extraneousClasses = actualClasses.where((className) => !expectedClassList.remove(className)).toList();
 
-    matchState.addAll(
-        {'missingClasses': missingClasses, 'unwantedClasses': unwantedClasses, 'extraneousClasses': extraneousClasses});
+    matchState.addAll({
+      'missingClasses': missingClasses,
+      'unwantedClasses': unwantedClasses,
+      'extraneousClasses': extraneousClasses,
+    });
 
     if (allowExtraneous) {
       return missingClasses.isEmpty && unwantedClasses.isEmpty;
@@ -238,7 +241,8 @@ class _ClassNameMatcher extends Matcher {
 
     if (missingClasses == null || unwantedClasses == null || extraneousClasses == null) {
       throw ArgumentError(
-          '`matchState` should have the following keys: "missingClasses", "unwantedClasses", "extraneousClasses"');
+        '`matchState` should have the following keys: "missingClasses", "unwantedClasses", "extraneousClasses"',
+      );
     }
 
     final descriptionParts = <String>[];

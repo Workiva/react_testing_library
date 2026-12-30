@@ -122,11 +122,7 @@ abstract class UserEvent {
       'skipPointerEventsCheck': skipPointerEventsCheck,
     };
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'click')(
-        element,
-        _jsifyEventData(eventInit),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'click')(element, _jsifyEventData(eventInit), jsifyAndAllowInterop(options));
     });
   }
 
@@ -200,21 +196,11 @@ abstract class UserEvent {
   /// {@macro RenderSupportsReactAndOverReactCallout}
   ///
   /// {@category UserActions}
-  static void dblClick(
-    Element element, {
-    Map eventInit = const {},
-    bool skipPointerEventsCheck = false,
-  }) {
-    final options = {
-      'skipPointerEventsCheck': skipPointerEventsCheck,
-    };
+  static void dblClick(Element element, {Map eventInit = const {}, bool skipPointerEventsCheck = false}) {
+    final options = {'skipPointerEventsCheck': skipPointerEventsCheck};
 
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'dblClick')(
-        element,
-        _jsifyEventData(eventInit),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'dblClick')(element, _jsifyEventData(eventInit), jsifyAndAllowInterop(options));
     });
   }
 
@@ -322,11 +308,7 @@ abstract class UserEvent {
       if (initialSelectionEnd != null) 'initialSelectionEnd': initialSelectionEnd,
     };
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'type')(
-        element,
-        text,
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'type')(element, text, jsifyAndAllowInterop(options));
     });
   }
 
@@ -440,12 +422,14 @@ abstract class UserEvent {
     };
 
     await eventHandlerErrorCatcher(() async {
-      await promiseToFuture(getProperty(_userEvent, 'type')(
-        element,
-        text,
-        jsifyAndAllowInterop(options),
-        // Cast return type of JS function to be compatible with `promiseToFuture`.
-      ) as Object);
+      await promiseToFuture(
+        getProperty(_userEvent, 'type')(
+          element,
+          text,
+          jsifyAndAllowInterop(options),
+          // Cast return type of JS function to be compatible with `promiseToFuture`.
+        ) as Object,
+      );
     });
   }
 
@@ -535,10 +519,7 @@ abstract class UserEvent {
       if (keyboardMap != null) 'keyboardMap': keyboardMap,
     };
     return eventHandlerErrorCatcher(() {
-      return getProperty(_userEvent, 'keyboard')(
-        text,
-        jsifyAndAllowInterop(options),
-      ) as KeyboardState;
+      return getProperty(_userEvent, 'keyboard')(text, jsifyAndAllowInterop(options)) as KeyboardState;
     });
   }
 
@@ -633,11 +614,13 @@ abstract class UserEvent {
       if (keyboardMap != null) 'keyboardMap': keyboardMap,
     };
     return eventHandlerErrorCatcher(() {
-      return promiseToFuture(getProperty(_userEvent, 'keyboard')(
-        text,
-        jsifyAndAllowInterop(options),
-        // Cast return type of JS function to be compatible with `promiseToFuture`.
-      ) as Object);
+      return promiseToFuture(
+        getProperty(_userEvent, 'keyboard')(
+          text,
+          jsifyAndAllowInterop(options),
+          // Cast return type of JS function to be compatible with `promiseToFuture`.
+        ) as Object,
+      );
     });
   }
 
@@ -759,18 +742,10 @@ abstract class UserEvent {
     Map changeInit = const {},
     bool applyAccept = false,
   }) {
-    final init = {
-      'clickInit': _jsifyEventData(clickInit),
-      'changeInit': _jsifyEventData(changeInit),
-    };
+    final init = {'clickInit': _jsifyEventData(clickInit), 'changeInit': _jsifyEventData(changeInit)};
     final options = {'applyAccept': applyAccept};
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'upload')(
-        element,
-        files,
-        _jsifyEventData(init),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'upload')(element, files, _jsifyEventData(init), jsifyAndAllowInterop(options));
     });
 
     // Convert the `element.files` because the JS `upload` sets it equal to a
@@ -920,9 +895,7 @@ abstract class UserEvent {
     Map clickInit = const {},
     bool skipPointerEventsCheck = false,
   }) {
-    final options = {
-      'skipPointerEventsCheck': skipPointerEventsCheck,
-    };
+    final options = {'skipPointerEventsCheck': skipPointerEventsCheck};
 
     eventHandlerErrorCatcher(() {
       getProperty(_userEvent, 'selectOptions')(
@@ -1023,9 +996,7 @@ abstract class UserEvent {
     Map clickInit = const {},
     bool skipPointerEventsCheck = false,
   }) {
-    final options = {
-      'skipPointerEventsCheck': skipPointerEventsCheck,
-    };
+    final options = {'skipPointerEventsCheck': skipPointerEventsCheck};
 
     eventHandlerErrorCatcher(() {
       getProperty(_userEvent, 'deselectOptions')(
@@ -1129,14 +1100,9 @@ abstract class UserEvent {
   ///
   /// {@category UserActions}
   static void tab({bool shift = false, Element? focusTrap}) {
-    final options = {
-      'shift': shift,
-      if (focusTrap != null) 'focusTrap': focusTrap,
-    };
+    final options = {'shift': shift, if (focusTrap != null) 'focusTrap': focusTrap};
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'tab')(
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'tab')(jsifyAndAllowInterop(options));
     });
   }
 
@@ -1217,21 +1183,11 @@ abstract class UserEvent {
   /// {@macro RenderSupportsReactAndOverReactCallout}
   ///
   /// {@category UserActions}
-  static void hover(
-    Element element, {
-    Map eventInit = const {},
-    bool skipPointerEventsCheck = false,
-  }) {
-    final options = {
-      'skipPointerEventsCheck': skipPointerEventsCheck,
-    };
+  static void hover(Element element, {Map eventInit = const {}, bool skipPointerEventsCheck = false}) {
+    final options = {'skipPointerEventsCheck': skipPointerEventsCheck};
 
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'hover')(
-        element,
-        _jsifyEventData(eventInit),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'hover')(element, _jsifyEventData(eventInit), jsifyAndAllowInterop(options));
     });
   }
 
@@ -1318,21 +1274,11 @@ abstract class UserEvent {
   /// {@macro RenderSupportsReactAndOverReactCallout}
   ///
   /// {@category UserActions}
-  static void unhover(
-    Element element, {
-    Map eventInit = const {},
-    bool skipPointerEventsCheck = false,
-  }) {
-    final options = {
-      'skipPointerEventsCheck': skipPointerEventsCheck,
-    };
+  static void unhover(Element element, {Map eventInit = const {}, bool skipPointerEventsCheck = false}) {
+    final options = {'skipPointerEventsCheck': skipPointerEventsCheck};
 
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'unhover')(
-        element,
-        _jsifyEventData(eventInit),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'unhover')(element, _jsifyEventData(eventInit), jsifyAndAllowInterop(options));
     });
   }
 
@@ -1412,12 +1358,7 @@ abstract class UserEvent {
       if (initialSelectionEnd != null) 'initialSelectionEnd': initialSelectionEnd,
     };
     eventHandlerErrorCatcher(() {
-      getProperty(_userEvent, 'paste')(
-        element,
-        text,
-        _jsifyEventData(eventInit),
-        jsifyAndAllowInterop(options),
-      );
+      getProperty(_userEvent, 'paste')(element, text, _jsifyEventData(eventInit), jsifyAndAllowInterop(options));
     });
   }
 }

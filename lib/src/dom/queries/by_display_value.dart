@@ -119,14 +119,13 @@ mixin ByDisplayValueQueries on IQueries {
     /*TextMatch*/ dynamic value, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByDisplayValue(
-          getContainerForScope(),
-          TextMatch.toJs(value),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByDisplayValue(
+      getContainerForScope(),
+      TextMatch.toJs(value),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ) as E,
+  );
 
   /// Returns a list of [InputElement]s, [TextAreaElement]s or [SelectElement]s that have the matching [value] displayed,
   /// defaulting to an [exact] match.
@@ -153,14 +152,13 @@ mixin ByDisplayValueQueries on IQueries {
     /*TextMatch*/ dynamic value, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByDisplayValue(
-          getContainerForScope(),
-          TextMatch.toJs(value),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByDisplayValue(
+      getContainerForScope(),
+      TextMatch.toJs(value),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single [InputElement], [TextAreaElement] or [SelectElement] that has the matching [value] displayed,
   /// defaulting to an [exact] match.
@@ -187,12 +185,11 @@ mixin ByDisplayValueQueries on IQueries {
     /*TextMatch*/ dynamic value, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryByDisplayValue(
-        getContainerForScope(),
-        TextMatch.toJs(value),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ) as E?;
+  }) => _jsQueryByDisplayValue(
+    getContainerForScope(),
+    TextMatch.toJs(value),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ) as E?;
 
   /// Returns a list of [InputElement]s, [TextAreaElement]s or [SelectElement]s that have the matching [value] displayed,
   /// defaulting to an [exact] match.
@@ -219,12 +216,11 @@ mixin ByDisplayValueQueries on IQueries {
     /*TextMatch*/ dynamic value, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryAllByDisplayValue(
-        getContainerForScope(),
-        TextMatch.toJs(value),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByDisplayValue(
+    getContainerForScope(),
+    TextMatch.toJs(value),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single [InputElement], [TextAreaElement] or [SelectElement] that has the matching [value] displayed,
   /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -268,11 +264,7 @@ mixin ByDisplayValueQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByDisplayValue` instead of an
     // interop like `_jsFindByDisplayValue` to give consumers better async stack traces.
     return waitFor(
-      () => getByDisplayValue(
-        value,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getByDisplayValue(value, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -323,11 +315,7 @@ mixin ByDisplayValueQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByDisplayValue` instead of an
     // interop like `_jsFindAllByDisplayValue` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByDisplayValue<E>(
-        value,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getAllByDisplayValue<E>(value, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -338,28 +326,20 @@ mixin ByDisplayValueQueries on IQueries {
 }
 
 @JS('rtl.getByDisplayValue')
-external Element _jsGetByDisplayValue(
-  Node container,
-  /*TextMatch*/ dynamic value, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByDisplayValue(Node container, /*TextMatch*/ dynamic value, [MatcherOptions? options]);
 
 @JS('rtl.getAllByDisplayValue')
-external List< /*Element*/ dynamic> _jsGetAllByDisplayValue(
+external List</*Element*/ dynamic> _jsGetAllByDisplayValue(
   Node container,
   /*TextMatch*/ dynamic value, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByDisplayValue')
-external Element? _jsQueryByDisplayValue(
-  Node container,
-  /*TextMatch*/ dynamic value, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByDisplayValue(Node container, /*TextMatch*/ dynamic value, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByDisplayValue')
-external List< /*Element*/ dynamic> _jsQueryAllByDisplayValue(
+external List</*Element*/ dynamic> _jsQueryAllByDisplayValue(
   Node container,
   /*TextMatch*/ dynamic value, [
   MatcherOptions? options,

@@ -53,10 +53,11 @@ WithinQueries within(Node node) {
 
   if (node is! ShadowRoot && !(node.isConnected ?? false)) {
     throw ArgumentError.value(
-        node,
-        'node',
-        'The element you provide as the single argument to within() must exist in the DOM. '
-            'Did you forget to append the element to the body?');
+      node,
+      'node',
+      'The element you provide as the single argument to within() must exist in the DOM. '
+          'Did you forget to append the element to the body?',
+    );
   }
 
   return WithinQueries._(node);
@@ -69,11 +70,7 @@ class ScreenQueries extends WithinQueries {
   /// A shortcut to print `prettyDOM(document.body)`.
   ///
   /// > See: <https://testing-library.com/docs/queries/about/#screendebug>
-  void debug([
-    Node? baseElement,
-    int? maxLength,
-    PrettyDomOptions? options,
-  ]) =>
+  void debug([Node? baseElement, int? maxLength, PrettyDomOptions? options]) =>
       printConsoleLogs(() => _screen.debug(baseElement, maxLength, options ?? PrettyDomOptions()));
 }
 

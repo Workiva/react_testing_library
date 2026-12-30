@@ -32,7 +32,7 @@ void main() {
         'id': 'root',
         'onClick': (event) {
           calls.add((event as react.SyntheticMouseEvent).nativeEvent as Event);
-        }
+        },
       }, 'oh hai');
       view = rtl.render(elementToRender);
     });
@@ -44,12 +44,9 @@ void main() {
       expect(calls.single, same(event));
     });
 
-    test(
-        'fireEventByName() fires the event specified by name '
+    test('fireEventByName() fires the event specified by name '
         'with the specified eventProperties on the provided element when called', () {
-      rtl.fireEventByName('click', view.getByRole('button'), {
-        'shiftKey': true,
-      });
+      rtl.fireEventByName('click', view.getByRole('button'), {'shiftKey': true});
       expect(calls, hasLength(1));
       expect(calls.single, isA<MouseEvent>());
       expect((calls.single as MouseEvent).shiftKey, isTrue);
@@ -57,13 +54,11 @@ void main() {
 
     test('fireEventByName() throws when an invalid eventName is provided', () {
       expect(
-          () => rtl.fireEventByName('definitelyNotValid', view.getByRole('button'), {
-                'shiftKey': true,
-              }),
-          throwsA(allOf(
-            isA<ArgumentError>(),
-            hasToStringValue(contains('Invalid argument (eventName): "definitelyNotValid"')),
-          )));
+        () => rtl.fireEventByName('definitelyNotValid', view.getByRole('button'), {'shiftKey': true}),
+        throwsA(
+          allOf(isA<ArgumentError>(), hasToStringValue(contains('Invalid argument (eventName): "definitelyNotValid"'))),
+        ),
+      );
     });
   });
 

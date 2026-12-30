@@ -31,7 +31,7 @@ import 'text_match_type_parsing_tests.dart';
 
 class ScopedQueriesTestWrapper {
   ScopedQueriesTestWrapper(this.queries, [rtl.RenderResult? renderResult])
-      : renderResult = renderResult ?? queries as rtl.RenderResult;
+    : renderResult = renderResult ?? queries as rtl.RenderResult;
 
   final ScopedQueries queries;
   final rtl.RenderResult renderResult;
@@ -39,43 +39,50 @@ class ScopedQueriesTestWrapper {
 
 @isTestGroup
 void hasQueriesScopedTo(
-    String scopeName,
-    ScopedQueriesTestWrapper Function(String scopeName, {bool? testAsyncQuery, bool? renderMultipleElsMatchingQuery})
-        getWrapper,
-    {bool isGloballyScoped = true}) {
+  String scopeName,
+  ScopedQueriesTestWrapper Function(String scopeName, {bool? testAsyncQuery, bool? renderMultipleElsMatchingQuery})
+  getWrapper, {
+  bool isGloballyScoped = true,
+}) {
   group('$scopeName:', () {
     late String expectedPrettyDom;
 
     initConfigForInternalTesting();
 
-    ScopedQueries renderAndGetQueries({
-      bool testAsyncQuery = false,
-      bool? renderMultipleElsMatchingQuery,
-    }) {
+    ScopedQueries renderAndGetQueries({bool testAsyncQuery = false, bool? renderMultipleElsMatchingQuery}) {
       rtl.RenderResult renderResult;
       Node getQueryContainer(rtl.RenderResult result) => isGloballyScoped ? result.baseElement : result.container;
 
       if (testAsyncQuery) {
         // Create a temp baseline result that can be cloned but removed
         // before capturing the DOM
-        final tmpBaselineRenderResult = getWrapper(scopeName,
-                testAsyncQuery: testAsyncQuery, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-            .renderResult;
+        final tmpBaselineRenderResult = getWrapper(
+          scopeName,
+          testAsyncQuery: testAsyncQuery,
+          renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+        ).renderResult;
 
         final delayedRenderOfRootNode = querySelector('[$defaultTestIdKey="delayed-render-of-root"]')!;
-        expect(delayedRenderOfRootNode, isNotNull,
-            reason: 'Async queries should be tested on DOM wrapped by / controlled by the DelayedRenderOf component.');
-        expect(delayedRenderOfRootNode.children, isEmpty,
-            reason: 'Async queries should be tested with DOM that appears only after the query is called.');
+        expect(
+          delayedRenderOfRootNode,
+          isNotNull,
+          reason: 'Async queries should be tested on DOM wrapped by / controlled by the DelayedRenderOf component.',
+        );
+        expect(
+          delayedRenderOfRootNode.children,
+          isEmpty,
+          reason: 'Async queries should be tested with DOM that appears only after the query is called.',
+        );
 
         // If we're testing an async query, we'll set expectedPrettyDom using the
         // DelayedRenderOf wrapper that async tests use, but with the `delay` hardcoded
         // to zero so we can see what DOM to expect when the future completes in the
         // actual query test.
         final tempRenderResult = rtl.render(
-            cloneElement(tmpBaselineRenderResult.renderedElement, {'delay': Duration.zero}),
-            autoTearDown: false,
-            legacyRoot: true);
+          cloneElement(tmpBaselineRenderResult.renderedElement, {'delay': Duration.zero}),
+          autoTearDown: false,
+          legacyRoot: true,
+        );
 
         // Remove the extraneous node because otherwise, there will be an extra
         // render result container when capturing the DOM snapshot
@@ -88,8 +95,11 @@ void hasQueriesScopedTo(
 
       // Only render this after the async snapshot is taken to ensure
       // no extra nodes are in the snapshot
-      final wrapper = getWrapper(scopeName,
-          testAsyncQuery: testAsyncQuery, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery);
+      final wrapper = getWrapper(
+        scopeName,
+        testAsyncQuery: testAsyncQuery,
+        renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+      );
 
       renderResult = wrapper.renderResult;
 
@@ -171,12 +181,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByAltText,
         },
         scopedFindQueriesByName: {
-          'findByAltText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByAltText,
-          'findAllByAltText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByAltText,
+          'findByAltText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByAltText,
+          'findAllByAltText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByAltText,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'alt text: $valueNotFoundPlaceholder',
@@ -200,12 +212,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByDisplayValue,
         },
         scopedFindQueriesByName: {
-          'findByDisplayValue': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByDisplayValue,
-          'findAllByDisplayValue': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByDisplayValue,
+          'findByDisplayValue': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByDisplayValue,
+          'findAllByDisplayValue': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByDisplayValue,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'display value: $valueNotFoundPlaceholder',
@@ -228,12 +242,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByLabelText,
         },
         scopedFindQueriesByName: {
-          'findByLabelText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByLabelText,
-          'findAllByLabelText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByLabelText,
+          'findByLabelText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByLabelText,
+          'findAllByLabelText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByLabelText,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'label with the text of: $valueNotFoundPlaceholder',
@@ -259,12 +275,14 @@ void hasQueriesScopedTo(
                   .getAllByPlaceholderText,
         },
         scopedFindQueriesByName: {
-          'findByPlaceholderText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByPlaceholderText,
-          'findAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByPlaceholderText,
+          'findByPlaceholderText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByPlaceholderText,
+          'findAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByPlaceholderText,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'placeholder text of: $valueNotFoundPlaceholder',
@@ -288,12 +306,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByRole,
         },
         scopedFindQueriesByName: {
-          'findByRole': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByRole,
-          'findAllByRole': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByRole,
+          'findByRole': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByRole,
+          'findAllByRole': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByRole,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'with the role "$valueNotFoundPlaceholder"',
@@ -317,12 +337,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByRole,
         },
         scopedFindQueriesByName: {
-          'findByRole': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByRole,
-          'findAllByRole': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByRole,
+          'findByRole': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByRole,
+          'findAllByRole': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByRole,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'with the role "$validRoleInDom" and name "$valueNotFoundPlaceholder"',
@@ -345,12 +367,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByTestId,
         },
         scopedFindQueriesByName: {
-          'findByTestId': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByTestId,
-          'findAllByTestId': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByTestId,
+          'findByTestId': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByTestId,
+          'findAllByTestId': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByTestId,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'an element by: [data-test-id="$valueNotFoundPlaceholder"',
@@ -373,12 +397,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByText,
         },
         scopedFindQueriesByName: {
-          'findByText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByText,
-          'findAllByText': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByText,
+          'findByText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByText,
+          'findAllByText': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByText,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'an element with the text: $valueNotFoundPlaceholder',
@@ -401,12 +427,14 @@ void hasQueriesScopedTo(
               renderAndGetQueries(renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery).getAllByTitle,
         },
         scopedFindQueriesByName: {
-          'findByTitle': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findByTitle,
-          'findAllByTitle': ({renderMultipleElsMatchingQuery}) =>
-              renderAndGetQueries(testAsyncQuery: true, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery)
-                  .findAllByTitle,
+          'findByTitle': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findByTitle,
+          'findAllByTitle': ({renderMultipleElsMatchingQuery}) => renderAndGetQueries(
+            testAsyncQuery: true,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ).findAllByTitle,
         },
         getExpectedPrettyDom: () => expectedPrettyDom,
         failureSnapshotPattern: 'title: $valueNotFoundPlaceholder',
@@ -420,11 +448,17 @@ void hasQueriesScopedTo(
 
       final queries = renderAndGetQueries();
       if (queries.getContainerForScope() != document.body) {
-        expect(queries.queryByText('out-of-scope'), isNull,
-            reason: 'The scoped query should not return elements that are not found within the scoped container.');
+        expect(
+          queries.queryByText('out-of-scope'),
+          isNull,
+          reason: 'The scoped query should not return elements that are not found within the scoped container.',
+        );
       } else {
-        expect(queries.queryByText('out-of-scope'), isNotNull,
-            reason: 'The screen query should return elements that are found within the document.');
+        expect(
+          queries.queryByText('out-of-scope'),
+          isNotNull,
+          reason: 'The screen query should return elements that are found within the document.',
+        );
       }
     });
   });

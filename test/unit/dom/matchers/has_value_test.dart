@@ -27,19 +27,18 @@ void main() {
 }
 
 @isTestGroup
-void sharedHasValueTests(String description,
-    {required Matcher Function([dynamic]) matcherFn, String valueDescription = 'value'}) {
+void sharedHasValueTests(
+  String description, {
+  required Matcher Function([dynamic]) matcherFn,
+  String valueDescription = 'value',
+}) {
   group(description, () {
     group('passes when the provided value matches the value found in a', () {
       group('TextInputElement', () {
         late RenderResult view;
 
         setUp(() {
-          view = render(react.input({
-            'type': 'text',
-            'name': 'firstName',
-            'defaultValue': 'John',
-          }));
+          view = render(react.input({'type': 'text', 'name': 'firstName', 'defaultValue': 'John'}));
         });
 
         test('exact match', () {
@@ -47,12 +46,7 @@ void sharedHasValueTests(String description,
         });
 
         test('fuzzy string matcher(s)', () {
-          shouldPass(
-              view.getByRole('textbox'),
-              matcherFn(allOf(
-                startsWith('Jo'),
-                endsWith('hn'),
-              )));
+          shouldPass(view.getByRole('textbox'), matcherFn(allOf(startsWith('Jo'), endsWith('hn'))));
         });
       });
 
@@ -60,10 +54,9 @@ void sharedHasValueTests(String description,
         late RenderResult view;
 
         setUp(() {
-          view = render(react.textarea({
-            'name': 'comment',
-            'defaultValue': 'I am here to say something nice about you',
-          }));
+          view = render(
+            react.textarea({'name': 'comment', 'defaultValue': 'I am here to say something nice about you'}),
+          );
         });
 
         test('exact match', () {
@@ -79,11 +72,7 @@ void sharedHasValueTests(String description,
         late RenderResult view;
 
         setUp(() {
-          view = render(react.input({
-            'type': 'number',
-            'name': 'age',
-            'defaultValue': 35,
-          }));
+          view = render(react.input({'type': 'number', 'name': 'age', 'defaultValue': 35}));
         });
 
         test('exact match', () {
@@ -99,18 +88,13 @@ void sharedHasValueTests(String description,
         group('when only a single option can be selected', () {
           group('and a single option is selected', () {
             test('exact match', () {
-              final view = render(react.select(
-                {
-                  'name': 'account-type',
-                  'defaultValue': 'business',
-                },
-                react.option({
-                  'value': 'personal',
-                }, 'personal description'),
-                react.option({
-                  'value': 'business',
-                }, 'business description'),
-              ));
+              final view = render(
+                react.select(
+                  {'name': 'account-type', 'defaultValue': 'business'},
+                  react.option({'value': 'personal'}, 'personal description'),
+                  react.option({'value': 'business'}, 'business description'),
+                ),
+              );
 
               if (matcherFn == hasValue) {
                 shouldPass(view.getByRole('combobox'), matcherFn('business'));
@@ -120,46 +104,30 @@ void sharedHasValueTests(String description,
             });
 
             test('using a matcher', () {
-              final view = render(react.select(
-                {'name': 'account-type'},
-                react.option({
-                  'value': 'personal',
-                }, 'personal description'),
-                react.option({
-                  'value': 'business',
-                }, 'business description'),
-              ));
+              final view = render(
+                react.select(
+                  {'name': 'account-type'},
+                  react.option({'value': 'personal'}, 'personal description'),
+                  react.option({'value': 'business'}, 'business description'),
+                ),
+              );
 
               if (matcherFn == hasValue) {
-                shouldPass(
-                    view.getByRole('combobox'),
-                    matcherFn(allOf(
-                      isNotNull,
-                      isNot('business'),
-                    )));
+                shouldPass(view.getByRole('combobox'), matcherFn(allOf(isNotNull, isNot('business'))));
               } else if (matcherFn == hasDisplayValue) {
-                shouldPass(
-                    view.getByRole('combobox'),
-                    matcherFn(allOf(
-                      isNotNull,
-                      isNot('business description'),
-                    )));
+                shouldPass(view.getByRole('combobox'), matcherFn(allOf(isNotNull, isNot('business description'))));
               }
             });
           });
 
           test('and no option is selected', () {
-            final view = render(react.select(
-              {'name': 'account-type'},
-              react.option({
-                'value': 'personal',
-                'disabled': true,
-              }, 'personal'),
-              react.option({
-                'value': 'business',
-                'disabled': true,
-              }, 'business'),
-            ));
+            final view = render(
+              react.select(
+                {'name': 'account-type'},
+                react.option({'value': 'personal', 'disabled': true}, 'personal'),
+                react.option({'value': 'business', 'disabled': true}, 'business'),
+              ),
+            );
 
             shouldPass(view.getByRole('combobox'), matcherFn());
           });
@@ -170,23 +138,18 @@ void sharedHasValueTests(String description,
             late RenderResult view;
 
             setUp(() {
-              view = render(react.select(
-                {
-                  'name': 'pizza-toppings',
-                  'multiple': true,
-                  'defaultValue': ['sausage'],
-                },
-                react.option({
-                  'value': 'pepperoni',
-                }, 'Delicious Pepperoni'),
-                react.option({
-                  'value': 'sausage',
-                }, 'Italian Sausage'),
-                react.option({
-                  'value': 'pineapple',
-                  'disabled': true,
-                }, 'Processed Sweetened Pineapple'),
-              ));
+              view = render(
+                react.select(
+                  {
+                    'name': 'pizza-toppings',
+                    'multiple': true,
+                    'defaultValue': ['sausage'],
+                  },
+                  react.option({'value': 'pepperoni'}, 'Delicious Pepperoni'),
+                  react.option({'value': 'sausage'}, 'Italian Sausage'),
+                  react.option({'value': 'pineapple', 'disabled': true}, 'Processed Sweetened Pineapple'),
+                ),
+              );
             });
 
             test('exact match', () {
@@ -199,19 +162,12 @@ void sharedHasValueTests(String description,
 
             test('using a matcher', () {
               if (matcherFn == hasValue) {
-                shouldPass(
-                    view.getByRole('listbox'),
-                    matcherFn(allOf(
-                      isNotEmpty,
-                      isNot(contains('pineapple')),
-                    )));
+                shouldPass(view.getByRole('listbox'), matcherFn(allOf(isNotEmpty, isNot(contains('pineapple')))));
               } else if (matcherFn == hasDisplayValue) {
                 shouldPass(
-                    view.getByRole('listbox'),
-                    matcherFn(allOf(
-                      isNotEmpty,
-                      isNot(contains('Processed Sweetened Pineapple')),
-                    )));
+                  view.getByRole('listbox'),
+                  matcherFn(allOf(isNotEmpty, isNot(contains('Processed Sweetened Pineapple')))),
+                );
               }
             });
           });
@@ -220,23 +176,18 @@ void sharedHasValueTests(String description,
             late RenderResult view;
 
             setUp(() {
-              view = render(react.select(
-                {
-                  'name': 'pizza-toppings',
-                  'multiple': true,
-                  'defaultValue': ['pepperoni', 'sausage'],
-                },
-                react.option({
-                  'value': 'pepperoni',
-                }, 'Delicious Pepperoni'),
-                react.option({
-                  'value': 'sausage',
-                }, 'Italian Sausage'),
-                react.option({
-                  'value': 'pineapple',
-                  'disabled': true,
-                }, 'Processed Sweetened Pineapple'),
-              ));
+              view = render(
+                react.select(
+                  {
+                    'name': 'pizza-toppings',
+                    'multiple': true,
+                    'defaultValue': ['pepperoni', 'sausage'],
+                  },
+                  react.option({'value': 'pepperoni'}, 'Delicious Pepperoni'),
+                  react.option({'value': 'sausage'}, 'Italian Sausage'),
+                  react.option({'value': 'pineapple', 'disabled': true}, 'Processed Sweetened Pineapple'),
+                ),
+              );
             });
 
             test('exact match', () {
@@ -257,24 +208,14 @@ void sharedHasValueTests(String description,
           });
 
           test('and no option is selected', () {
-            final view = render(react.select(
-              {
-                'name': 'pizza-toppings',
-                'multiple': true,
-              },
-              react.option({
-                'value': 'white sauce',
-                'disabled': true,
-              }, 'white sauce description'),
-              react.option({
-                'value': 'bbq chicken',
-                'disabled': true,
-              }, 'bbq chicken description'),
-              react.option({
-                'value': 'pineapple',
-                'disabled': true,
-              }, 'pineapple description'),
-            ));
+            final view = render(
+              react.select(
+                {'name': 'pizza-toppings', 'multiple': true},
+                react.option({'value': 'white sauce', 'disabled': true}, 'white sauce description'),
+                react.option({'value': 'bbq chicken', 'disabled': true}, 'bbq chicken description'),
+                react.option({'value': 'pineapple', 'disabled': true}, 'pineapple description'),
+              ),
+            );
 
             shouldPass(view.getByRole('listbox'), matcherFn());
           });
@@ -289,67 +230,61 @@ void sharedHasValueTests(String description,
 
       group('the element is', () {
         test('a CheckboxInputElement', () {
-          final view = render(react.input({
-            'type': 'checkbox',
-            'name': 'business-in-front',
-            'defaultChecked': true,
-          }));
+          final view = render(react.input({'type': 'checkbox', 'name': 'business-in-front', 'defaultChecked': true}));
 
           shouldFail(
-              view.getByRole('checkbox'),
-              matcherFn('true'),
-              contains('Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
-                  'matcher. Use either the isChecked or hasFormValues matcher instead.'));
+            view.getByRole('checkbox'),
+            matcherFn('true'),
+            contains(
+              'Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
+              'matcher. Use either the isChecked or hasFormValues matcher instead.',
+            ),
+          );
         });
 
         test('an element with role="checkbox"', () {
-          final view = render(react.div({
-            'role': 'checkbox',
-            'aria-checked': 'true',
-          }));
+          final view = render(react.div({'role': 'checkbox', 'aria-checked': 'true'}));
 
           shouldFail(
-              view.getByRole('checkbox'),
-              matcherFn('true'),
-              contains('Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
-                  'matcher. Use either the isChecked or hasFormValues matcher instead.'));
+            view.getByRole('checkbox'),
+            matcherFn('true'),
+            contains(
+              'Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
+              'matcher. Use either the isChecked or hasFormValues matcher instead.',
+            ),
+          );
         });
 
         test('a RadioInputElement', () {
-          final view = render(react.input({
-            'type': 'radio',
-            'name': 'business-in-front',
-            'defaultChecked': true,
-          }));
+          final view = render(react.input({'type': 'radio', 'name': 'business-in-front', 'defaultChecked': true}));
 
           shouldFail(
-              view.getByRole('radio'),
-              matcherFn('true'),
-              contains('Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
-                  'matcher. Use either the isChecked or hasFormValues matcher instead.'));
+            view.getByRole('radio'),
+            matcherFn('true'),
+            contains(
+              'Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
+              'matcher. Use either the isChecked or hasFormValues matcher instead.',
+            ),
+          );
         });
 
         test('an element with role="radio"', () {
-          final view = render(react.div({
-            'role': 'radio',
-            'aria-checked': 'true',
-          }));
+          final view = render(react.div({'role': 'radio', 'aria-checked': 'true'}));
 
           shouldFail(
-              view.getByRole('radio'),
-              matcherFn('true'),
-              contains('Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
-                  'matcher. Use either the isChecked or hasFormValues matcher instead.'));
+            view.getByRole('radio'),
+            matcherFn('true'),
+            contains(
+              'Which: is a checkbox/radio input, which cannot be used with a hasValue / hasDisplayValue '
+              'matcher. Use either the isChecked or hasFormValues matcher instead.',
+            ),
+          );
         });
       });
 
       group('the provided value does not match the value found in a', () {
         test('TextInputElement', () {
-          final view = render(react.input({
-            'type': 'text',
-            'name': 'firstName',
-            'defaultValue': 'John',
-          }));
+          final view = render(react.input({'type': 'text', 'name': 'firstName', 'defaultValue': 'John'}));
 
           shouldFail(
             view.getByRole('textbox'),
@@ -362,10 +297,7 @@ void sharedHasValueTests(String description,
         });
 
         test('TextAreaElement', () {
-          final view = render(react.textarea({
-            'name': 'comments',
-            'defaultValue': 'I have nothing nice to say',
-          }));
+          final view = render(react.textarea({'name': 'comments', 'defaultValue': 'I have nothing nice to say'}));
 
           shouldFail(
             view.getByRole('textbox'),
@@ -378,11 +310,7 @@ void sharedHasValueTests(String description,
         });
 
         test('NumberInputElement', () {
-          final view = render(react.input({
-            'type': 'number',
-            'name': 'age',
-            'defaultValue': 35,
-          }));
+          final view = render(react.input({'type': 'number', 'name': 'age', 'defaultValue': 35}));
 
           shouldFail(
             view.getByRole('spinbutton'),
@@ -396,18 +324,13 @@ void sharedHasValueTests(String description,
 
         group('SelectElement', () {
           test('when only a single option can be selected', () {
-            final view = render(react.select(
-              {
-                'name': 'account-type',
-                'defaultValue': 'business',
-              },
-              react.option({
-                'value': 'personal',
-              }, 'personal description'),
-              react.option({
-                'value': 'business',
-              }, 'business description'),
-            ));
+            final view = render(
+              react.select(
+                {'name': 'account-type', 'defaultValue': 'business'},
+                react.option({'value': 'personal'}, 'personal description'),
+                react.option({'value': 'business'}, 'business description'),
+              ),
+            );
 
             if (matcherFn == hasValue) {
               shouldFail(
@@ -431,23 +354,18 @@ void sharedHasValueTests(String description,
           });
 
           test('when multiple options can be selected', () {
-            final view = render(react.select(
-              {
-                'name': 'pizza-toppings',
-                'multiple': true,
-                'defaultValue': ['pepperoni', 'sausage'],
-              },
-              react.option({
-                'value': 'pepperoni',
-              }, 'Delicious Pepperoni'),
-              react.option({
-                'value': 'sausage',
-              }, 'Italian Sausage'),
-              react.option({
-                'value': 'pineapple',
-                'disabled': true,
-              }, 'Processed Sweetened Pineapple'),
-            ));
+            final view = render(
+              react.select(
+                {
+                  'name': 'pizza-toppings',
+                  'multiple': true,
+                  'defaultValue': ['pepperoni', 'sausage'],
+                },
+                react.option({'value': 'pepperoni'}, 'Delicious Pepperoni'),
+                react.option({'value': 'sausage'}, 'Italian Sausage'),
+                react.option({'value': 'pineapple', 'disabled': true}, 'Processed Sweetened Pineapple'),
+              ),
+            );
 
             if (matcherFn == hasValue) {
               shouldFail(
@@ -455,8 +373,10 @@ void sharedHasValueTests(String description,
                 matcherFn(['pineapple', 'pepperoni']),
                 allOf(
                   contains('Expected: An element with a $valueDescription of [\'pineapple\', \'pepperoni\']'),
-                  contains('Which: has element with value [\'pepperoni\', \'sausage\'] which at '
-                      'location [0] is \'pepperoni\' instead of \'pineapple\''),
+                  contains(
+                    'Which: has element with value [\'pepperoni\', \'sausage\'] which at '
+                    'location [0] is \'pepperoni\' instead of \'pineapple\'',
+                  ),
                 ),
               );
             } else if (matcherFn == hasDisplayValue) {
@@ -464,10 +384,14 @@ void sharedHasValueTests(String description,
                 view.getByRole('listbox'),
                 matcherFn(['Processed Sweetened Pineapple', 'Delicious Pepperoni']),
                 allOf(
-                  contains('Expected: An element with a $valueDescription of '
-                      '[\'Processed Sweetened Pineapple\', \'Delicious Pepperoni\']'),
-                  contains('Which: has element with value [\'Delicious Pepperoni\', \'Italian Sausage\'] which at '
-                      'location [0] is \'Delicious Pepperoni\' instead of \'Processed Sweetened Pineapple\''),
+                  contains(
+                    'Expected: An element with a $valueDescription of '
+                    '[\'Processed Sweetened Pineapple\', \'Delicious Pepperoni\']',
+                  ),
+                  contains(
+                    'Which: has element with value [\'Delicious Pepperoni\', \'Italian Sausage\'] which at '
+                    'location [0] is \'Delicious Pepperoni\' instead of \'Processed Sweetened Pineapple\'',
+                  ),
                 ),
               );
             }

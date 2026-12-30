@@ -153,7 +153,7 @@ void Function() startSpyingOnConsoleLogs({
             }
           }
           _jsFunctionApply(consoleRefs[config] as Object, [message, ...args], thisArg: self);
-        })
+        }),
       }),
     );
     _defineProperty(_console, config, newDescriptor);

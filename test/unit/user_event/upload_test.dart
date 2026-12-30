@@ -32,11 +32,7 @@ void main() {
 
       setUp(() {
         files = isMultiple
-            ? [
-                File([], 'file1.mp3'),
-                File([], 'file2.png'),
-                File([], 'file3.jpeg'),
-              ]
+            ? [File([], 'file1.mp3'), File([], 'file2.png'), File([], 'file3.jpeg')]
             : [File([], 'file1.mp3')];
         clickEventCalls = [];
         changeEventCalls = [];
@@ -63,11 +59,7 @@ void main() {
         expect(input.files, hasLength(0), reason: 'sanity check');
       });
 
-      void _verifyUploadEvent({
-        bool hasClickInit = false,
-        bool hasChangeInit = false,
-        bool applyAccept = false,
-      }) {
+      void _verifyUploadEvent({bool hasClickInit = false, bool hasChangeInit = false, bool applyAccept = false}) {
         if (isMultiple && applyAccept) {
           expect(input.files, hasLength(2), reason: 'file1 is not an image');
           expect(input.files!.first.name, 'file2.png');
@@ -134,11 +126,7 @@ void main() {
         ['onChange'],
         (el) => UserEvent.upload(el, files),
         react.input,
-        additionalProps: {
-          'type': 'file',
-          'multiple': isMultiple,
-          'accept': '.png,.jpeg',
-        },
+        additionalProps: {'type': 'file', 'multiple': isMultiple, 'accept': '.png,.jpeg'},
       );
     }
 

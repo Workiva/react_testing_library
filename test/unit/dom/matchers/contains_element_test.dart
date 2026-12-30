@@ -26,21 +26,18 @@ import '../../util/over_react_stubs.dart';
 void main() {
   group('containsElement matcher', () {
     test('passes when provided an ancestor with a matching direct descendant', () {
-      final view = render(react.span(
-        {defaultTestIdKey: 'ancestor'},
-        react.span({defaultTestIdKey: 'direct-descendant'}),
-      ));
+      final view = render(
+        react.span({defaultTestIdKey: 'ancestor'}, react.span({defaultTestIdKey: 'direct-descendant'})),
+      );
       shouldPass(view.getByTestId('ancestor'), containsElement(view.getByTestId('direct-descendant')));
     });
 
     test('passes when provided an ancestor with a matching descendant', () {
-      final view = render(react.span(
-        {defaultTestIdKey: 'ancestor'},
-        react.span(
-          {defaultTestIdKey: 'direct-descendant'},
-          react.span({defaultTestIdKey: 'descendant'}),
-        ),
-      ));
+      final view = render(
+        react.span({
+          defaultTestIdKey: 'ancestor',
+        }, react.span({defaultTestIdKey: 'direct-descendant'}, react.span({defaultTestIdKey: 'descendant'}))),
+      );
       shouldPass(view.getByTestId('ancestor'), containsElement(view.getByTestId('descendant')));
     });
 

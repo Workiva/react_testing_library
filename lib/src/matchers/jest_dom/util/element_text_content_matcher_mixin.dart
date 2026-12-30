@@ -47,8 +47,11 @@ mixin ElementTextContentMatcherMixin on CustomMatcher {
     if (expectedTextContent == null ||
         expectedTextContent is Matcher ||
         expectedTextContent is RegExp ||
-        expectedTextContent is String) return;
-    throw ArgumentError.value(expectedTextContent,
-        'HTML Element text content matchers only accept a Matcher, RegExp, or a String as the expected value.');
+        expectedTextContent is String)
+      return;
+    throw ArgumentError.value(
+      expectedTextContent,
+      'HTML Element text content matchers only accept a Matcher, RegExp, or a String as the expected value.',
+    );
   }
 }

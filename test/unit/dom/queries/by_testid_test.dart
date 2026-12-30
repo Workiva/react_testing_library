@@ -32,17 +32,14 @@ void main() {
       late rtl.RenderResult view;
 
       setUp(() {
-        view = rtl.render(react.section(
+        view = rtl.render(
+          react.section(
             {},
-            react.span({
-              'data-test-id': 'testId-1',
-            }, 'Testing single'),
-            react.span({
-              'data-test-id': 'testId-2',
-            }, 'Testing multiple'),
-            react.span({
-              'data-test-id': 'testId-2',
-            }, 'Testing duplicate')));
+            react.span({'data-test-id': 'testId-1'}, 'Testing single'),
+            react.span({'data-test-id': 'testId-2'}, 'Testing multiple'),
+            react.span({'data-test-id': 'testId-2'}, 'Testing duplicate'),
+          ),
+        );
       });
 
       group('getByTestId', () {
@@ -56,22 +53,28 @@ void main() {
 
         test('[multiple elements error]', () {
           expect(
-              () => view.getByTestId('testId-2'),
-              throwsA(allOf(
+            () => view.getByTestId('testId-2'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-2"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match error]', () {
           expect(
-              () => view.getByTestId('fail'),
-              throwsA(allOf(
+            () => view.getByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -86,12 +89,15 @@ void main() {
 
         test('[no match error]', () {
           expect(
-              () => view.getAllByTestId('fail'),
-              throwsA(allOf(
+            () => view.getAllByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -106,12 +112,15 @@ void main() {
 
         test('[multiple elements error]', () {
           expect(
-              () => view.queryByTestId('testId-2'),
-              throwsA(allOf(
+            () => view.queryByTestId('testId-2'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-2"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match]', () {
@@ -144,22 +153,28 @@ void main() {
 
         test('[multiple elements error]', () async {
           expect(
-              () => view.findByTestId('testId-2'),
-              throwsA(allOf(
+            () => view.findByTestId('testId-2'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-2"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match]', () async {
           expect(
-              () => view.findByTestId('fail'),
-              throwsA(allOf(
+            () => view.findByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -174,21 +189,21 @@ void main() {
 
         test('[no match]', () async {
           expect(
-              () => view.findAllByTestId('fail'),
-              throwsA(allOf(
+            () => view.findAllByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
-      test(
-          'works when test IDs contain regular expression syntax'
+      test('works when test IDs contain regular expression syntax'
           ' (by properly escaping the test ID when incorporating it into a RegExp)', () {
-        final view = rtl.render(react.span({
-          'data-test-id': 'testId(1)',
-        }));
+        final view = rtl.render(react.span({'data-test-id': 'testId(1)'}));
 
         expect(view.getByTestId('testId(1)'), isA<SpanElement>());
       });
@@ -201,12 +216,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () {
             expect(
-                () => view.getByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.getByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -223,12 +241,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () {
             expect(
-                () => view.queryByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.queryByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -245,12 +266,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () async {
             expect(
-                () => view.findByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.findByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -260,35 +284,28 @@ void main() {
           });
         });
 
-        test(
-            'works when test IDs contain regular expression syntax'
+        test('works when test IDs contain regular expression syntax'
             ' (by properly escaping the test ID when incorporating it into a RegExp)', () {
-          final view = rtl.render(react.span({
-            'data-test-id': 'testId(1)',
-          }));
+          final view = rtl.render(react.span({'data-test-id': 'testId(1)'}));
 
           expect(view.getByTestId('estId(1)', exact: false), isA<SpanElement>());
         });
       });
     });
 
-    group(
-        'the testId argument can target a matching testid when more than '
+    group('the testId argument can target a matching testid when more than '
         'one testId is present on the data-test-id attribute', () {
       late rtl.RenderResult view;
 
       setUp(() {
-        view = rtl.render(react.section(
+        view = rtl.render(
+          react.section(
             {},
-            react.span({
-              'data-test-id': 'testId-3',
-            }, 'Testing multiple'),
-            react.span({
-              'data-test-id': 'testId-3 testId-2',
-            }, 'Testing single'),
-            react.span({
-              'data-test-id': 'testId-3 testId-2 testId-1',
-            }, 'Testing single')));
+            react.span({'data-test-id': 'testId-3'}, 'Testing multiple'),
+            react.span({'data-test-id': 'testId-3 testId-2'}, 'Testing single'),
+            react.span({'data-test-id': 'testId-3 testId-2 testId-1'}, 'Testing single'),
+          ),
+        );
       });
 
       group('getByTestId', () {
@@ -302,22 +319,28 @@ void main() {
 
         test('[multiple elements error]', () {
           expect(
-              () => view.getByTestId('testId-3'),
-              throwsA(allOf(
+            () => view.getByTestId('testId-3'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-3"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match error]', () {
           expect(
-              () => view.getByTestId('fail'),
-              throwsA(allOf(
+            () => view.getByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -336,12 +359,15 @@ void main() {
 
         test('[no match error]', () {
           expect(
-              () => view.getAllByTestId('fail'),
-              throwsA(allOf(
+            () => view.getAllByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -356,12 +382,15 @@ void main() {
 
         test('[multiple elements error]', () {
           expect(
-              () => view.queryByTestId('testId-3'),
-              throwsA(allOf(
+            () => view.queryByTestId('testId-3'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-3"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match]', () {
@@ -398,22 +427,28 @@ void main() {
 
         test('[multiple elements error]', () async {
           expect(
-              () => view.findByTestId('testId-2'),
-              throwsA(allOf(
+            () => view.findByTestId('testId-2'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="testId-2"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
 
         test('[no match]', () async {
           expect(
-              () => view.findByTestId('fail'),
-              throwsA(allOf(
+            () => view.findByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -432,12 +467,15 @@ void main() {
 
         test('[no match]', () async {
           expect(
-              () => view.findAllByTestId('fail'),
-              throwsA(allOf(
+            () => view.findAllByTestId('fail'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element by: [$defaultTestIdKey="fail"]')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -449,12 +487,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () {
             expect(
-                () => view.getByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.getByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -473,12 +514,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () {
             expect(
-                () => view.queryByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.queryByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -497,12 +541,15 @@ void main() {
 
           test('[non-exact multiple elements error]', () async {
             expect(
-                () => view.findByTestId('estid-2', exact: false),
-                throwsA(allOf(
+              () => view.findByTestId('estid-2', exact: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Found multiple elements by: [$defaultTestIdKey="estid-2"]')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 

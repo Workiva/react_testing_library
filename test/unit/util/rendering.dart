@@ -28,11 +28,7 @@ const validRoleNotInDom = 'tablist';
 ReactElement elementsForQuerying(String uniqueName, {bool? renderMultipleElsMatchingQuery}) {
   ReactElement renderEls(String _uniqueName) {
     return react.div(
-      {
-        defaultTestIdKey: _uniqueName,
-        'title': _uniqueName,
-        'role': 'presentation',
-      },
+      {defaultTestIdKey: _uniqueName, 'title': _uniqueName, 'role': 'presentation'},
       _uniqueName,
       react.button({'type': 'button'}, _uniqueName),
       react.img({'alt': _uniqueName}),
@@ -42,34 +38,19 @@ ReactElement elementsForQuerying(String uniqueName, {bool? renderMultipleElsMatc
         'id': '${_uniqueName}Input',
         'value': _uniqueName,
         'onChange': (_) {},
-        'placeholder': _uniqueName
+        'placeholder': _uniqueName,
       }),
-      react.div(
-        {},
-        react.div({}, 'bar 1'),
-        '$_uniqueName foo',
-      ),
-      react.div(
-        {},
-        react.div({}, 'bar 2'),
-        '$_uniqueName baz',
-      ),
+      react.div({}, react.div({}, 'bar 1'), '$_uniqueName foo'),
+      react.div({}, react.div({}, 'bar 2'), '$_uniqueName baz'),
       react.p({}, '$_uniqueName single byText match'),
-      ShadowNested(
-        {},
-        react.button({'type': 'button'}, _uniqueName),
-      ),
+      ShadowNested({}, react.button({'type': 'button'}, _uniqueName)),
     );
   }
 
   renderMultipleElsMatchingQuery ??= false;
 
   if (renderMultipleElsMatchingQuery) {
-    return react.div(
-      {},
-      renderEls(uniqueName),
-      renderEls('2$uniqueName'),
-    );
+    return react.div({}, renderEls(uniqueName), renderEls('2$uniqueName'));
   }
 
   return renderEls(uniqueName);

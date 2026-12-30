@@ -29,11 +29,15 @@ List<String> recordPrintCalls(void Function() callback) {
 void spyOnPrintCalls(void Function() callback, {required void Function(String) onPrint}) {
   // Bind to the current zone so the callback isn't called in our child zone.
   final boundOnPrint = Zone.current.bindUnaryCallback(onPrint);
-  Zone.current.fork(specification: ZoneSpecification(
-    print: (_, __, ___, string) {
-      boundOnPrint(string);
-    },
-  )).run(callback);
+  Zone.current
+      .fork(
+        specification: ZoneSpecification(
+          print: (_, __, ___, string) {
+            boundOnPrint(string);
+          },
+        ),
+      )
+      .run(callback);
 }
 
 /// Runs a provided [callback] and returns the logs captured during the runtime
@@ -49,10 +53,7 @@ void spyOnPrintCalls(void Function() callback, {required void Function(String) o
 /// The function assumes that any `propType` warnings that occur during
 /// the function runtime should be captured. Consequently, the `PropType` cache
 /// is reset prior to calling the provided callback.
-List<String> recordConsoleLogs(
-  void Function() callback, {
-  ConsoleConfig configuration = ConsoleConfig.all,
-}) {
+List<String> recordConsoleLogs(void Function() callback, {ConsoleConfig configuration = ConsoleConfig.all}) {
   final consoleLogs = <String>[];
   spyOnConsoleLogs(callback, configuration: configuration, onLog: consoleLogs.add);
   return consoleLogs;

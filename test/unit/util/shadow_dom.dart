@@ -37,6 +37,6 @@ final ShadowNested = react.forwardRef2((props, ref) {
 
   return react.div({
     defaultTestIdKey: props['shadowRootHostTestId'] ?? nodeWithShadowRootDefaultTestId,
-    'ref': chainRefs(ref, divRef)
+    'ref': chainRefs(ref, divRef),
   });
 });

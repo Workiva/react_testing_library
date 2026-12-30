@@ -93,7 +93,8 @@ class _IsDisabled extends Matcher {
 
   void setMatchState(dynamic item, Map matchState) {
     matchState['isElement'] = item is Element;
-    matchState['canBeDisabled'] = item is ButtonElement ||
+    matchState['canBeDisabled'] =
+        item is ButtonElement ||
         item is InputElement ||
         item is SelectElement ||
         item is TextAreaElement ||

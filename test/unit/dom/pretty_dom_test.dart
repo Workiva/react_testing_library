@@ -30,10 +30,7 @@ void main() {
         final vDom = react.div(
           {'ref': vDomRootRef},
           react.p({}, 'hi there!'),
-          react.div(
-            {},
-            react.p({}, 'you again?'),
-          ),
+          react.div({}, react.p({}, 'you again?')),
           // Only test filterNode on React 18.
           reactVersion.startsWith('18.') ? react.script({}) : null,
         );

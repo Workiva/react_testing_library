@@ -69,11 +69,7 @@ void testTextMatchTypes<E extends Element>(
 }) {
   const queryShouldNotMatchOn = 'somethingDifferentThatDoesNotMatch';
 
-  final scopedQueriesByName = {
-    ...scopedQueryQueriesByName,
-    ...scopedGetQueriesByName,
-    ...scopedFindQueriesByName,
-  };
+  final scopedQueriesByName = {...scopedQueryQueriesByName, ...scopedGetQueriesByName, ...scopedFindQueriesByName};
 
   final topLevelQueriesByName = {
     ...topLevelQueryQueriesByName,
@@ -103,7 +99,10 @@ void testTextMatchTypes<E extends Element>(
     final expectedPrettyDom = getExpectedPrettyDom();
     final stringPrettyDomMatcher = contains(expectedPrettyDom);
     return toThrowErrorMatchingInlineSnapshot(
-        containsMatcher, stringPrettyDomMatcher, isNot(contains('return dart.dcall')));
+      containsMatcher,
+      stringPrettyDomMatcher,
+      isNot(contains('return dart.dcall')),
+    );
   }
 
   Matcher getExpectedMatcherForFailedQuery(String queryName) {
@@ -122,7 +121,7 @@ void testTextMatchTypes<E extends Element>(
   }
 
   @isTest
-  void textMatchShouldFailFor< /*TextMatch*/ T>(
+  void textMatchShouldFailFor</*TextMatch*/ T>(
     String queryName,
     Function Function({bool? renderMultipleElsMatchingQuery}) queryGetter, {
     required T valueThatShouldCauseFailure,
@@ -135,7 +134,8 @@ void testTextMatchTypes<E extends Element>(
       snapshotPatternForFailureMatcher ??= valueThatShouldCauseFailure;
     } else if (snapshotPatternForFailureMatcher == null && failureMatcher == null) {
       throw ArgumentError(
-          'snapshotPatternForFailureMatcher must be specified when valueThatShouldCauseFailure is not a String and the failureMatcher argument is not set.');
+        'snapshotPatternForFailureMatcher must be specified when valueThatShouldCauseFailure is not a String and the failureMatcher argument is not set.',
+      );
     }
 
     test('$queryName query', () async {
@@ -182,19 +182,24 @@ void testTextMatchTypes<E extends Element>(
 
       if (queryName.startsWith('query')) {
         // queryBy* queries should return null / an empty list in a failure scenario
-        expect(getQueryResult(), getExpectedMatcherForFailedQuery(queryName),
-            reason: '\nCalling the following query should not have returned any elements:\n\n$queryFnString');
+        expect(
+          getQueryResult(),
+          getExpectedMatcherForFailedQuery(queryName),
+          reason: '\nCalling the following query should not have returned any elements:\n\n$queryFnString',
+        );
       } else {
         // getBy* / findBy* queries should throw in a failure scenario
-        expect(() => getQueryResult(),
-            failureMatcher ?? toThrowErrorMatchingInlineSnapshotPattern(snapshotPatternForFailureMatcher!),
-            reason: '\nCalling the following query should have thrown:\n\n$queryFnString');
+        expect(
+          () => getQueryResult(),
+          failureMatcher ?? toThrowErrorMatchingInlineSnapshotPattern(snapshotPatternForFailureMatcher!),
+          reason: '\nCalling the following query should have thrown:\n\n$queryFnString',
+        );
       }
     }, timeout: asyncQueryTestTimeout);
   }
 
   @isTest
-  void textMatchShouldSucceedFor< /*TextMatch*/ T>(
+  void textMatchShouldSucceedFor</*TextMatch*/ T>(
     String queryName,
     Function Function({bool? renderMultipleElsMatchingQuery}) queryGetter, {
     required T valueThatShouldCauseSuccess,
@@ -225,12 +230,7 @@ void testTextMatchTypes<E extends Element>(
                   exact: exact,
                   normalizer: normalizer,
                 )
-              : queryFn(
-                  validRoleInDom,
-                  name: valueThatShouldCauseSuccess,
-                  exact: exact,
-                  normalizer: normalizer,
-                );
+              : queryFn(validRoleInDom, name: valueThatShouldCauseSuccess, exact: exact, normalizer: normalizer);
           queryFnString = '$queryName($validRoleInDom, name: $valueThatShouldCauseSuccess, exact: $exact)';
         } else if (textMatchArgName == TextMatchArgName.role) {
           dynamic roleValueThatShouldCauseSuccess;
@@ -253,8 +253,11 @@ void testTextMatchTypes<E extends Element>(
     test('$queryName query [single element matched]', () async {
       sharedSetup(renderMultipleElsMatchingQuery: false);
 
-      expect(await getQueryResult(), getExpectedMatcherForSuccessfulQuery(queryName),
-          reason: '\nCalling the following query should have returned a single element:\n\n$queryFnString');
+      expect(
+        await getQueryResult(),
+        getExpectedMatcherForSuccessfulQuery(queryName),
+        reason: '\nCalling the following query should have returned a single element:\n\n$queryFnString',
+      );
     }, timeout: asyncQueryTestTimeout);
 
     if (!exact) {
@@ -266,19 +269,24 @@ void testTextMatchTypes<E extends Element>(
         if (queryName.contains('AllBy')) {
           test('', () async {
             expect(
-                await getQueryResult(), getExpectedMatcherForSuccessfulQuery(queryName, multipleMatchesExpected: true),
-                reason: '\nCalling the following query should have returned more than one element:\n\n$queryFnString');
+              await getQueryResult(),
+              getExpectedMatcherForSuccessfulQuery(queryName, multipleMatchesExpected: true),
+              reason: '\nCalling the following query should have returned more than one element:\n\n$queryFnString',
+            );
           }, timeout: asyncQueryTestTimeout);
         } else {
           test('unless only a single element is expected', () async {
             expect(
-                () => getQueryResult(),
-                throwsA(allOf(
+              () => getQueryResult(),
+              throwsA(
+                allOf(
                   hasToStringValue(contains('Found multiple elements')),
                   hasToStringValue(contains(getExpectedPrettyDom())),
-                )),
-                reason:
-                    '\nCalling the following query should have thrown as a result of more than one matching element being found:\n\n$queryFnString');
+                ),
+              ),
+              reason:
+                  '\nCalling the following query should have thrown as a result of more than one matching element being found:\n\n$queryFnString',
+            );
           }, timeout: asyncQueryTestTimeout);
         }
       });
@@ -296,8 +304,12 @@ void testTextMatchTypes<E extends Element>(
           });
 
           topLevelQueriesByName.forEach((queryName, queryGetter) {
-            textMatchShouldFailFor(queryName, queryGetter,
-                valueThatShouldCauseFailure: fuzzyValue, containerArgRequired: true);
+            textMatchShouldFailFor(
+              queryName,
+              queryGetter,
+              valueThatShouldCauseFailure: fuzzyValue,
+              containerArgRequired: true,
+            );
           });
         });
 
@@ -307,8 +319,12 @@ void testTextMatchTypes<E extends Element>(
           });
 
           topLevelQueriesByName.forEach((queryName, queryGetter) {
-            textMatchShouldSucceedFor(queryName, queryGetter,
-                valueThatShouldCauseSuccess: queryShouldMatchOn, containerArgRequired: true);
+            textMatchShouldSucceedFor(
+              queryName,
+              queryGetter,
+              valueThatShouldCauseSuccess: queryShouldMatchOn,
+              containerArgRequired: true,
+            );
           });
         });
       });
@@ -317,15 +333,22 @@ void testTextMatchTypes<E extends Element>(
         group('and exact = false,', () {
           group('and a failure/null return value is expected when calling the', () {
             scopedQueriesByName.forEach((queryName, queryGetter) {
-              textMatchShouldFailFor(queryName, queryGetter,
-                  valueThatShouldCauseFailure: 'somethingDifferentThatDoesNotMatch', exact: false);
+              textMatchShouldFailFor(
+                queryName,
+                queryGetter,
+                valueThatShouldCauseFailure: 'somethingDifferentThatDoesNotMatch',
+                exact: false,
+              );
             });
 
             topLevelQueriesByName.forEach((queryName, queryGetter) {
-              textMatchShouldFailFor(queryName, queryGetter,
-                  valueThatShouldCauseFailure: 'somethingDifferentThatDoesNotMatch',
-                  exact: false,
-                  containerArgRequired: true);
+              textMatchShouldFailFor(
+                queryName,
+                queryGetter,
+                valueThatShouldCauseFailure: 'somethingDifferentThatDoesNotMatch',
+                exact: false,
+                containerArgRequired: true,
+              );
             });
           });
 
@@ -335,8 +358,13 @@ void testTextMatchTypes<E extends Element>(
             });
 
             topLevelQueriesByName.forEach((queryName, queryGetter) {
-              textMatchShouldSucceedFor(queryName, queryGetter,
-                  valueThatShouldCauseSuccess: fuzzyValue, exact: false, containerArgRequired: true);
+              textMatchShouldSucceedFor(
+                queryName,
+                queryGetter,
+                valueThatShouldCauseSuccess: fuzzyValue,
+                exact: false,
+                containerArgRequired: true,
+              );
             });
           });
         });
@@ -371,28 +399,41 @@ void testTextMatchTypes<E extends Element>(
         const badRegExPattern = '^$queryShouldNotMatchOn\$';
 
         scopedQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldFailFor(queryName, queryGetter,
-              valueThatShouldCauseFailure: RegExp(badRegExPattern),
-              snapshotPatternForFailureMatcher: 'RegExp/$badRegExPattern/');
+          textMatchShouldFailFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseFailure: RegExp(badRegExPattern),
+            snapshotPatternForFailureMatcher: 'RegExp/$badRegExPattern/',
+          );
         });
 
         topLevelQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldFailFor(queryName, queryGetter,
-              valueThatShouldCauseFailure: RegExp(badRegExPattern),
-              snapshotPatternForFailureMatcher: 'RegExp/$badRegExPattern/',
-              containerArgRequired: true);
+          textMatchShouldFailFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseFailure: RegExp(badRegExPattern),
+            snapshotPatternForFailureMatcher: 'RegExp/$badRegExPattern/',
+            containerArgRequired: true,
+          );
         });
       });
 
       group('returning the matching element(s) from the', () {
         scopedQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldSucceedFor(queryName, queryGetter,
-              valueThatShouldCauseSuccess: RegExp('^$queryShouldMatchOn\$'));
+          textMatchShouldSucceedFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseSuccess: RegExp('^$queryShouldMatchOn\$'),
+          );
         });
 
         topLevelQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldSucceedFor(queryName, queryGetter,
-              valueThatShouldCauseSuccess: RegExp('^$queryShouldMatchOn\$'), containerArgRequired: true);
+          textMatchShouldSucceedFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseSuccess: RegExp('^$queryShouldMatchOn\$'),
+            containerArgRequired: true,
+          );
         });
       });
     });
@@ -400,28 +441,41 @@ void testTextMatchTypes<E extends Element>(
     group('Function (TextMatch.toJs),', () {
       group('and a failure/null return value is expected for the', () {
         scopedQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldFailFor(queryName, queryGetter,
-              valueThatShouldCauseFailure: (content, el) => content == queryShouldNotMatchOn,
-              snapshotPatternForFailureMatcher: TextMatch.functionValueErrorMessage);
+          textMatchShouldFailFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseFailure: (content, el) => content == queryShouldNotMatchOn,
+            snapshotPatternForFailureMatcher: TextMatch.functionValueErrorMessage,
+          );
         });
 
         topLevelQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldFailFor(queryName, queryGetter,
-              valueThatShouldCauseFailure: (content, el) => content == queryShouldNotMatchOn,
-              snapshotPatternForFailureMatcher: TextMatch.functionValueErrorMessage,
-              containerArgRequired: true);
+          textMatchShouldFailFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseFailure: (content, el) => content == queryShouldNotMatchOn,
+            snapshotPatternForFailureMatcher: TextMatch.functionValueErrorMessage,
+            containerArgRequired: true,
+          );
         });
       });
 
       group('returning the matching element(s) from the', () {
         scopedQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldSucceedFor(queryName, queryGetter,
-              valueThatShouldCauseSuccess: (content, el) => content == queryShouldMatchOn);
+          textMatchShouldSucceedFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseSuccess: (content, el) => content == queryShouldMatchOn,
+          );
         });
 
         topLevelQueriesByName.forEach((queryName, queryGetter) {
-          textMatchShouldSucceedFor(queryName, queryGetter,
-              valueThatShouldCauseSuccess: (content, el) => content == queryShouldMatchOn, containerArgRequired: true);
+          textMatchShouldSucceedFor(
+            queryName,
+            queryGetter,
+            valueThatShouldCauseSuccess: (content, el) => content == queryShouldMatchOn,
+            containerArgRequired: true,
+          );
         });
       });
     });

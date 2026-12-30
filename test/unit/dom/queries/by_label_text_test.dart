@@ -29,23 +29,16 @@ void main() {
 
     late rtl.RenderResult view;
 
-    group(
-        'the selector argument can be specified to target only matching '
+    group('the selector argument can be specified to target only matching '
         'element(s) when more than one has matching label text:', () {
       setUp(() {
-        view = rtl.render(react.div(
-          {},
-          react.label(
+        view = rtl.render(
+          react.div(
             {},
-            'Username',
-            react.input({'type': 'text'}),
+            react.label({}, 'Username', react.input({'type': 'text'})),
+            react.label({}, 'Username', react.textarea({})),
           ),
-          react.label(
-            {},
-            'Username',
-            react.textarea({}),
-          ),
-        ));
+        );
 
         expect(view.queryAllByLabelText('Username'), hasLength(2));
       });
@@ -78,12 +71,15 @@ void main() {
 
         test('[no match]', () {
           expect(
-              () => view.getByLabelText('Username', selector: 'p'),
-              throwsA(allOf(
+            () => view.getByLabelText('Username', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('no form control was found associated to that label')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -95,12 +91,15 @@ void main() {
 
         test('[no matches]', () {
           expect(
-              () => view.getAllByLabelText('Username', selector: 'p'),
-              throwsA(allOf(
+            () => view.getAllByLabelText('Username', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('no form control was found associated to that label')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -111,12 +110,15 @@ void main() {
 
         test('[no match]', () async {
           expect(
-              () => view.findByLabelText('Username', selector: 'p'),
-              throwsA(allOf(
+            () => view.findByLabelText('Username', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('no form control was found associated to that label')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -128,12 +130,15 @@ void main() {
 
         test('[no matches]', () async {
           expect(
-              () => view.findAllByLabelText('Username', selector: 'p'),
-              throwsA(allOf(
+            () => view.findAllByLabelText('Username', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('no form control was found associated to that label')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
     });

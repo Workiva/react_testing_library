@@ -48,9 +48,9 @@ void main() {
 
           test('that fails', () async {
             expect(
-                () =>
-                    rtl.waitFor(() => expect(view.container.contains(rootElement), isFalse), container: view.container),
-                throwsA(isA<TestFailure>()));
+              () => rtl.waitFor(() => expect(view.container.contains(rootElement), isFalse), container: view.container),
+              throwsA(isA<TestFailure>()),
+            );
           }, timeout: asyncQueryTestTimeout);
 
           group('that is placed within an asynchronous function body', () {
@@ -62,18 +62,17 @@ void main() {
               });
             }, timeout: asyncQueryTestTimeout);
 
-            test(
-                'and never succeeds before timeout, throwing the consumer TestFailure instead of a generic TimeoutException',
-                () async {
+            test('and never succeeds before timeout, throwing the consumer TestFailure instead of a generic TimeoutException', () async {
               var numRuns = 0;
               expect(
-                  () => rtl.waitFor(() async {
-                        if (numRuns < 4) {
-                          numRuns++;
-                        }
-                        expect(numRuns, 5);
-                      }),
-                  throwsA(isA<TestFailure>()));
+                () => rtl.waitFor(() async {
+                  if (numRuns < 4) {
+                    numRuns++;
+                  }
+                  expect(numRuns, 5);
+                }),
+                throwsA(isA<TestFailure>()),
+              );
             }, timeout: asyncQueryTestTimeout);
           });
         });
@@ -84,13 +83,17 @@ void main() {
           final timeout = delay * 3;
 
           var runCount = 0;
-          await rtl.waitFor(() async {
-            runCount++;
-            if (runCount == 1) {
-              await Future.delayed(delay);
-              throw Exception();
-            }
-          }, timeout: timeout, interval: interval);
+          await rtl.waitFor(
+            () async {
+              runCount++;
+              if (runCount == 1) {
+                await Future.delayed(delay);
+                throw Exception();
+              }
+            },
+            timeout: timeout,
+            interval: interval,
+          );
           expect(runCount, 2);
         }, timeout: asyncQueryTestTimeout);
 
@@ -98,8 +101,10 @@ void main() {
           test('completes', () async {
             final completer = Completer();
             // Use expectLater so we can wait for the waitFor call to complete before we complete the completer.
-            await expectLater(() => rtl.waitFor(() async => completer.future, timeout: Duration.zero),
-                throwsA(isA<TimeoutException>()));
+            await expectLater(
+              () => rtl.waitFor(() async => completer.future, timeout: Duration.zero),
+              throwsA(isA<TimeoutException>()),
+            );
             completer.complete();
 
             // Give uncaught async errors time to get handled by the test zone, failing this test
@@ -109,8 +114,10 @@ void main() {
           test('errors', () async {
             final completer = Completer();
             // Use expectLater so we can wait for the waitFor call to complete before we complete the completer.
-            await expectLater(() => rtl.waitFor(() async => completer.future, timeout: Duration.zero),
-                throwsA(isA<TimeoutException>()));
+            await expectLater(
+              () => rtl.waitFor(() async => completer.future, timeout: Duration.zero),
+              throwsA(isA<TimeoutException>()),
+            );
             completer.completeError(Exception());
 
             // Give uncaught async errors time to get handled by the test zone, failing this test
@@ -119,8 +126,10 @@ void main() {
         });
 
         test('a function that throws an arbitrary error, rethrows the error thrown by the expectation', () async {
-          expect(() => rtl.waitFor(() => throw ExceptionForTesting(), container: view.container),
-              throwsA(isA<ExceptionForTesting>()));
+          expect(
+            () => rtl.waitFor(() => throw ExceptionForTesting(), container: view.container),
+            throwsA(isA<ExceptionForTesting>()),
+          );
         }, timeout: asyncQueryTestTimeout);
 
         group('a getBy* query', () {
@@ -132,11 +141,14 @@ void main() {
           test('that fails, throws the error returned from the expectation', () async {
             expect(view.queryByAltText('waitFor'), isNull, reason: 'test setup sanity check');
             expect(
-                () => rtl.waitFor(() => view.getByAltText('somethingThatDoesNotExist'), container: view.container),
-                throwsA(allOf(
+              () => rtl.waitFor(() => view.getByAltText('somethingThatDoesNotExist'), container: view.container),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('alt text: somethingThatDoesNotExist')),
-                )));
+                ),
+              ),
+            );
           }, timeout: asyncQueryTestTimeout);
         });
 
@@ -150,24 +162,29 @@ void main() {
             test('when it completes sooner than the timeout', () async {
               expect(view.queryByAltText('waitFor'), isNull, reason: 'test setup sanity check');
               expect(
-                  () => rtl.waitFor(
-                      () => view.findByAltText('somethingThatDoesNotExist', timeout: asyncQueryTimeout ~/ 2),
-                      container: view.container),
-                  throwsA(allOf(
+                () => rtl.waitFor(
+                  () => view.findByAltText('somethingThatDoesNotExist', timeout: asyncQueryTimeout ~/ 2),
+                  container: view.container,
+                ),
+                throwsA(
+                  allOf(
                     isA<TestingLibraryElementError>(),
                     hasToStringValue(contains('alt text: somethingThatDoesNotExist')),
-                  )));
+                  ),
+                ),
+              );
             }, timeout: asyncQueryTestTimeout);
 
             test('unless the timeout duration is less than the timeout duration of the query', () async {
               expect(view.queryByAltText('waitFor'), isNull, reason: 'test setup sanity check');
               expect(
-                  rtl.waitFor(() => view.findByAltText('somethingThatDoesNotExist'),
-                      container: view.container, timeout: asyncQueryTimeout ~/ 2),
-                  throwsA(allOf(
-                    isA<TimeoutException>(),
-                    hasToStringValue(contains('Timed out in waitFor after')),
-                  )));
+                rtl.waitFor(
+                  () => view.findByAltText('somethingThatDoesNotExist'),
+                  container: view.container,
+                  timeout: asyncQueryTimeout ~/ 2,
+                ),
+                throwsA(allOf(isA<TimeoutException>(), hasToStringValue(contains('Timed out in waitFor after')))),
+              );
             }, timeout: asyncQueryTestTimeout);
           });
         });
@@ -175,15 +192,21 @@ void main() {
 
       test('when onTimeout is customized', () async {
         expect(
-            () => rtl.waitFor(() => expect(view.container.contains(rootElement), isFalse), container: view.container,
-                    onTimeout: (error) {
-                  return TimeoutException('This is a custom message\n\noriginalError: \n$error');
-                }),
-            throwsA(allOf(
+          () => rtl.waitFor(
+            () => expect(view.container.contains(rootElement), isFalse),
+            container: view.container,
+            onTimeout: (error) {
+              return TimeoutException('This is a custom message\n\noriginalError: \n$error');
+            },
+          ),
+          throwsA(
+            allOf(
               isA<TimeoutException>(),
               hasToStringValue(contains('This is a custom message')),
               hasToStringValue(contains('Expected')),
-            )));
+            ),
+          ),
+        );
       });
     });
 
@@ -198,23 +221,22 @@ void main() {
       setUp(() {
         expect(shortTimeout, lessThan(delayAfterWhichTheElementWillBeRemoved), reason: 'test setup sanity check');
 
-        view = rtl.render(react.div(
+        view = rtl.render(
+          react.div(
             {},
             'wontBeRemoved',
-            DelayedRenderOf(
-                {
-                  'childrenToRenderAfterDelay': elementsForQuerying('waitForElementToBeRemoved'),
-                },
-                react.div(
-                  {},
-                  react.div({}, 'willBeRemoved'),
-                  elementsForQuerying('waitForElementToBeRemoved'),
-                ))));
+            DelayedRenderOf({
+              'childrenToRenderAfterDelay': elementsForQuerying('waitForElementToBeRemoved'),
+            }, react.div({}, react.div({}, 'willBeRemoved'), elementsForQuerying('waitForElementToBeRemoved'))),
+          ),
+        );
         elementThatWillBeRemovedAfterDelay = view.getByText('willBeRemoved');
         elementThatWontBeRemoved = view.getByText('wontBeRemoved');
-        elementInDomButOutsideContainer = document.body!.append(DivElement()
-          ..id = 'notInScope'
-          ..text = 'notInScope');
+        elementInDomButOutsideContainer = document.body!.append(
+          DivElement()
+            ..id = 'notInScope'
+            ..text = 'notInScope',
+        );
       });
 
       tearDown(() {
@@ -225,21 +247,28 @@ void main() {
         group('an element that is present initially', () {
           test('and eventually removed before timeout, completes successfully', () async {
             expect(
-                () =>
-                    rtl.waitForElementToBeRemoved(() => elementThatWillBeRemovedAfterDelay, container: view.container),
-                returnsNormally);
+              () => rtl.waitForElementToBeRemoved(() => elementThatWillBeRemovedAfterDelay, container: view.container),
+              returnsNormally,
+            );
           }, timeout: asyncQueryTestTimeout);
 
           test('and is not removed before timeout, throws ', () async {
             expect(
-                () => rtl.waitForElementToBeRemoved(() => elementThatWillBeRemovedAfterDelay,
-                    container: view.container, timeout: shortTimeout),
-                throwsA(allOf(
+              () => rtl.waitForElementToBeRemoved(
+                () => elementThatWillBeRemovedAfterDelay,
+                container: view.container,
+                timeout: shortTimeout,
+              ),
+              throwsA(
+                allOf(
                   isA<TimeoutException>(),
                   hasToStringValue(
-                      contains('The element returned from the callback was still present in the container after')),
+                    contains('The element returned from the callback was still present in the container after'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(view.container))),
-                )));
+                ),
+              ),
+            );
           }, timeout: asyncQueryTestTimeout);
         });
 
@@ -247,23 +276,35 @@ void main() {
           expect(querySelector('#notInScope'), isNotNull, reason: 'test setup sanity check');
           expect(view.container, isNot(document.body), reason: 'test setup sanity check');
           expect(
-              () => rtl.waitForElementToBeRemoved(() => elementInDomButOutsideContainer, container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementToBeRemoved(() => elementInDomButOutsideContainer, container: view.container),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
-                hasToStringValue(contains(
-                    'The element returned from the callback was not present in the container at the time waitForElementToBeRemoved() was called')),
+                hasToStringValue(
+                  contains(
+                    'The element returned from the callback was not present in the container at the time waitForElementToBeRemoved() was called',
+                  ),
+                ),
                 hasToStringValue(contains(rtl.prettyDOM(view.container))),
-              )));
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
 
         test('an element that is never removed, throws with default timeout value', () async {
           expect(
-              () => rtl.waitForElementToBeRemoved(() => elementThatWontBeRemoved, container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementToBeRemoved(() => elementThatWontBeRemoved, container: view.container),
+            throwsA(
+              allOf(
                 isA<TimeoutException>(),
-                hasToStringValue(contains(
-                    'The element returned from the callback was still present in the container after ${asyncQueryTimeout.inMilliseconds}ms:')),
-              )));
+                hasToStringValue(
+                  contains(
+                    'The element returned from the callback was still present in the container after ${asyncQueryTimeout.inMilliseconds}ms:',
+                  ),
+                ),
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
       });
     });
@@ -281,27 +322,31 @@ void main() {
       setUp(() {
         expect(shortTimeout, lessThan(delayAfterWhichTheElementWillBeRemoved), reason: 'test setup sanity check');
 
-        view = rtl.render(DelayedRenderOf(
-          {
-            'childrenToRenderAfterDelay': elementsForQuerying('waitForElementToBeRemoved'),
-          },
-          react.div(
-            {},
-            react.div({}, 'willBeRemoved'),
-            react.div({}, 'willAlsoBeRemoved'),
-            react.div({}, 'willNotBeRemoved'),
-            elementsForQuerying('waitForElementToBeRemoved'),
+        view = rtl.render(
+          DelayedRenderOf(
+            {'childrenToRenderAfterDelay': elementsForQuerying('waitForElementToBeRemoved')},
+            react.div(
+              {},
+              react.div({}, 'willBeRemoved'),
+              react.div({}, 'willAlsoBeRemoved'),
+              react.div({}, 'willNotBeRemoved'),
+              elementsForQuerying('waitForElementToBeRemoved'),
+            ),
           ),
-        ));
+        );
         elementThatWillBeRemovedAfterDelay = view.getByText('willBeRemoved');
         anotherElementThatWillBeRemovedAfterDelay = view.getByText('willAlsoBeRemoved');
         elementThatWillNotBeRemovedAfterDelay = view.getByText('willNotBeRemoved');
-        elementInDomButOutsideContainer = document.body!.append(DivElement()
-          ..id = 'notInScope'
-          ..text = 'notInScope');
-        anotherElementInDomButOutsideContainer = document.body!.append(DivElement()
-          ..id = 'alsoNotInScope'
-          ..text = 'alsoNotInScope');
+        elementInDomButOutsideContainer = document.body!.append(
+          DivElement()
+            ..id = 'notInScope'
+            ..text = 'notInScope',
+        );
+        anotherElementInDomButOutsideContainer = document.body!.append(
+          DivElement()
+            ..id = 'alsoNotInScope'
+            ..text = 'alsoNotInScope',
+        );
       });
 
       tearDown(() {
@@ -317,116 +362,154 @@ void main() {
 
           test('and not removed before timeout, throws ', () async {
             expect(
-                () => rtl.waitForElementsToBeRemoved(() => [elementThatWillBeRemovedAfterDelay],
-                    container: view.container, timeout: shortTimeout),
-                throwsA(allOf(
+              () => rtl.waitForElementsToBeRemoved(
+                () => [elementThatWillBeRemovedAfterDelay],
+                container: view.container,
+                timeout: shortTimeout,
+              ),
+              throwsA(
+                allOf(
                   isA<TimeoutException>(),
                   hasToStringValue(
-                      contains('The element returned from the callback was still present in the container after')),
+                    contains('The element returned from the callback was still present in the container after'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(view.container))),
-                )));
+                ),
+              ),
+            );
           }, timeout: asyncQueryTestTimeout);
         });
 
         group('more than one element that is present initially', () {
           test('all of which are eventually removed before timeout, completes successfully', () async {
             expect(
-                () => rtl.waitForElementsToBeRemoved(
-                    () => [
-                          elementThatWillBeRemovedAfterDelay,
-                          anotherElementThatWillBeRemovedAfterDelay,
-                        ],
-                    container: view.container),
-                returnsNormally);
+              () => rtl.waitForElementsToBeRemoved(
+                () => [elementThatWillBeRemovedAfterDelay, anotherElementThatWillBeRemovedAfterDelay],
+                container: view.container,
+              ),
+              returnsNormally,
+            );
           }, timeout: asyncQueryTestTimeout);
 
           test('one of which is not removed before timeout, throws ', () async {
             expect(
-                () => rtl.waitForElementsToBeRemoved(
-                    () => [
-                          elementThatWillBeRemovedAfterDelay,
-                          anotherElementThatWillBeRemovedAfterDelay,
-                          elementThatWillNotBeRemovedAfterDelay,
-                        ],
-                    container: view.container,
-                    timeout: shortTimeout),
-                throwsA(allOf(
+              () => rtl.waitForElementsToBeRemoved(
+                () => [
+                  elementThatWillBeRemovedAfterDelay,
+                  anotherElementThatWillBeRemovedAfterDelay,
+                  elementThatWillNotBeRemovedAfterDelay,
+                ],
+                container: view.container,
+                timeout: shortTimeout,
+              ),
+              throwsA(
+                allOf(
                   isA<TimeoutException>(),
                   hasToStringValue(
-                      contains('The element returned from the callback was still present in the container after')),
+                    contains('The element returned from the callback was still present in the container after'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(view.container))),
-                )));
+                ),
+              ),
+            );
           }, timeout: asyncQueryTestTimeout);
         });
 
         test('a single element that is not present in the container initially, throws', () async {
           expect(
-              () => rtl.waitForElementsToBeRemoved(() => [elementInDomButOutsideContainer], container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementsToBeRemoved(() => [elementInDomButOutsideContainer], container: view.container),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
-                hasToStringValue(contains(
-                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called')),
+                hasToStringValue(
+                  contains(
+                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called',
+                  ),
+                ),
                 hasToStringValue(contains(rtl.prettyDOM(view.container))),
-              )));
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
 
         test('more than one element - one of which is not present in the container initially, throws', () async {
           expect(
-              () => rtl.waitForElementsToBeRemoved(
-                  () => [
-                        elementThatWillBeRemovedAfterDelay,
-                        elementInDomButOutsideContainer,
-                      ],
-                  container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementsToBeRemoved(
+              () => [elementThatWillBeRemovedAfterDelay, elementInDomButOutsideContainer],
+              container: view.container,
+            ),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
-                hasToStringValue(contains(
-                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called')),
+                hasToStringValue(
+                  contains(
+                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called',
+                  ),
+                ),
                 hasToStringValue(contains(rtl.prettyDOM(view.container))),
-              )));
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
 
-        test('more than one element - more than one of which are not present in the container initially, throws',
-            () async {
-          expect(
+        test(
+          'more than one element - more than one of which are not present in the container initially, throws',
+          () async {
+            expect(
               () => rtl.waitForElementsToBeRemoved(
-                  () => [
-                        elementThatWillBeRemovedAfterDelay,
-                        elementInDomButOutsideContainer,
-                        anotherElementInDomButOutsideContainer,
-                      ],
-                  container: view.container),
-              throwsA(allOf(
-                isA<TestingLibraryElementError>(),
-                hasToStringValue(contains(
-                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called')),
-                hasToStringValue(contains(rtl.prettyDOM(view.container))),
-              )));
-        }, timeout: asyncQueryTestTimeout);
+                () => [
+                  elementThatWillBeRemovedAfterDelay,
+                  elementInDomButOutsideContainer,
+                  anotherElementInDomButOutsideContainer,
+                ],
+                container: view.container,
+              ),
+              throwsA(
+                allOf(
+                  isA<TestingLibraryElementError>(),
+                  hasToStringValue(
+                    contains(
+                      'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called',
+                    ),
+                  ),
+                  hasToStringValue(contains(rtl.prettyDOM(view.container))),
+                ),
+              ),
+            );
+          },
+          timeout: asyncQueryTestTimeout,
+        );
 
         test('more than one element - all of which are not present in the container initially, throws', () async {
           expect(
-              () => rtl.waitForElementsToBeRemoved(
-                  () => [
-                        elementInDomButOutsideContainer,
-                        anotherElementInDomButOutsideContainer,
-                      ],
-                  container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementsToBeRemoved(
+              () => [elementInDomButOutsideContainer, anotherElementInDomButOutsideContainer],
+              container: view.container,
+            ),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
-                hasToStringValue(contains(
-                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called')),
+                hasToStringValue(
+                  contains(
+                    'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called',
+                  ),
+                ),
                 hasToStringValue(contains(rtl.prettyDOM(view.container))),
-              )));
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
 
         test('an empty list, throws', () async {
           expect(
-              () => rtl.waitForElementsToBeRemoved(() => [], container: view.container),
-              throwsA(allOf(
+            () => rtl.waitForElementsToBeRemoved(() => [], container: view.container),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('The callback must return one or more non-null Elements.')),
-              )));
+              ),
+            ),
+          );
         }, timeout: asyncQueryTestTimeout);
       });
     });

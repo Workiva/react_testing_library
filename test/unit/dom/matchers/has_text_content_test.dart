@@ -45,13 +45,18 @@ void main() {
 
       test('RegExp', () {
         shouldPass(rootElement, hasTextContent(RegExp(r'^The.*dog$')));
-        shouldPass(rootElement,
-            hasTextContent(RegExp(r'^The quick BROWN fox jumps over the \(lazy\) dog$', caseSensitive: false)));
+        shouldPass(
+          rootElement,
+          hasTextContent(RegExp(r'^The quick BROWN fox jumps over the \(lazy\) dog$', caseSensitive: false)),
+        );
       });
 
       test('a matcher that matches the element text content', () {
-        shouldPass(rootElement, hasTextContent(),
-            reason: 'A null expected value should be treated as `allOf(isA<String>(), isNotEmpty)`');
+        shouldPass(
+          rootElement,
+          hasTextContent(),
+          reason: 'A null expected value should be treated as `allOf(isA<String>(), isNotEmpty)`',
+        );
         shouldPass(rootElement, isNot(hasTextContent('john doe')));
         shouldPass(rootElement, hasTextContent(startsWith('The quick ')));
         shouldPass(rootElement, hasTextContent(matches(RegExp(r'^The.*dog$'))));
@@ -61,33 +66,36 @@ void main() {
     group('provides a useful failure message when', () {
       test('the first argument of `expect()` is not a valid HTML Element', () {
         shouldFail(
-            'Not an HTML Element',
-            hasTextContent('Not an HTML Element'),
-            allOf(
-              contains('Expected: An HTML Element with text content value of \'Not an HTML Element\''),
-              contains('Actual: \'Not an HTML Element\''),
-              contains('Which: $notAnElementMismatchDescription'),
-            ));
+          'Not an HTML Element',
+          hasTextContent('Not an HTML Element'),
+          allOf(
+            contains('Expected: An HTML Element with text content value of \'Not an HTML Element\''),
+            contains('Actual: \'Not an HTML Element\''),
+            contains('Which: $notAnElementMismatchDescription'),
+          ),
+        );
       });
 
       test('the String provided is not found within the provided element\'s text content', () {
         shouldFail(
-            rootElement,
-            hasTextContent('The Dog'),
-            allOf(
-              contains('Expected: An HTML Element with text content value of \'The Dog\''),
-              contains('Which: has text content with value \'The quick brown fox jumps over the (lazy) dog\''),
-            ));
+          rootElement,
+          hasTextContent('The Dog'),
+          allOf(
+            contains('Expected: An HTML Element with text content value of \'The Dog\''),
+            contains('Which: has text content with value \'The quick brown fox jumps over the (lazy) dog\''),
+          ),
+        );
       });
 
       test('the RegExp provided does not have a match within the provided element\'s text content', () {
         shouldFail(
-            rootElement,
-            hasTextContent(RegExp(r'jumps over the$')),
-            allOf(
-              contains('Expected: An HTML Element with text content value of match \'jumps over the\$\''),
-              contains('Which: has text content with value \'The quick brown fox jumps over the (lazy) dog\''),
-            ));
+          rootElement,
+          hasTextContent(RegExp(r'jumps over the$')),
+          allOf(
+            contains('Expected: An HTML Element with text content value of match \'jumps over the\$\''),
+            contains('Which: has text content with value \'The quick brown fox jumps over the (lazy) dog\''),
+          ),
+        );
       });
     });
   });

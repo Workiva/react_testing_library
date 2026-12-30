@@ -53,8 +53,7 @@ E getByAltText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getByAltText(text, exact: exact, normalizer: normalizer);
+}) => within(container).getByAltText(text, exact: exact, normalizer: normalizer);
 
 /// Returns a list of [ImageElement]s, [InputElement]s and/or [AreaElement]s  with the given [text] as the value of
 /// the `alt` attribute, defaulting to an [exact] match.
@@ -85,8 +84,7 @@ List<E> getAllByAltText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getAllByAltText(text, exact: exact, normalizer: normalizer);
+}) => within(container).getAllByAltText(text, exact: exact, normalizer: normalizer);
 
 /// Returns a single [ImageElement], [InputElement] or [AreaElement] with the given [text] as the value of
 /// the `alt` attribute, defaulting to an [exact] match.
@@ -117,8 +115,7 @@ E? queryByAltText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryByAltText(text, exact: exact, normalizer: normalizer);
+}) => within(container).queryByAltText(text, exact: exact, normalizer: normalizer);
 
 /// Returns a list of [ImageElement]s, [InputElement]s and/or [AreaElement]s  with the given [text] as the value of
 /// the `alt` attribute, defaulting to an [exact] match.
@@ -149,8 +146,7 @@ List<E> queryAllByAltText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryAllByAltText(text, exact: exact, normalizer: normalizer);
+}) => within(container).queryAllByAltText(text, exact: exact, normalizer: normalizer);
 
 /// Returns a future with a single [ImageElement], [InputElement] or [AreaElement] value with the given [text]
 /// as the value of the `alt` attribute, defaulting to an [exact] match after waiting `1000ms`
@@ -196,14 +192,15 @@ Future<E> findByAltText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByAltText(text,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByAltText(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of [ImageElement]s, [InputElement]s and/or [AreaElement]s with the given [text]
 /// as the value of the `alt` attribute, defaulting to an [exact] match after waiting `1000ms`
@@ -249,14 +246,15 @@ Future<List<E>> findAllByAltText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByAltText(text,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByAltText(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByDisplayValue
@@ -291,8 +289,7 @@ E getByDisplayValue<E extends Element>(
   /*TextMatch*/ dynamic value, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
+}) => within(container).getByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
 
 /// Returns a list of [InputElement]s, [TextAreaElement]s or [SelectElement]s that have the matching [value] displayed,
 /// defaulting to an [exact] match.
@@ -323,8 +320,7 @@ List<E> getAllByDisplayValue<E extends Element>(
   /*TextMatch*/ dynamic value, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getAllByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
+}) => within(container).getAllByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
 
 /// Returns a single [InputElement], [TextAreaElement] or [SelectElement] that has the matching [value] displayed,
 /// defaulting to an [exact] match.
@@ -355,8 +351,7 @@ E? queryByDisplayValue<E extends Element>(
   /*TextMatch*/ dynamic value, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
+}) => within(container).queryByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
 
 /// Returns a list of [InputElement]s, [TextAreaElement]s or [SelectElement]s that have the matching [value] displayed,
 /// defaulting to an [exact] match.
@@ -387,8 +382,7 @@ List<E> queryAllByDisplayValue<E extends Element>(
   /*TextMatch*/ dynamic value, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryAllByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
+}) => within(container).queryAllByDisplayValue<E>(value, exact: exact, normalizer: normalizer);
 
 /// Returns a future with a single [InputElement], [TextAreaElement] or [SelectElement] that has the matching [value] displayed,
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -433,14 +427,15 @@ Future<E> findByDisplayValue<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByDisplayValue<E>(value,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByDisplayValue<E>(
+  value,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of [InputElement], [TextAreaElement] or [SelectElement] that has the matching [value] displayed,
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -485,14 +480,15 @@ Future<List<E>> findAllByDisplayValue<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByDisplayValue<E>(value,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByDisplayValue<E>(
+  value,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByLabelText
@@ -527,8 +523,7 @@ E getByLabelText<E extends Element>(
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
-}) =>
-    within(container).getByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
+}) => within(container).getByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
 
 /// Returns a list of elements that are associated with a [LabelElement] with the given [text],
 /// defaulting to an [exact] match.
@@ -559,8 +554,7 @@ List<E> getAllByLabelText<E extends Element>(
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
-}) =>
-    within(container).getAllByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
+}) => within(container).getAllByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
 
 /// Returns a single element that is associated with a [LabelElement] with the given [text],
 /// defaulting to an [exact] match.
@@ -591,8 +585,7 @@ E? queryByLabelText<E extends Element>(
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
-}) =>
-    within(container).queryByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
+}) => within(container).queryByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
 
 /// Returns a list of elements that are associated with a [LabelElement] with the given [text],
 /// defaulting to an [exact] match.
@@ -623,8 +616,7 @@ List<E> queryAllByLabelText<E extends Element>(
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
-}) =>
-    within(container).queryAllByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
+}) => within(container).queryAllByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector);
 
 /// Returns a future with a single element that is associated with a [LabelElement] with the given [text],
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -669,15 +661,16 @@ Future<E> findByLabelText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByLabelText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByLabelText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  selector: selector,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements that are associated with a [LabelElement] with the given [text],
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -722,15 +715,16 @@ Future<List<E>> findAllByLabelText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByLabelText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByLabelText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  selector: selector,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByPlaceholderText
@@ -765,8 +759,7 @@ E getByPlaceholderText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
+}) => within(container).getByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [text] as the value of the `placeholder` attribute,
 /// defaulting to an [exact] match.
@@ -797,8 +790,7 @@ List<E> getAllByPlaceholderText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getAllByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
+}) => within(container).getAllByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
 
 /// Returns a single element with the given [text] as the value of the `placeholder` attribute,
 /// defaulting to an [exact] match.
@@ -829,8 +821,7 @@ E? queryByPlaceholderText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
+}) => within(container).queryByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [text] as the value of the `placeholder` attribute,
 /// defaulting to an [exact] match.
@@ -861,8 +852,7 @@ List<E> queryAllByPlaceholderText<E extends Element>(
   /*TextMatch*/ dynamic text, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryAllByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
+}) => within(container).queryAllByPlaceholderText<E>(text, exact: exact, normalizer: normalizer);
 
 /// Returns a future with a single element value with the given [text] as the value of the `placeholder` attribute,
 /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -907,14 +897,15 @@ Future<E> findByPlaceholderText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByPlaceholderText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByPlaceholderText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements with the given [text] as the value of the `placeholder` attribute,
 /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -959,14 +950,15 @@ Future<List<E>> findAllByPlaceholderText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByPlaceholderText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByPlaceholderText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByRole
@@ -1014,18 +1006,19 @@ E getByRole<E extends Element>(
   bool? expanded,
   bool queryFallbacks = false,
   int? level,
-}) =>
-    within(container).getByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level);
+}) => within(container).getByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+);
 
 /// Returns a list of elements with the given [role] value, defaulting to an [exact] match.
 ///
@@ -1069,18 +1062,19 @@ List<E> getAllByRole<E extends Element>(
   bool? expanded,
   bool queryFallbacks = false,
   int? level,
-}) =>
-    within(container).getAllByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level);
+}) => within(container).getAllByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+);
 
 /// Returns a single element with the given [role] value, defaulting to an [exact] match.
 ///
@@ -1124,18 +1118,19 @@ E? queryByRole<E extends Element>(
   bool? expanded,
   bool queryFallbacks = false,
   int? level,
-}) =>
-    within(container).queryByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level);
+}) => within(container).queryByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+);
 
 /// Returns a list of elements with the given [role] value, defaulting to an [exact] match.
 ///
@@ -1180,18 +1175,19 @@ List<E> queryAllByRole<E extends Element>(
   bool? expanded,
   bool queryFallbacks = false,
   int? level,
-}) =>
-    within(container).queryAllByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level);
+}) => within(container).queryAllByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+);
 
 /// Returns a future with a single element value with the given [role] value, defaulting to an [exact] match after
 /// waiting 1000ms (or the provided [timeout] duration).
@@ -1251,22 +1247,23 @@ Future<E> findByRole<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements with the given [role] value, defaulting to an [exact] match after
 /// waiting 1000ms (or the provided [timeout] duration).
@@ -1326,22 +1323,23 @@ Future<List<E>> findAllByRole<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByRole<E>(role,
-        exact: exact,
-        normalizer: normalizer,
-        hidden: hidden,
-        name: name,
-        selected: selected,
-        checked: checked,
-        pressed: pressed,
-        expanded: expanded,
-        queryFallbacks: queryFallbacks,
-        level: level,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByRole<E>(
+  role,
+  exact: exact,
+  normalizer: normalizer,
+  hidden: hidden,
+  name: name,
+  selected: selected,
+  checked: checked,
+  pressed: pressed,
+  expanded: expanded,
+  queryFallbacks: queryFallbacks,
+  level: level,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByTestId
@@ -1376,8 +1374,7 @@ E getByTestId<E extends Element>(
   /*TextMatch*/ dynamic testId, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getByTestId<E>(testId, exact: exact, normalizer: normalizer);
+}) => within(container).getByTestId<E>(testId, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [testId] value for the `data-test-id` attribute,
 /// defaulting to an [exact] match.
@@ -1408,8 +1405,7 @@ List<E> getAllByTestId<E extends Element>(
   /*TextMatch*/ dynamic testId, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getAllByTestId<E>(testId, exact: exact, normalizer: normalizer);
+}) => within(container).getAllByTestId<E>(testId, exact: exact, normalizer: normalizer);
 
 /// Returns a single element with the given [testId] value for the `data-test-id` attribute,
 /// defaulting to an [exact] match.
@@ -1440,8 +1436,7 @@ E? queryByTestId<E extends Element>(
   /*TextMatch*/ dynamic testId, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryByTestId<E>(testId, exact: exact, normalizer: normalizer);
+}) => within(container).queryByTestId<E>(testId, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [testId] value for the `data-test-id` attribute,
 /// defaulting to an [exact] match.
@@ -1472,8 +1467,7 @@ List<E> queryAllByTestId<E extends Element>(
   /*TextMatch*/ dynamic testId, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryAllByTestId<E>(testId, exact: exact, normalizer: normalizer);
+}) => within(container).queryAllByTestId<E>(testId, exact: exact, normalizer: normalizer);
 
 /// Returns a future with a single element value with the given [testId] value for the `data-test-id` attribute,
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -1518,14 +1512,15 @@ Future<E> findByTestId<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByTestId<E>(testId,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByTestId<E>(
+  testId,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements with the given [testId] value for the `data-test-id` attribute,
 /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -1570,14 +1565,15 @@ Future<List<E>> findAllByTestId<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByTestId<E>(testId,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByTestId<E>(
+  testId,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByText
@@ -1615,8 +1611,7 @@ E getByText<E extends Element>(
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
   /*String|bool*/ dynamic ignore = 'script',
-}) =>
-    within(container).getByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
+}) => within(container).getByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
 
 /// Returns a list of elements with the given [text] content, defaulting to an [exact] match.
 ///
@@ -1650,8 +1645,7 @@ List<E> getAllByText<E extends Element>(
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
   /*String|bool*/ dynamic ignore = 'script',
-}) =>
-    within(container).getAllByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
+}) => within(container).getAllByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
 
 /// Returns a single element with the given [text] content, defaulting to an [exact] match.
 ///
@@ -1685,8 +1679,7 @@ E? queryByText<E extends Element>(
   NormalizerFn Function([NormalizerOptions?])? normalizer,
   String? selector,
   /*String|bool*/ dynamic ignore = 'script',
-}) =>
-    within(container).queryByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
+}) => within(container).queryByText<E>(text, exact: exact, normalizer: normalizer, selector: selector, ignore: ignore);
 
 /// Returns a list of elements with the given [text] content, defaulting to an [exact] match.
 ///
@@ -1770,16 +1763,17 @@ Future<E> findByText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        ignore: ignore,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  selector: selector,
+  ignore: ignore,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements with the given [text] content, defaulting to an [exact] match after
 /// waiting 1000ms (or the provided [timeout] duration).
@@ -1828,16 +1822,17 @@ Future<List<E>> findAllByText<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByText<E>(text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-        ignore: ignore,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByText<E>(
+  text,
+  exact: exact,
+  normalizer: normalizer,
+  selector: selector,
+  ignore: ignore,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 // ----------------------------------------------------
 //  ByTitle
@@ -1872,8 +1867,7 @@ E getByTitle<E extends Element>(
   /*TextMatch*/ dynamic title, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getByTitle<E>(title, exact: exact, normalizer: normalizer);
+}) => within(container).getByTitle<E>(title, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [title] as the value of the `title` attribute,
 /// defaulting to an [exact] match.
@@ -1904,8 +1898,7 @@ List<E> getAllByTitle<E extends Element>(
   /*TextMatch*/ dynamic title, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).getAllByTitle<E>(title, exact: exact, normalizer: normalizer);
+}) => within(container).getAllByTitle<E>(title, exact: exact, normalizer: normalizer);
 
 /// Returns a single element with the given [title] as the value of the `title` attribute,
 /// defaulting to an [exact] match.
@@ -1936,8 +1929,7 @@ E? queryByTitle<E extends Element>(
   /*TextMatch*/ dynamic title, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryByTitle<E>(title, exact: exact, normalizer: normalizer);
+}) => within(container).queryByTitle<E>(title, exact: exact, normalizer: normalizer);
 
 /// Returns a list of elements with the given [title] as the value of the `title` attribute,
 /// defaulting to an [exact] match.
@@ -1968,8 +1960,7 @@ List<E> queryAllByTitle<E extends Element>(
   /*TextMatch*/ dynamic title, {
   bool exact = true,
   NormalizerFn Function([NormalizerOptions?])? normalizer,
-}) =>
-    within(container).queryAllByTitle<E>(title, exact: exact, normalizer: normalizer);
+}) => within(container).queryAllByTitle<E>(title, exact: exact, normalizer: normalizer);
 
 /// Returns a future with a single element value with the given [title] as the value of the `title` attribute,
 /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -2014,14 +2005,15 @@ Future<E> findByTitle<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findByTitle<E>(title,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findByTitle<E>(
+  title,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
 
 /// Returns a list of elements with the given [title] as the value of the `title` attribute,
 /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -2066,11 +2058,12 @@ Future<List<E>> findAllByTitle<E extends Element>(
   Duration interval = defaultAsyncCallbackCheckInterval,
   QueryTimeoutFn? onTimeout,
   MutationObserverOptions mutationObserverOptions = defaultMutationObserverOptions,
-}) =>
-    within(container).findAllByTitle<E>(title,
-        exact: exact,
-        normalizer: normalizer,
-        timeout: timeout,
-        interval: interval,
-        onTimeout: onTimeout,
-        mutationObserverOptions: mutationObserverOptions);
+}) => within(container).findAllByTitle<E>(
+  title,
+  exact: exact,
+  normalizer: normalizer,
+  timeout: timeout,
+  interval: interval,
+  onTimeout: onTimeout,
+  mutationObserverOptions: mutationObserverOptions,
+);
