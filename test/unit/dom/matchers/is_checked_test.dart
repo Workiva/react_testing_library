@@ -25,43 +25,27 @@ void main() {
   group('isChecked matcher', () {
     group('passes when provided a valid Element that can be checked - is checked:', () {
       test('CheckboxInputElement', () {
-        final view = render(react.input({
-          'type': 'checkbox',
-          'defaultChecked': true,
-        }));
+        final view = render(react.input({'type': 'checkbox', 'defaultChecked': true}));
         shouldPass(view.getByRole('checkbox'), isChecked);
       });
 
       test('An element with role="checkbox"', () {
-        final view = render(react.div({
-          'role': 'checkbox',
-          'aria-checked': 'true',
-        }));
+        final view = render(react.div({'role': 'checkbox', 'aria-checked': 'true'}));
         shouldPass(view.getByRole('checkbox'), isChecked);
       });
 
       test('RadioInputElement', () {
-        final view = render(react.input({
-          'type': 'radio',
-          'name': 'something',
-          'defaultChecked': true,
-        }));
+        final view = render(react.input({'type': 'radio', 'name': 'something', 'defaultChecked': true}));
         shouldPass(view.getByRole('radio'), isChecked);
       });
 
       test('An element with role="radio"', () {
-        final view = render(react.div({
-          'role': 'radio',
-          'aria-checked': 'true',
-        }));
+        final view = render(react.div({'role': 'radio', 'aria-checked': 'true'}));
         shouldPass(view.getByRole('radio'), isChecked);
       });
 
       test('An element with role="switch"', () {
-        final view = render(react.div({
-          'role': 'switch',
-          'aria-checked': 'true',
-        }));
+        final view = render(react.div({'role': 'switch', 'aria-checked': 'true'}));
         shouldPass(view.getByRole('switch'), isChecked);
       });
     });
@@ -80,10 +64,7 @@ void main() {
       });
 
       test('the matched item is not checked', () {
-        final view = render(react.input({
-          'type': 'checkbox',
-          'defaultChecked': false,
-        }));
+        final view = render(react.input({'type': 'checkbox', 'defaultChecked': false}));
         shouldFail(view.getByRole('checkbox'), isChecked, contains('Which: is not checked.'));
       });
     });

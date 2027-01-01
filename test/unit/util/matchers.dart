@@ -39,8 +39,17 @@ Matcher toThrowErrorMatchingInlineSnapshot(
   final snapshotMatcher = hasToStringValue(stringSnapshotMatcher);
   final prettyDomMatcher = hasToStringValue(stringPrettyDomMatcher);
 
-  return throwsA(allOf(isA<TestingLibraryElementError>(), errorNameMatcher, snapshotMatcher, prettyDomMatcher,
-      arbitraryMatcher1, arbitraryMatcher2, arbitraryMatcher3));
+  return throwsA(
+    allOf(
+      isA<TestingLibraryElementError>(),
+      errorNameMatcher,
+      snapshotMatcher,
+      prettyDomMatcher,
+      arbitraryMatcher1,
+      arbitraryMatcher2,
+      arbitraryMatcher3,
+    ),
+  );
 }
 
 /// The value to use in the `templatePattern` argument of [buildContainsPatternUsing].
@@ -65,7 +74,8 @@ const valueNotFoundPlaceholder = 'replaced_with_value_not_found_by_query';
 Matcher buildContainsPatternUsing(String templatePattern, String expectedValueThatWasNotFound) {
   if (!templatePattern.contains(valueNotFoundPlaceholder)) {
     throw ArgumentError(
-        'The buildContainsPatternUsing matcher should only be used if the first argument contains `valueNotFoundPlaceholder`');
+      'The buildContainsPatternUsing matcher should only be used if the first argument contains `valueNotFoundPlaceholder`',
+    );
   }
 
   if (expectedValueThatWasNotFound == TextMatch.functionValueErrorMessage &&

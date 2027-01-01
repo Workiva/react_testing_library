@@ -49,10 +49,7 @@ void logRoles(Node container, {bool hidden = false}) =>
     printConsoleLogs(() => _logRoles(container, jsifyAndAllowInterop({'hidden': hidden}) as JsMap));
 
 @JS('rtl.getRoles')
-external JsMap _getRoles(
-  Node container,
-  JsMap options,
-);
+external JsMap _getRoles(Node container, JsMap options);
 
 /// Returns whether or not [element] should be excluded from the accessibility
 /// API by the browser.
@@ -67,7 +64,4 @@ external JsMap _getRoles(
 external bool isInaccessible(Element element);
 
 @JS('rtl.logRoles')
-external JsMap _logRoles(
-  Node dom,
-  JsMap options,
-);
+external JsMap _logRoles(Node dom, JsMap options);

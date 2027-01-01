@@ -33,11 +33,7 @@ class JsRenderResult {
   external Node get container;
   external Node get baseElement;
 
-  external void debug([
-    Node? baseElement,
-    int? maxLength,
-    PrettyDomOptions? options,
-  ]);
+  external void debug([Node? baseElement, int? maxLength, PrettyDomOptions? options]);
 
   external void rerender(ReactElement ui);
 

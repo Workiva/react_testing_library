@@ -71,12 +71,12 @@ class _HasTextContent extends CustomMatcher with ElementTextContentMatcherMixin 
   final bool normalizeWhitespace;
 
   _HasTextContent(dynamic expectedTextContent, {this.normalizeWhitespace = true})
-      : expectedTextContent = ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedTextContent),
-        super(
-          'An HTML Element with text content value of',
-          'text content',
-          ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedTextContent),
-        );
+    : expectedTextContent = ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedTextContent),
+      super(
+        'An HTML Element with text content value of',
+        'text content',
+        ElementTextContentMatcherMixin.normalizeExpectedTextContent(expectedTextContent),
+      );
 
   @override
   dynamic featureValueOf(dynamic item) =>

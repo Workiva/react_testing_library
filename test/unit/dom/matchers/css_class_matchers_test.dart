@@ -59,23 +59,25 @@ void main() {
         test('the element has only some classes', () {
           testElement.className = 'class1';
           shouldFail(
-              testElement,
-              hasClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has the classes: {class1, class2}'),
-                contains('Which: has className with value \'class1\' which is missing classes: {class2}'),
-              ));
+            testElement,
+            hasClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has the classes: {class1, class2}'),
+              contains('Which: has className with value \'class1\' which is missing classes: {class2}'),
+            ),
+          );
         });
 
         test('the element has no classes', () {
           testElement.className = '';
           shouldFail(
-              testElement,
-              hasClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has the classes: {class1, class2}'),
-                contains('Which: has className with value \'\' which is missing classes: {class1, class2}'),
-              ));
+            testElement,
+            hasClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has the classes: {class1, class2}'),
+              contains('Which: has className with value \'\' which is missing classes: {class1, class2}'),
+            ),
+          );
         });
       });
 
@@ -112,47 +114,53 @@ void main() {
         test('the element has the exact classes with duplication', () {
           testElement.className = 'class1 class1 class2';
           shouldFail(
-              testElement,
-              hasExactClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has ONLY the classes: {class1, class2}'),
-                contains(
-                    'Which: has className with value \'class1 class1 class2\' which has extraneous classes: [class1]'),
-              ));
+            testElement,
+            hasExactClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has ONLY the classes: {class1, class2}'),
+              contains(
+                'Which: has className with value \'class1 class1 class2\' which has extraneous classes: [class1]',
+              ),
+            ),
+          );
         });
 
         test('the element has extraneous classes', () {
           testElement.className = 'class1 class2 class3';
           shouldFail(
-              testElement,
-              hasExactClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has ONLY the classes: {class1, class2}'),
-                contains(
-                    'Which: has className with value \'class1 class2 class3\' which has extraneous classes: [class3]'),
-              ));
+            testElement,
+            hasExactClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has ONLY the classes: {class1, class2}'),
+              contains(
+                'Which: has className with value \'class1 class2 class3\' which has extraneous classes: [class3]',
+              ),
+            ),
+          );
         });
 
         test('the element has only some classes', () {
           testElement.className = 'class1';
           shouldFail(
-              testElement,
-              hasExactClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has ONLY the classes: {class1, class2}'),
-                contains('Which: has className with value \'class1\' which is missing classes: {class2}'),
-              ));
+            testElement,
+            hasExactClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has ONLY the classes: {class1, class2}'),
+              contains('Which: has className with value \'class1\' which is missing classes: {class2}'),
+            ),
+          );
         });
 
         test('the element has no classes', () {
           testElement.className = '';
           shouldFail(
-              testElement,
-              hasExactClasses('class1 class2'),
-              allOf(
-                contains('Expected: Element that has ONLY the classes: {class1, class2}'),
-                contains('Which: has className with value \'\' which is missing classes: {class1, class2}'),
-              ));
+            testElement,
+            hasExactClasses('class1 class2'),
+            allOf(
+              contains('Expected: Element that has ONLY the classes: {class1, class2}'),
+              contains('Which: has className with value \'\' which is missing classes: {class1, class2}'),
+            ),
+          );
         });
       });
 
@@ -179,35 +187,39 @@ void main() {
         test('the element has some of the excluded classes', () {
           testElement.className = 'class1 class2';
           shouldFail(
-              testElement,
-              excludesClasses('class2 class3'),
-              allOf(
-                contains('Expected: Element that does not have the classes: {class2, class3}'),
-                contains('Which: has className with value \'class1 class2\' which has unwanted classes: {class2}'),
-              ));
+            testElement,
+            excludesClasses('class2 class3'),
+            allOf(
+              contains('Expected: Element that does not have the classes: {class2, class3}'),
+              contains('Which: has className with value \'class1 class2\' which has unwanted classes: {class2}'),
+            ),
+          );
         });
 
         test('the element has some of the excluded classes (specified as an Iterable)', () {
           testElement.className = 'class1 class2';
           shouldFail(
-              testElement,
-              excludesClasses(['class2', 'class3']),
-              allOf(
-                contains('Expected: Element that does not have the classes: {class2, class3}'),
-                contains('Which: has className with value \'class1 class2\' which has unwanted classes: {class2}'),
-              ));
+            testElement,
+            excludesClasses(['class2', 'class3']),
+            allOf(
+              contains('Expected: Element that does not have the classes: {class2, class3}'),
+              contains('Which: has className with value \'class1 class2\' which has unwanted classes: {class2}'),
+            ),
+          );
         });
 
         test('the element has all of the excluded classes', () {
           testElement.className = 'class1 class2 class3';
           shouldFail(
-              testElement,
-              excludesClasses('class2 class3'),
-              allOf(
-                contains('Expected: Element that does not have the classes: {class2, class3}'),
-                contains(
-                    'Which: has className with value \'class1 class2 class3\' which has unwanted classes: {class2, class3}'),
-              ));
+            testElement,
+            excludesClasses('class2 class3'),
+            allOf(
+              contains('Expected: Element that does not have the classes: {class2, class3}'),
+              contains(
+                'Which: has className with value \'class1 class2 class3\' which has unwanted classes: {class2, class3}',
+              ),
+            ),
+          );
         });
       });
 

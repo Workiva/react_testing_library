@@ -29,16 +29,18 @@ void main() {
 
     setUp(() {
       keyDownCalls = [];
-      view = rtl.render(react.div({}, [
-        react.input({
-          'defaultValue': 'oh hai',
-          'onKeyDown': (e) => keyDownCalls.add((e as react.SyntheticKeyboardEvent).key),
-        }),
-        react.textarea({
-          'defaultValue': 'hello\n\nthere!',
-          'onKeyDown': (e) => keyDownCalls.add((e as react.SyntheticKeyboardEvent).key),
-        }),
-      ]));
+      view = rtl.render(
+        react.div({}, [
+          react.input({
+            'defaultValue': 'oh hai',
+            'onKeyDown': (e) => keyDownCalls.add((e as react.SyntheticKeyboardEvent).key),
+          }),
+          react.textarea({
+            'defaultValue': 'hello\n\nthere!',
+            'onKeyDown': (e) => keyDownCalls.add((e as react.SyntheticKeyboardEvent).key),
+          }),
+        ]),
+      );
 
       input = view.getAllByRole('textbox').first as InputElement;
       textArea = view.getAllByRole('textbox')[1] as TextAreaElement;

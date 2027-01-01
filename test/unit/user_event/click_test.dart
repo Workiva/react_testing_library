@@ -44,11 +44,7 @@ void main() {
     });
 
     group('UserEvent.click', () {
-      void _verifyClickEvent({
-        bool hasEventInit = false,
-        bool skipHover = false,
-        int clickCount = 0,
-      }) {
+      void _verifyClickEvent({bool hasEventInit = false, bool skipHover = false, int clickCount = 0}) {
         // Sanity check.
         expect(calls, hasLength(1));
         expect(calls.single, isA<MouseEvent>());
@@ -70,54 +66,39 @@ void main() {
       });
 
       test('eventInit', () {
-        UserEvent.click(
-          view.getByRole('button'),
-          eventInit: {'shiftKey': true},
-        );
+        UserEvent.click(view.getByRole('button'), eventInit: {'shiftKey': true});
         _verifyClickEvent(hasEventInit: true);
       });
 
       test('skipHover', () {
-        UserEvent.click(
-          view.getByRole('button'),
-          skipHover: true,
-        );
+        UserEvent.click(view.getByRole('button'), skipHover: true);
         _verifyClickEvent(skipHover: true);
       });
 
       test('clickCount', () {
         const clickCount = 5;
-        UserEvent.click(
-          view.getByRole('button'),
-          clickCount: clickCount,
-        );
+        UserEvent.click(view.getByRole('button'), clickCount: clickCount);
         _verifyClickEvent(clickCount: clickCount);
       });
 
       test('skipPointerEventsCheck', () {
         var wasClicked = false;
 
-        view.rerender(react.button({
-          'style': {'pointerEvents': 'none'},
-          'onClick': (_) {
-            wasClicked = true;
-          }
-        }, 'oh hai'));
-
-        UserEvent.click(
-          view.getByRole('button'),
-          skipPointerEventsCheck: true,
+        view.rerender(
+          react.button({
+            'style': {'pointerEvents': 'none'},
+            'onClick': (_) {
+              wasClicked = true;
+            },
+          }, 'oh hai'),
         );
+
+        UserEvent.click(view.getByRole('button'), skipPointerEventsCheck: true);
 
         expect(wasClicked, isTrue);
       });
 
-      testEventHandlerErrors(
-        ['onClick'],
-        UserEvent.click,
-        react.button,
-        children: 'click then on uip',
-      );
+      testEventHandlerErrors(['onClick'], UserEvent.click, react.button, children: 'click then on uip');
     });
 
     group('UserEvent.dblClick', () {
@@ -145,38 +126,29 @@ void main() {
       });
 
       test('eventInit', () {
-        UserEvent.dblClick(
-          view.getByRole('button'),
-          eventInit: {'shiftKey': true},
-        );
+        UserEvent.dblClick(view.getByRole('button'), eventInit: {'shiftKey': true});
         _verifyDblClickEvent(hasEventInit: true);
       });
 
       test('skipPointerEventsCheck', () {
         var wasClicked = false;
 
-        view.rerender(react.button({
-          'data-test-id': 'the-local-button',
-          'style': {'pointerEvents': 'none'},
-          'onDoubleClick': (_) {
-            wasClicked = true;
-          }
-        }, 'oh hai'));
-
-        UserEvent.dblClick(
-          view.getByRole('button'),
-          skipPointerEventsCheck: true,
+        view.rerender(
+          react.button({
+            'data-test-id': 'the-local-button',
+            'style': {'pointerEvents': 'none'},
+            'onDoubleClick': (_) {
+              wasClicked = true;
+            },
+          }, 'oh hai'),
         );
+
+        UserEvent.dblClick(view.getByRole('button'), skipPointerEventsCheck: true);
 
         expect(wasClicked, isTrue);
       });
 
-      testEventHandlerErrors(
-        ['onDoubleClick'],
-        UserEvent.dblClick,
-        react.button,
-        children: 'That was SKABGJ',
-      );
+      testEventHandlerErrors(['onDoubleClick'], UserEvent.dblClick, react.button, children: 'That was SKABGJ');
     });
   });
 }

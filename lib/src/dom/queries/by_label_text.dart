@@ -112,14 +112,13 @@ mixin ByLabelTextQueries on IQueries {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByLabelText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByLabelText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
+    ) as E,
+  );
 
   /// Returns a list of elements that are associated with a [LabelElement] with the given [text],
   /// defaulting to an [exact] match.
@@ -146,14 +145,13 @@ mixin ByLabelTextQueries on IQueries {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByLabelText(
-          getContainerForScope(),
-          TextMatch.toJs(text),
-          buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByLabelText(
+      getContainerForScope(),
+      TextMatch.toJs(text),
+      buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single element that is associated with a [LabelElement] with the given [text],
   /// defaulting to an [exact] match.
@@ -180,12 +178,11 @@ mixin ByLabelTextQueries on IQueries {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
-  }) =>
-      _jsQueryByLabelText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
-      ) as E?;
+  }) => _jsQueryByLabelText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
+  ) as E?;
 
   /// Returns a list of elements that are associated with a [LabelElement] with the given [text],
   /// defaulting to an [exact] match.
@@ -212,12 +209,11 @@ mixin ByLabelTextQueries on IQueries {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
     String? selector,
-  }) =>
-      _jsQueryAllByLabelText(
-        getContainerForScope(),
-        TextMatch.toJs(text),
-        buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByLabelText(
+    getContainerForScope(),
+    TextMatch.toJs(text),
+    buildMatcherOptions(exact: exact, normalizer: normalizer, selector: selector),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single element that is associated with a [LabelElement] with the given [text],
   /// defaulting to an [exact] match after waiting 1000ms (or the provided [timeout] duration).
@@ -261,12 +257,7 @@ mixin ByLabelTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByLabelText` instead of an
     // interop like `_jsFindByLabelText` to give consumers better async stack traces.
     return waitFor(
-      () => getByLabelText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-      ),
+      () => getByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -317,12 +308,7 @@ mixin ByLabelTextQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByAltText` instead of an
     // interop like `_jsFindAllByAltText` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByLabelText<E>(
-        text,
-        exact: exact,
-        normalizer: normalizer,
-        selector: selector,
-      ),
+      () => getAllByLabelText<E>(text, exact: exact, normalizer: normalizer, selector: selector),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -333,28 +319,20 @@ mixin ByLabelTextQueries on IQueries {
 }
 
 @JS('rtl.getByLabelText')
-external Element _jsGetByLabelText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByLabelText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.getAllByLabelText')
-external List< /*Element*/ dynamic> _jsGetAllByLabelText(
+external List</*Element*/ dynamic> _jsGetAllByLabelText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByLabelText')
-external Element? _jsQueryByLabelText(
-  Node container,
-  /*TextMatch*/ dynamic text, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByLabelText(Node container, /*TextMatch*/ dynamic text, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByLabelText')
-external List< /*Element*/ dynamic> _jsQueryAllByLabelText(
+external List</*Element*/ dynamic> _jsQueryAllByLabelText(
   Node container,
   /*TextMatch*/ dynamic text, [
   MatcherOptions? options,

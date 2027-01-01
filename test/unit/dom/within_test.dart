@@ -27,13 +27,11 @@ import '../util/shadow_dom.dart';
 void main() {
   group('within(<container>)', () {
     group('returns an object with queries scoped to', () {
-      hasQueriesScopedTo('<container>', (
-        scopeName, {
-        testAsyncQuery = false,
-        renderMultipleElsMatchingQuery,
-      }) {
-        final elsForQuerying =
-            elementsForQuerying(scopeName, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery);
+      hasQueriesScopedTo('<container>', (scopeName, {testAsyncQuery = false, renderMultipleElsMatchingQuery}) {
+        final elsForQuerying = elementsForQuerying(
+          scopeName,
+          renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+        );
         final els = testAsyncQuery! ? DelayedRenderOf({'childrenToRenderAfterDelay': elsForQuerying}) : elsForQuerying;
         // TODO: Someday, we should update `renderAndGetQueries` logic when `testAsyncQuery` is true to not rely on legacyRoot. Currently it does not work - most likely due to timing differences.
         final view = rtl.render(els, legacyRoot: testAsyncQuery);
@@ -58,15 +56,12 @@ void main() {
     });
 
     test('exposes a debug method', () {
-      rtl.render(react.div({}, [
-        react.label({'htmlFor': 'number-input', 'key': 1}),
-        react.input({
-          'id': 'number-input',
-          'type': 'number',
-          'defaultValue': '3',
-          'key': 2,
-        })
-      ]));
+      rtl.render(
+        react.div({}, [
+          react.label({'htmlFor': 'number-input', 'key': 1}),
+          react.input({'id': 'number-input', 'type': 'number', 'defaultValue': '3', 'key': 2}),
+        ]),
+      );
 
       final printCalls = recordPrintCalls(rtl.screen.debug);
       expect(printCalls, [

@@ -133,25 +133,24 @@ mixin ByRoleQueries on IQueries {
     bool? expanded,
     bool queryFallbacks = false,
     int? level,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByRole(
-          getContainerForScope(),
-          TextMatch.toJs(role),
-          buildByRoleOptions(
-            exact: exact,
-            normalizer: normalizer,
-            hidden: hidden,
-            name: name,
-            selected: selected,
-            checked: checked,
-            pressed: pressed,
-            expanded: expanded,
-            queryFallbacks: queryFallbacks,
-            level: level,
-          ),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByRole(
+      getContainerForScope(),
+      TextMatch.toJs(role),
+      buildByRoleOptions(
+        exact: exact,
+        normalizer: normalizer,
+        hidden: hidden,
+        name: name,
+        selected: selected,
+        checked: checked,
+        pressed: pressed,
+        expanded: expanded,
+        queryFallbacks: queryFallbacks,
+        level: level,
+      ),
+    ) as E,
+  );
 
   /// Returns a list of elements with the given [role] value, defaulting to an [exact] match.
   ///
@@ -191,25 +190,24 @@ mixin ByRoleQueries on IQueries {
     bool? expanded,
     bool queryFallbacks = false,
     int? level,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByRole(
-          getContainerForScope(),
-          TextMatch.toJs(role),
-          buildByRoleOptions(
-            exact: exact,
-            normalizer: normalizer,
-            hidden: hidden,
-            name: name,
-            selected: selected,
-            checked: checked,
-            pressed: pressed,
-            expanded: expanded,
-            queryFallbacks: queryFallbacks,
-            level: level,
-          ),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByRole(
+      getContainerForScope(),
+      TextMatch.toJs(role),
+      buildByRoleOptions(
+        exact: exact,
+        normalizer: normalizer,
+        hidden: hidden,
+        name: name,
+        selected: selected,
+        checked: checked,
+        pressed: pressed,
+        expanded: expanded,
+        queryFallbacks: queryFallbacks,
+        level: level,
+      ),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single element with the given [role] value, defaulting to an [exact] match.
   ///
@@ -249,23 +247,22 @@ mixin ByRoleQueries on IQueries {
     bool? expanded,
     bool queryFallbacks = false,
     int? level,
-  }) =>
-      _jsQueryByRole(
-        getContainerForScope(),
-        TextMatch.toJs(role),
-        buildByRoleOptions(
-          exact: exact,
-          normalizer: normalizer,
-          hidden: hidden,
-          name: name,
-          selected: selected,
-          checked: checked,
-          pressed: pressed,
-          expanded: expanded,
-          queryFallbacks: queryFallbacks,
-          level: level,
-        ),
-      ) as E?;
+  }) => _jsQueryByRole(
+    getContainerForScope(),
+    TextMatch.toJs(role),
+    buildByRoleOptions(
+      exact: exact,
+      normalizer: normalizer,
+      hidden: hidden,
+      name: name,
+      selected: selected,
+      checked: checked,
+      pressed: pressed,
+      expanded: expanded,
+      queryFallbacks: queryFallbacks,
+      level: level,
+    ),
+  ) as E?;
 
   /// Returns a list of elements with the given [role] value, defaulting to an [exact] match.
   ///
@@ -306,23 +303,22 @@ mixin ByRoleQueries on IQueries {
     bool? expanded,
     bool queryFallbacks = false,
     int? level,
-  }) =>
-      _jsQueryAllByRole(
-        getContainerForScope(),
-        TextMatch.toJs(role),
-        buildByRoleOptions(
-          exact: exact,
-          normalizer: normalizer,
-          hidden: hidden,
-          name: name,
-          selected: selected,
-          checked: checked,
-          pressed: pressed,
-          expanded: expanded,
-          queryFallbacks: queryFallbacks,
-          level: level,
-        ),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByRole(
+    getContainerForScope(),
+    TextMatch.toJs(role),
+    buildByRoleOptions(
+      exact: exact,
+      normalizer: normalizer,
+      hidden: hidden,
+      name: name,
+      selected: selected,
+      checked: checked,
+      pressed: pressed,
+      expanded: expanded,
+      queryFallbacks: queryFallbacks,
+      level: level,
+    ),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single element value with the given [role] value, defaulting to an [exact] match after
   /// waiting 1000ms (or the provided [timeout] duration).
@@ -482,28 +478,20 @@ mixin ByRoleQueries on IQueries {
 }
 
 @JS('rtl.getByRole')
-external Element _jsGetByRole(
-  Node container,
-  /*TextMatch*/ dynamic role, [
-  ByRoleOptions? options,
-]);
+external Element _jsGetByRole(Node container, /*TextMatch*/ dynamic role, [ByRoleOptions? options]);
 
 @JS('rtl.getAllByRole')
-external List< /*Element*/ dynamic> _jsGetAllByRole(
+external List</*Element*/ dynamic> _jsGetAllByRole(
   Node container,
   /*TextMatch*/ dynamic role, [
   ByRoleOptions? options,
 ]);
 
 @JS('rtl.queryByRole')
-external Element? _jsQueryByRole(
-  Node container,
-  /*TextMatch*/ dynamic role, [
-  ByRoleOptions? options,
-]);
+external Element? _jsQueryByRole(Node container, /*TextMatch*/ dynamic role, [ByRoleOptions? options]);
 
 @JS('rtl.queryAllByRole')
-external List< /*Element*/ dynamic> _jsQueryAllByRole(
+external List</*Element*/ dynamic> _jsQueryAllByRole(
   Node container,
   /*TextMatch*/ dynamic role, [
   ByRoleOptions? options,

@@ -199,11 +199,7 @@ class RenderResult extends ScopedQueries {
   /// > __NOTE: It's recommended to use [ScreenQueries.debug] instead.__
   ///
   /// > See: <https://testing-library.com/docs/react-testing-library/api/#debug>
-  void debug([
-    Node? baseElement,
-    int? maxLength,
-    PrettyDomOptions? options,
-  ]) =>
+  void debug([Node? baseElement, int? maxLength, PrettyDomOptions? options]) =>
       printConsoleLogs(() => _jsRenderResult.debug(baseElement, maxLength, options ?? PrettyDomOptions()));
 
   /// Updates the props of the [renderedElement] by providing an updated [ui] element.

@@ -65,7 +65,8 @@ Future<T> waitFor<T>(
   timeout ??= Duration(milliseconds: config.asyncUtilTimeout);
   onTimeout ??= (error) => error;
 
-  /*Error*/ Object? lastError;
+  /*Error*/
+  Object? lastError;
   late MutationObserver observer;
   late Timer intervalTimer;
   late Timer overallTimeoutTimer;
@@ -177,8 +178,9 @@ Future<void> waitForElementToBeRemoved(
 
   if (!container.contains(el)) {
     throw TestingLibraryElementError(
-        'The element returned from the callback was not present in the container at the time waitForElementToBeRemoved() was called:\n\n'
-        '${prettyDOM(container)}');
+      'The element returned from the callback was not present in the container at the time waitForElementToBeRemoved() was called:\n\n'
+      '${prettyDOM(container)}',
+    );
   }
 
   await waitFor(
@@ -186,11 +188,13 @@ Future<void> waitForElementToBeRemoved(
     container: container,
     timeout: timeout,
     interval: interval,
-    onTimeout: onTimeout ??
+    onTimeout:
+        onTimeout ??
         (error) {
           return TimeoutException(
-              'The element returned from the callback was still present in the container after ${timeout!.inMilliseconds}ms:\n\n'
-              '${prettyDOM(container)}');
+            'The element returned from the callback was still present in the container after ${timeout!.inMilliseconds}ms:\n\n'
+            '${prettyDOM(container)}',
+          );
         },
     mutationObserverOptions: mutationObserverOptions,
   );
@@ -236,15 +240,22 @@ Future<void> waitForElementsToBeRemoved(
   for (final el in els) {
     if (!container.contains(el)) {
       throw TestingLibraryElementError(
-          'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called:\n\n'
-          '${prettyDOM(container)}');
+        'One of the elements returned from the callback was not present in the container at the time waitForElementsToBeRemoved() was called:\n\n'
+        '${prettyDOM(container)}',
+      );
     }
   }
 
-  await Future.wait(els.map((el) => waitForElementToBeRemoved(() => el,
-      container: container,
-      timeout: timeout,
-      interval: interval,
-      onTimeout: onTimeout,
-      mutationObserverOptions: mutationObserverOptions)));
+  await Future.wait(
+    els.map(
+      (el) => waitForElementToBeRemoved(
+        () => el,
+        container: container,
+        timeout: timeout,
+        interval: interval,
+        onTimeout: onTimeout,
+        mutationObserverOptions: mutationObserverOptions,
+      ),
+    ),
+  );
 }

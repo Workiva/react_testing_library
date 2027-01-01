@@ -68,11 +68,14 @@ void main() {
       test('the node is not attached to the DOM, and thus cannot be focused', () {
         final detachedNode = DivElement();
         shouldFail(
-            detachedNode,
-            isFocused,
-            contains('Which: is not attached to the document, and thus cannot be focused.'
-                ' If testing with React, you should use the `render` utility function provided by react_testing_library '
-                'to ensure the tree is attached to the document when rendered.'));
+          detachedNode,
+          isFocused,
+          contains(
+            'Which: is not attached to the document, and thus cannot be focused.'
+            ' If testing with React, you should use the `render` utility function provided by react_testing_library '
+            'to ensure the tree is attached to the document when rendered.',
+          ),
+        );
       });
 
       test('the matched item is not an element', () {

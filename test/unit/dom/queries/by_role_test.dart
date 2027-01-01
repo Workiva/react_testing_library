@@ -34,28 +34,24 @@ void main() {
     group('when more than one element has the same role,', () {
       setUp(() {
         emptyElementRef = react.createRef();
-        view = rtl.render(react.article(
-          {},
-          react.h1({}, 'Heading'),
-          react.h2({}, 'Sub Heading'),
-          react.div({
-            'role': 'heading',
-            'aria-level': 3,
-          }, 'Sub Heading'),
-          renderButton(),
-          react.section(
-            {'aria-hidden': true},
-            renderDialog(),
+        view = rtl.render(
+          react.article(
+            {},
+            react.h1({}, 'Heading'),
+            react.h2({}, 'Sub Heading'),
+            react.div({'role': 'heading', 'aria-level': 3}, 'Sub Heading'),
+            renderButton(),
+            react.section({'aria-hidden': true}, renderDialog()),
+            renderButton(pressed: true),
+            renderButton(expanded: true),
+            renderTab(),
+            renderTab(selected: true),
+            renderCheckbox(),
+            renderCheckbox(checked: true),
+            renderCheckboxWithSwitchAsFallback(),
+            react.div({'ref': emptyElementRef}),
           ),
-          renderButton(pressed: true),
-          renderButton(expanded: true),
-          renderTab(),
-          renderTab(selected: true),
-          renderCheckbox(),
-          renderCheckbox(checked: true),
-          renderCheckboxWithSwitchAsFallback(),
-          react.div({'ref': emptyElementRef}),
-        ));
+        );
 
         expect(emptyElementRef.current, isNotNull);
         expect(view.queryAllByRole('button'), hasLength(greaterThan(1)));
@@ -65,8 +61,7 @@ void main() {
       });
 
       // ----- hidden ----- //
-      group(
-          'the hidden argument can be specified to target element(s) that '
+      group('the hidden argument can be specified to target element(s) that '
           'are usually excluded from the accessibility tree:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -96,13 +91,16 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => view.getByRole('dialog', hidden: false),
-                throwsA(allOf(
+              () => view.getByRole('dialog', hidden: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "dialog"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -114,13 +112,16 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => view.getAllByRole('dialog', hidden: false),
-                throwsA(allOf(
+              () => view.getAllByRole('dialog', hidden: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "dialog"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -131,13 +132,16 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => view.findByRole('dialog', hidden: false),
-                throwsA(allOf(
+              () => view.findByRole('dialog', hidden: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "dialog"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -149,20 +153,22 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => view.findAllByRole('dialog', hidden: false),
-                throwsA(allOf(
+              () => view.findAllByRole('dialog', hidden: false),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "dialog"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- selected ----- //
-      group(
-          'the selected argument can be specified to target '
+      group('the selected argument can be specified to target '
           'only selectable element(s) that are selected:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -192,13 +198,16 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => view.getByRole('option', selected: true),
-                throwsA(allOf(
+              () => view.getByRole('option', selected: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "option"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -210,13 +219,16 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => view.getAllByRole('option', selected: true),
-                throwsA(allOf(
+              () => view.getAllByRole('option', selected: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "option"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -227,13 +239,16 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => view.findByRole('option', selected: true),
-                throwsA(allOf(
+              () => view.findByRole('option', selected: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "option"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -245,20 +260,22 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => view.findAllByRole('option', selected: true),
-                throwsA(allOf(
+              () => view.findAllByRole('option', selected: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "option"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- checked ----- //
-      group(
-          'the checked argument can be specified to target '
+      group('the checked argument can be specified to target '
           'only checkbox element(s) that are checked:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -288,14 +305,18 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getByRole('checkbox', checked: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getByRole('checkbox', checked: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -307,14 +328,18 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getAllByRole('checkbox', checked: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getAllByRole('checkbox', checked: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -325,14 +350,18 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findByRole('checkbox', checked: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findByRole('checkbox', checked: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -344,21 +373,24 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findAllByRole('checkbox', checked: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findAllByRole('checkbox', checked: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- pressed ----- //
-      group(
-          'the pressed argument can be specified to target '
+      group('the pressed argument can be specified to target '
           'only button(s) that are pressed:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -388,14 +420,18 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getByRole('button', pressed: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getByRole('button', pressed: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "button"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -407,14 +443,18 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getAllByRole('button', pressed: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getAllByRole('button', pressed: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "button"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -425,14 +465,18 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findByRole('button', pressed: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findByRole('button', pressed: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "button"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -444,21 +488,24 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findAllByRole('button', pressed: true),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findAllByRole('button', pressed: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "button"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- expanded ----- //
-      group(
-          'the expanded argument can be specified to target '
+      group('the expanded argument can be specified to target '
           'only expandable element(s) that are expanded:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -488,13 +535,16 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => view.getByRole('checkbox', expanded: true),
-                throwsA(allOf(
+              () => view.getByRole('checkbox', expanded: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -506,13 +556,16 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => view.getAllByRole('checkbox', expanded: true),
-                throwsA(allOf(
+              () => view.getAllByRole('checkbox', expanded: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -523,13 +576,16 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => view.findByRole('checkbox', expanded: true),
-                throwsA(allOf(
+              () => view.findByRole('checkbox', expanded: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -541,20 +597,22 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => view.findAllByRole('checkbox', expanded: true),
-                throwsA(allOf(
+              () => view.findAllByRole('checkbox', expanded: true),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "checkbox"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- level ----- //
-      group(
-          'the level argument can be specified to target '
+      group('the level argument can be specified to target '
           'only heading(s) at a specific nesting level:', () {
         group('queryByRole', () {
           test('[match]', () {
@@ -585,14 +643,18 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getByRole('heading', level: 2),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getByRole('heading', level: 2),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "heading"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -604,14 +666,18 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => rtl.within(emptyElementRef.current!).getAllByRole('heading', level: 2),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).getAllByRole('heading', level: 2),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "heading"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -622,14 +688,18 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findByRole('heading', level: 2),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findByRole('heading', level: 2),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "heading"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -641,21 +711,24 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => rtl.within(emptyElementRef.current!).findAllByRole('heading', level: 2),
-                throwsA(allOf(
+              () => rtl.within(emptyElementRef.current!).findAllByRole('heading', level: 2),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "heading"')),
                   hasToStringValue(
-                      contains('There are no accessible roles. But there might be some inaccessible roles.')),
+                    contains('There are no accessible roles. But there might be some inaccessible roles.'),
+                  ),
                   hasToStringValue(contains(rtl.prettyDOM(emptyElementRef.current))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
 
       // ----- queryFallbacks ----- //
-      group(
-          'the queryFallbacks argument can be set to true to target '
+      group('the queryFallbacks argument can be set to true to target '
           'elements using fallback roles:', () {
         setUp(() {
           expect(view.queryByRole('switch'), isNull, reason: 'test setup sanity check');
@@ -689,13 +762,16 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => view.getByRole('switch'),
-                throwsA(allOf(
+              () => view.getByRole('switch'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "switch"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -707,13 +783,16 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => view.getAllByRole('switch'),
-                throwsA(allOf(
+              () => view.getAllByRole('switch'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "switch"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -724,13 +803,16 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => view.findByRole('switch'),
-                throwsA(allOf(
+              () => view.findByRole('switch'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "switch"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -742,13 +824,16 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => view.findAllByRole('switch'),
-                throwsA(allOf(
+              () => view.findAllByRole('switch'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an accessible element with the role "switch"')),
                   hasToStringValue(contains('Here are the accessible roles:')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });
@@ -757,52 +842,21 @@ void main() {
 }
 
 ReactElement renderButton({bool pressed = false, bool expanded = false}) {
-  return react.button(
-    {
-      'type': 'button',
-      'aria-pressed': pressed,
-      'aria-expanded': expanded,
-    },
-    'Click me',
-  );
+  return react.button({'type': 'button', 'aria-pressed': pressed, 'aria-expanded': expanded}, 'Click me');
 }
 
 ReactElement renderDialog() {
-  return react.div(
-    {'role': 'dialog'},
-    'Read me',
-  );
+  return react.div({'role': 'dialog'}, 'Read me');
 }
 
 ReactElement renderTab({bool selected = false}) {
-  return react.button(
-    {
-      'type': 'button',
-      'role': 'tab',
-      'aria-selected': selected,
-    },
-    'Select me',
-  );
+  return react.button({'type': 'button', 'role': 'tab', 'aria-selected': selected}, 'Select me');
 }
 
 ReactElement renderCheckbox({bool checked = false}) {
-  return react.button(
-    {
-      'type': 'button',
-      'role': 'checkbox',
-      'aria-checked': checked,
-    },
-    'Check me out',
-  );
+  return react.button({'type': 'button', 'role': 'checkbox', 'aria-checked': checked}, 'Check me out');
 }
 
 ReactElement renderCheckboxWithSwitchAsFallback({bool checked = false}) {
-  return react.button(
-    {
-      'type': 'button',
-      'role': 'checkbox switch',
-      'aria-checked': checked,
-    },
-    'Check me out',
-  );
+  return react.button({'type': 'button', 'role': 'checkbox switch', 'aria-checked': checked}, 'Check me out');
 }

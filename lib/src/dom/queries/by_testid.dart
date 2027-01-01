@@ -123,7 +123,10 @@ mixin ByTestIdQueries on IQueries {
         // Replace regex produced by `_convertTestIdStringToRegExp` in the error message with the string provided
         // by the consumer since that is how they authored it.
         throw _errorWithMessageUsingStringTestIdProvided(
-            errorThrownUsingRegExTestIdValue: e, stackTrace: st, testId: testId);
+          errorThrownUsingRegExTestIdValue: e,
+          stackTrace: st,
+          testId: testId,
+        );
       } else {
         rethrow;
       }
@@ -177,7 +180,10 @@ mixin ByTestIdQueries on IQueries {
         // Replace regex produced by `_convertTestIdStringToRegExp` in the error message with the string provided
         // by the consumer since that is how they authored it.
         throw _errorWithMessageUsingStringTestIdProvided(
-            errorThrownUsingRegExTestIdValue: e, stackTrace: st, testId: testId);
+          errorThrownUsingRegExTestIdValue: e,
+          stackTrace: st,
+          testId: testId,
+        );
       } else {
         rethrow;
       }
@@ -233,7 +239,10 @@ mixin ByTestIdQueries on IQueries {
         // Replace regex produced by `_convertTestIdStringToRegExp` in the error message with the string provided
         // by the consumer since that is how they authored it.
         throw _errorWithMessageUsingStringTestIdProvided(
-            errorThrownUsingRegExTestIdValue: e, stackTrace: st, testId: testId);
+          errorThrownUsingRegExTestIdValue: e,
+          stackTrace: st,
+          testId: testId,
+        );
       } else {
         rethrow;
       }
@@ -289,7 +298,10 @@ mixin ByTestIdQueries on IQueries {
         // Replace regex produced by `_convertTestIdStringToRegExp` in the error message with the string provided
         // by the consumer since that is how they authored it.
         throw _errorWithMessageUsingStringTestIdProvided(
-            errorThrownUsingRegExTestIdValue: e, stackTrace: st, testId: testId);
+          errorThrownUsingRegExTestIdValue: e,
+          stackTrace: st,
+          testId: testId,
+        );
       } else {
         rethrow;
       }
@@ -338,11 +350,7 @@ mixin ByTestIdQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByTestId` instead of an
     // interop like `_jsFindByTestId` to give consumers better async stack traces.
     return waitFor(
-      () => getByTestId<E>(
-        testId,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getByTestId<E>(testId, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -393,11 +401,7 @@ mixin ByTestIdQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByTestId` instead of an
     // interop like `_jsFindAllByTestId` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByTestId<E>(
-        testId,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getAllByTestId<E>(testId, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -408,28 +412,20 @@ mixin ByTestIdQueries on IQueries {
 }
 
 @JS('rtl.getByTestId')
-external Element _jsGetByTestId(
-  Node container,
-  /*TextMatch*/ dynamic testId, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByTestId(Node container, /*TextMatch*/ dynamic testId, [MatcherOptions? options]);
 
 @JS('rtl.getAllByTestId')
-external List< /*Element*/ dynamic> _jsGetAllByTestId(
+external List</*Element*/ dynamic> _jsGetAllByTestId(
   Node container,
   /*TextMatch*/ dynamic testId, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByTestId')
-external Element? _jsQueryByTestId(
-  Node container,
-  /*TextMatch*/ dynamic testId, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByTestId(Node container, /*TextMatch*/ dynamic testId, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByTestId')
-external List< /*Element*/ dynamic> _jsQueryAllByTestId(
+external List</*Element*/ dynamic> _jsQueryAllByTestId(
   Node container,
   /*TextMatch*/ dynamic testId, [
   MatcherOptions? options,
@@ -457,9 +453,11 @@ TestingLibraryElementError _errorWithMessageUsingStringTestIdProvided({
   required StackTrace stackTrace,
   required String testId,
 }) {
-  final messageUsingTestIdProvidedByUser =
-      errorThrownUsingRegExTestIdValue.message.replaceAllMapped(RegExp(r'\[(.*)="RegExp\/(.*)\/".?\]'), (match) {
-    return '[${match.group(1)}="$testId"]';
-  });
+  final messageUsingTestIdProvidedByUser = errorThrownUsingRegExTestIdValue.message.replaceAllMapped(
+    RegExp(r'\[(.*)="RegExp\/(.*)\/".?\]'),
+    (match) {
+      return '[${match.group(1)}="$testId"]';
+    },
+  );
   return TestingLibraryElementError(messageUsingTestIdProvidedByUser, stackTrace);
 }

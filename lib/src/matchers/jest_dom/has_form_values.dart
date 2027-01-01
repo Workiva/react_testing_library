@@ -86,8 +86,11 @@ class _HasFormValues extends CustomMatcher {
   final Map<String, dynamic> valuesMap;
 
   _HasFormValues(this.valuesMap)
-      : super('A form or fieldset with elements matching', 'elements',
-            valuesMap.map((key, value) => MapEntry(key, wrapMatcher(value))));
+    : super(
+        'A form or fieldset with elements matching',
+        'elements',
+        valuesMap.map((key, value) => MapEntry(key, wrapMatcher(value))),
+      );
 
   Iterable<Element> getItemFormElementsToTest(Element formElement) =>
       getFormElements(formElement).where((el) => valuesMap.containsKey(el.getAttribute('name')));
@@ -115,20 +118,24 @@ class _HasFormValues extends CustomMatcher {
           final type = childElement.getAttribute('type');
           switch (type) {
             case 'checkbox':
-              final allCheckboxesWithName =
-                  element.querySelectorAll('input[type="checkbox"][name="$childElementName"]');
+              final allCheckboxesWithName = element.querySelectorAll(
+                'input[type="checkbox"][name="$childElementName"]',
+              );
               if (allCheckboxesWithName.length == 1) {
                 actualNamesAndValues[elementNameToTest] = childElement.checked;
               } else {
-                final selectedCheckboxElements =
-                    allCheckboxesWithName.where((cboxEl) => (cboxEl as CheckboxInputElement).checked!);
-                actualNamesAndValues[elementNameToTest] =
-                    selectedCheckboxElements.map((el) => el.getAttribute('value')).toList();
+                final selectedCheckboxElements = allCheckboxesWithName.where(
+                  (cboxEl) => (cboxEl as CheckboxInputElement).checked!,
+                );
+                actualNamesAndValues[elementNameToTest] = selectedCheckboxElements
+                    .map((el) => el.getAttribute('value'))
+                    .toList();
               }
               break;
             case 'radio':
-              final allRadiosWithName =
-                  element.querySelectorAll<RadioButtonInputElement>('input[type="radio"][name="$childElementName"]');
+              final allRadiosWithName = element.querySelectorAll<RadioButtonInputElement>(
+                'input[type="radio"][name="$childElementName"]',
+              );
               final selectedRadioElements = allRadiosWithName.where((radioEl) => radioEl.checked!).toList();
               final selectedRadioElement = selectedRadioElements.isEmpty ? null : selectedRadioElements.single;
               actualNamesAndValues[elementNameToTest] = selectedRadioElement?.value;
@@ -158,10 +165,14 @@ class _HasFormValues extends CustomMatcher {
       extraDescription = '\n\nNo elements were found with names matching ${valuesMap.keys}.';
     }
 
-    return super.describeMismatch(item, mismatchDescription, matchState, verbose).add(extraDescription).add(
-        // ignore: prefer_interpolation_to_compose_strings
-        '\n\nThe DOM at time of failure is shown below:\n------------------------------------------\n' +
-            prettyDOM(item));
+    return super
+        .describeMismatch(item, mismatchDescription, matchState, verbose)
+        .add(extraDescription)
+        .add(
+          // ignore: prefer_interpolation_to_compose_strings
+          '\n\nThe DOM at time of failure is shown below:\n------------------------------------------\n' +
+              prettyDOM(item),
+        );
   }
 }
 

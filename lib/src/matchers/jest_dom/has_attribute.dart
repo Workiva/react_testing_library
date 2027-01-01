@@ -67,11 +67,7 @@ class _ElementAttributeMatcher extends CustomMatcher {
   final dynamic _valueOrMatcher;
 
   _ElementAttributeMatcher(this._attributeName, this._valueOrMatcher)
-      : super(
-          'Element with "$_attributeName" attribute value of',
-          '"$_attributeName" attribute',
-          _valueOrMatcher,
-        );
+    : super('Element with "$_attributeName" attribute value of', '"$_attributeName" attribute', _valueOrMatcher);
 
   @override
   dynamic featureValueOf(dynamic item) {

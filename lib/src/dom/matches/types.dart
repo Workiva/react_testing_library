@@ -50,7 +50,8 @@ abstract class TextMatch {
       // could not be matched to the consumer in the test failure message instead of the string
       // representation of the interop `value` set below.
       setEphemeralElementErrorMessage(
-          _replaceDartInteropFunctionStringWith('$functionValueErrorMessage\n\n    $value\n\n'));
+        _replaceDartInteropFunctionStringWith('$functionValueErrorMessage\n\n    $value\n\n'),
+      );
 
       // Set the value to an interop'd function.
       return allowInterop<Function>(value);
@@ -76,9 +77,12 @@ abstract class TextMatch {
   /// And instead, they see the [newValue] provided - which should contain a more helpful message that includes
   /// the value they provided as the `TextMatch` argument.
   static Object? Function(Object? originalMessage, Element container) _replaceDartInteropFunctionStringWith(
-      Object? newValue) {
-    final dartInteropFunctionValueRegex =
-        RegExp(r'''([\"`]*)(function[\s\S]+})([\"`]*)(?:'\))*(.*)([\s\S]+)*''', multiLine: true);
+    Object? newValue,
+  ) {
+    final dartInteropFunctionValueRegex = RegExp(
+      r'''([\"`]*)(function[\s\S]+})([\"`]*)(?:'\))*(.*)([\s\S]+)*''',
+      multiLine: true,
+    );
 
     return (originalMessage, container) {
       final newMessage = originalMessage.toString().replaceAllMapped(dartInteropFunctionValueRegex, (match) {
@@ -88,15 +92,17 @@ abstract class TextMatch {
         var restOfMessageBeforePrettyDomOrAccessibleRolesPrintout = match.group(4);
         if (newValueLines.length > 1) {
           // Prevent the first sentence after the multiline function signature from starting with "  . ".
-          restOfMessageBeforePrettyDomOrAccessibleRolesPrintout =
-              restOfMessageBeforePrettyDomOrAccessibleRolesPrintout!.replaceFirst(RegExp(r'^\s*\.*\s*'), '');
+          restOfMessageBeforePrettyDomOrAccessibleRolesPrintout = restOfMessageBeforePrettyDomOrAccessibleRolesPrintout!
+              .replaceFirst(RegExp(r'^\s*\.*\s*'), '');
         }
         var returnValue = '${newValueLines.join('\n')}$restOfMessageBeforePrettyDomOrAccessibleRolesPrintout';
         if (optionalOpeningQuoteOrBacktick.isNotEmpty || optionalClosingQuoteOrBacktick.isNotEmpty) {
           // Restore quotes around the function/regexp portion of the new value if they were previously found around
           // the `function...` dart interop portion of the original message.
           returnValue = returnValue.replaceAllMapped(
-              RegExp(r'((Closure.*(?=\n)|RegExp.*\/(?=(\.|\n)*)))'), (match) => '"${match.group(1)}"');
+            RegExp(r'((Closure.*(?=\n)|RegExp.*\/(?=(\.|\n)*)))'),
+            (match) => '"${match.group(1)}"',
+          );
         }
         return returnValue;
       });

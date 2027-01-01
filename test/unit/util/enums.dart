@@ -12,22 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-enum QueryType {
-  AltText,
-  DisplayValue,
-  LabelText,
-  PlaceholderText,
-  Role,
-  TestId,
-  Text,
-  Title,
-}
+enum QueryType { AltText, DisplayValue, LabelText, PlaceholderText, Role, TestId, Text, Title }
 
-enum TextMatchArgName {
-  name,
-  role,
-  testId,
-  text,
-  title,
-  value,
-}
+enum TextMatchArgName { name, role, testId, text, title, value }

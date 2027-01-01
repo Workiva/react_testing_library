@@ -27,23 +27,12 @@ void main() {
   group('', () {
     initConfigForInternalTesting();
 
-    group(
-        'the selector argument can be specified to target only matching '
+    group('the selector argument can be specified to target only matching '
         'element(s) when more than one has matching text:', () {
       late rtl.RenderResult view;
 
       setUp(() {
-        view = rtl.render(react.div(
-          {},
-          react.div(
-            {},
-            'Foo',
-          ),
-          react.span(
-            {},
-            'Foo',
-          ),
-        ));
+        view = rtl.render(react.div({}, react.div({}, 'Foo'), react.span({}, 'Foo')));
 
         expect(view.queryAllByText('Foo'), hasLength(2));
       });
@@ -76,12 +65,15 @@ void main() {
 
         test('[no match]', () {
           expect(
-              () => view.getByText('Foo', selector: 'p'),
-              throwsA(allOf(
+            () => view.getByText('Foo', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element with the text: Foo')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -93,12 +85,15 @@ void main() {
 
         test('[no matches]', () {
           expect(
-              () => view.getAllByText('Foo', selector: 'p'),
-              throwsA(allOf(
+            () => view.getAllByText('Foo', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element with the text: Foo')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -109,12 +104,15 @@ void main() {
 
         test('[no match]', () async {
           expect(
-              () => view.findByText('Foo', selector: 'p'),
-              throwsA(allOf(
+            () => view.findByText('Foo', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element with the text: Foo')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
 
@@ -126,12 +124,15 @@ void main() {
 
         test('[no matches]', () async {
           expect(
-              () => view.findAllByText('Foo', selector: 'p'),
-              throwsA(allOf(
+            () => view.findAllByText('Foo', selector: 'p'),
+            throwsA(
+              allOf(
                 isA<TestingLibraryElementError>(),
                 hasToStringValue(contains('Unable to find an element with the text: Foo')),
                 hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-              )));
+              ),
+            ),
+          );
         });
       });
     });
@@ -140,17 +141,7 @@ void main() {
       late rtl.RenderResult view;
 
       setUp(() {
-        view = rtl.render(react.div(
-          {},
-          react.div(
-            {},
-            'Foo',
-          ),
-          react.span(
-            {},
-            'Foo',
-          ),
-        ));
+        view = rtl.render(react.div({}, react.div({}, 'Foo'), react.span({}, 'Foo')));
       });
 
       group('can be set to a String query to ignore certain elements matching the selector query:', () {
@@ -182,12 +173,15 @@ void main() {
 
           test('[no match]', () {
             expect(
-                () => view.getByText('Bar', ignore: 'p'),
-                throwsA(allOf(
+              () => view.getByText('Bar', ignore: 'p'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an element with the text: Bar')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -199,12 +193,15 @@ void main() {
 
           test('[no matches]', () {
             expect(
-                () => view.getAllByText('Bar', ignore: 'span'),
-                throwsA(allOf(
+              () => view.getAllByText('Bar', ignore: 'span'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an element with the text: Bar')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -215,12 +212,15 @@ void main() {
 
           test('[no match]', () async {
             expect(
-                () => view.findByText('Bar', ignore: 'p'),
-                throwsA(allOf(
+              () => view.findByText('Bar', ignore: 'p'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an element with the text: Bar')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
 
@@ -232,12 +232,15 @@ void main() {
 
           test('[no matches]', () async {
             expect(
-                () => view.findAllByText('Bar', ignore: 'p'),
-                throwsA(allOf(
+              () => view.findAllByText('Bar', ignore: 'p'),
+              throwsA(
+                allOf(
                   isA<TestingLibraryElementError>(),
                   hasToStringValue(contains('Unable to find an element with the text: Bar')),
                   hasToStringValue(contains(rtl.prettyDOM(view.baseElement))),
-                )));
+                ),
+              ),
+            );
           });
         });
       });

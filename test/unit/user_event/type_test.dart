@@ -34,27 +34,33 @@ void main() {
     });
   });
 
-  group('UserEvent.typeWithDelay', () {
-    group('in InputElement', () {
-      _typeTestHelper(hasDelay: true);
-    });
+  group(
+    'UserEvent.typeWithDelay',
+    () {
+      group('in InputElement', () {
+        _typeTestHelper(hasDelay: true);
+      });
 
-    group('in TextAreaElement', () {
-      _typeTestHelper(hasDelay: true, isTextArea: true);
-    });
-  },
-      // Run delay tests by themselves because focus could be taken away from the
-      // element being typed on as a result of tests being run concurrently.
-      tags: 'run-alone');
+      group('in TextAreaElement', () {
+        _typeTestHelper(hasDelay: true, isTextArea: true);
+      });
+    },
+    // Run delay tests by themselves because focus could be taken away from the
+    // element being typed on as a result of tests being run concurrently.
+    tags: 'run-alone',
+  );
 
   group('UserEvent.keyboard', _keyboardTestHelper);
 
-  group('UserEvent.keyboardWithDelay', () {
-    _keyboardTestHelper(hasDelay: true);
-  },
-      // Run delay tests by themselves because focus could be taken away from the
-      // element being typed on as a result of tests being run concurrently.
-      tags: 'run-alone');
+  group(
+    'UserEvent.keyboardWithDelay',
+    () {
+      _keyboardTestHelper(hasDelay: true);
+    },
+    // Run delay tests by themselves because focus could be taken away from the
+    // element being typed on as a result of tests being run concurrently.
+    tags: 'run-alone',
+  );
 }
 
 void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
@@ -63,9 +69,7 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
   late List<String> keyUpCalls;
   late rtl.RenderResult view;
 
-  void _verifyTypeEvent({
-    bool skipClick = false,
-  }) {
+  void _verifyTypeEvent({bool skipClick = false}) {
     // Verify click event.
     expect(clickEventCount, equals(skipClick ? 0 : 1));
   }
@@ -105,11 +109,13 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
       clickEventCount = 0;
       keyUpCalls = [];
 
-      view = rtl.render((isTextArea ? react.textarea : react.input)({
-        'id': 'root',
-        'onClick': (_) => clickEventCount++,
-        'onKeyUp': (e) => keyUpCalls.add((e as react.SyntheticKeyboardEvent).key),
-      }));
+      view = rtl.render(
+        (isTextArea ? react.textarea : react.input)({
+          'id': 'root',
+          'onClick': (_) => clickEventCount++,
+          'onKeyUp': (e) => keyUpCalls.add((e as react.SyntheticKeyboardEvent).key),
+        }),
+      );
 
       element = view.getByRole('textbox');
       expect(element, hasValue(''), reason: 'sanity check');
@@ -172,12 +178,7 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
         if (hasDelay) {
           // Specify the number of characters that will be typed since it's
           // different than the length of the text.
-          await _verifyTypeWithDelay(
-            'oh {ctrl}hai',
-            50,
-            charsTyped: 7,
-            skipAutoClose: true,
-          );
+          await _verifyTypeWithDelay('oh {ctrl}hai', 50, charsTyped: 7, skipAutoClose: true);
         } else {
           UserEvent.type(element, 'oh {ctrl}hai', skipAutoClose: true);
         }
@@ -186,11 +187,7 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
           hasValue('oh '),
           reason: 'ctrl modifier key stops input from receiving the remaining characters',
         );
-        expect(
-          keyUpCalls.last,
-          equals('i'),
-          reason: 'ctrl modifier key will be closed at the end of the type event',
-        );
+        expect(keyUpCalls.last, equals('i'), reason: 'ctrl modifier key will be closed at the end of the type event');
 
         _verifyTypeEvent();
       });
@@ -206,19 +203,26 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
 
     test('throws event handler errors that occur on delayed keystrokes', () {
       const stringToTest = 'Hello There';
-      final view = rtl.render((isTextArea ? react.textarea : react.input)({
-        defaultTestIdKey: 'event-handle-error-tester',
-        'onKeyUp': (e) => throw ExceptionForTesting('ow'),
-      }));
+      final view = rtl.render(
+        (isTextArea ? react.textarea : react.input)({
+          defaultTestIdKey: 'event-handle-error-tester',
+          'onKeyUp': (e) => throw ExceptionForTesting('ow'),
+        }),
+      );
 
       expect(
         () async {
           await UserEvent.typeWithDelay(
-              view.getByTestId('event-handle-error-tester'), stringToTest, Duration(milliseconds: 250));
+            view.getByTestId('event-handle-error-tester'),
+            stringToTest,
+            Duration(milliseconds: 250),
+          );
         },
-        throwsA(predicate((dynamic e) {
-          return e is Exception && e.toString().contains('Multiple errors (${stringToTest.length})');
-        })),
+        throwsA(
+          predicate((dynamic e) {
+            return e is Exception && e.toString().contains('Multiple errors (${stringToTest.length})');
+          }),
+        ),
       );
     });
   }, tags: 'run-alone');
@@ -237,12 +241,14 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
       clickEventCount = 0;
       keyUpCalls = [];
 
-      view = rtl.render((isTextArea ? react.textarea : react.input)({
-        'id': 'root',
-        'onClick': (_) => clickEventCount++,
-        'onKeyUp': (e) => keyUpCalls.add((e as react.SyntheticKeyboardEvent).key),
-        'defaultValue': 'this is a bad example',
-      }));
+      view = rtl.render(
+        (isTextArea ? react.textarea : react.input)({
+          'id': 'root',
+          'onClick': (_) => clickEventCount++,
+          'onKeyUp': (e) => keyUpCalls.add((e as react.SyntheticKeyboardEvent).key),
+          'defaultValue': 'this is a bad example',
+        }),
+      );
 
       element = view.getByRole('textbox');
       expect(element, hasValue('this is a bad example'), reason: 'sanity check');
@@ -264,19 +270,9 @@ void _typeTestHelper({bool hasDelay = false, bool isTextArea = false}) {
     test('with setSelectionRange set to zero', () async {
       _setSelectionRangeOnElement(0, 0);
       if (hasDelay) {
-        await _verifyTypeWithDelay(
-          'good',
-          50,
-          initialSelectionStart: 0,
-          initialSelectionEnd: 0,
-        );
+        await _verifyTypeWithDelay('good', 50, initialSelectionStart: 0, initialSelectionEnd: 0);
       } else {
-        UserEvent.type(
-          element,
-          'good',
-          initialSelectionStart: 0,
-          initialSelectionEnd: 0,
-        );
+        UserEvent.type(element, 'good', initialSelectionStart: 0, initialSelectionEnd: 0);
       }
       expect(element, hasValue('goodthis is a bad example'));
       _verifyTypeEvent();
@@ -394,12 +390,13 @@ void _keyboardTestHelper({bool hasDelay = false}) {
       hasDelay ? await _verifyKeyboardWithDelay(text2, 50, charsTyped: 2) : UserEvent.keyboard(text2);
       expect(input, hasValue('F'));
       expect(
-          calls,
-          equals([
-            'keyDown: Shift {shift}',
-            'keyDown: F', // Does not have shift pressed because previous state does not persist.
-            'keyUp: F',
-          ]));
+        calls,
+        equals([
+          'keyDown: Shift {shift}',
+          'keyDown: F', // Does not have shift pressed because previous state does not persist.
+          'keyUp: F',
+        ]),
+      );
     });
 
     test('two keyboard events back to back with setting state', () async {
@@ -410,13 +407,14 @@ void _keyboardTestHelper({bool hasDelay = false}) {
           : UserEvent.keyboard(text2, keyboardState: state);
       expect(input, hasValue('F'));
       expect(
-          calls,
-          equals([
-            'keyDown: Shift {shift}',
-            'keyDown: F {shift}', // Has shift pressed because keyboardState is set.
-            'keyUp: F {shift}',
-            'keyUp: Shift',
-          ]));
+        calls,
+        equals([
+          'keyDown: Shift {shift}',
+          'keyDown: F {shift}', // Has shift pressed because keyboardState is set.
+          'keyUp: F {shift}',
+          'keyUp: Shift',
+        ]),
+      );
     });
   });
 

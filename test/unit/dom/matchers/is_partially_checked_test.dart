@@ -44,7 +44,10 @@ void main() {
       group('the matched item is not a type of element that can be partially checked', () {
         test('', () {
           shouldFail(
-              DivElement(), isPartiallyChecked, contains('Which: is not a type of HTML Element that can be checked.'));
+            DivElement(),
+            isPartiallyChecked,
+            contains('Which: is not a type of HTML Element that can be checked.'),
+          );
         });
       });
 

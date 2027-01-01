@@ -98,14 +98,13 @@ mixin ByTitleQueries on IQueries {
     /*TextMatch*/ dynamic title, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetByTitle(
-          getContainerForScope(),
-          TextMatch.toJs(title),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ) as E,
-      );
+  }) => withErrorInterop(
+    () => _jsGetByTitle(
+      getContainerForScope(),
+      TextMatch.toJs(title),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ) as E,
+  );
 
   /// Returns a list of elements with the given [title] as the value of the `title` attribute,
   /// defaulting to an [exact] match.
@@ -132,14 +131,13 @@ mixin ByTitleQueries on IQueries {
     /*TextMatch*/ dynamic title, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      withErrorInterop(
-        () => _jsGetAllByTitle(
-          getContainerForScope(),
-          TextMatch.toJs(title),
-          buildMatcherOptions(exact: exact, normalizer: normalizer),
-        ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
-      );
+  }) => withErrorInterop(
+    () => _jsGetAllByTitle(
+      getContainerForScope(),
+      TextMatch.toJs(title),
+      buildMatcherOptions(exact: exact, normalizer: normalizer),
+    ).cast<E>(), // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  );
 
   /// Returns a single element with the given [title] as the value of the `title` attribute,
   /// defaulting to an [exact] match.
@@ -166,12 +164,11 @@ mixin ByTitleQueries on IQueries {
     /*TextMatch*/ dynamic title, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryByTitle(
-        getContainerForScope(),
-        TextMatch.toJs(title),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ) as E?;
+  }) => _jsQueryByTitle(
+    getContainerForScope(),
+    TextMatch.toJs(title),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ) as E?;
 
   /// Returns a list of elements with the given [title] as the value of the `title` attribute,
   /// defaulting to an [exact] match.
@@ -198,12 +195,11 @@ mixin ByTitleQueries on IQueries {
     /*TextMatch*/ dynamic title, {
     bool exact = true,
     NormalizerFn Function([NormalizerOptions?])? normalizer,
-  }) =>
-      _jsQueryAllByTitle(
-        getContainerForScope(),
-        TextMatch.toJs(title),
-        buildMatcherOptions(exact: exact, normalizer: normalizer),
-      ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
+  }) => _jsQueryAllByTitle(
+    getContainerForScope(),
+    TextMatch.toJs(title),
+    buildMatcherOptions(exact: exact, normalizer: normalizer),
+  ).cast<E>(); // <vomit/> https://github.com/dart-lang/sdk/issues/37676
 
   /// Returns a future with a single element value with the given [title] as the value of the `title` attribute,
   /// defaulting to an [exact] match after waiting `1000ms` (or the specified [timeout] duration).
@@ -247,11 +243,7 @@ mixin ByTitleQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getByTitle` instead of an
     // interop like `_jsFindByTitle` to give consumers better async stack traces.
     return waitFor(
-      () => getByTitle<E>(
-        title,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getByTitle<E>(title, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -302,11 +294,7 @@ mixin ByTitleQueries on IQueries {
     // NOTE: Using our own Dart `waitFor` as a wrapper around `getAllByTitle` instead of an
     // interop like `_jsFindAllByTitle` to give consumers better async stack traces.
     return waitFor(
-      () => getAllByTitle<E>(
-        title,
-        exact: exact,
-        normalizer: normalizer,
-      ),
+      () => getAllByTitle<E>(title, exact: exact, normalizer: normalizer),
       container: getContainerForScope(),
       timeout: timeout,
       interval: interval,
@@ -317,28 +305,20 @@ mixin ByTitleQueries on IQueries {
 }
 
 @JS('rtl.getByTitle')
-external Element _jsGetByTitle(
-  Node container,
-  /*TextMatch*/ dynamic title, [
-  MatcherOptions? options,
-]);
+external Element _jsGetByTitle(Node container, /*TextMatch*/ dynamic title, [MatcherOptions? options]);
 
 @JS('rtl.getAllByTitle')
-external List< /*Element*/ dynamic> _jsGetAllByTitle(
+external List</*Element*/ dynamic> _jsGetAllByTitle(
   Node container,
   /*TextMatch*/ dynamic title, [
   MatcherOptions? options,
 ]);
 
 @JS('rtl.queryByTitle')
-external Element? _jsQueryByTitle(
-  Node container,
-  /*TextMatch*/ dynamic title, [
-  MatcherOptions? options,
-]);
+external Element? _jsQueryByTitle(Node container, /*TextMatch*/ dynamic title, [MatcherOptions? options]);
 
 @JS('rtl.queryAllByTitle')
-external List< /*Element*/ dynamic> _jsQueryAllByTitle(
+external List</*Element*/ dynamic> _jsQueryAllByTitle(
   Node container,
   /*TextMatch*/ dynamic title, [
   MatcherOptions? options,

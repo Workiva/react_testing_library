@@ -80,8 +80,10 @@ class _IsFocused extends Matcher {
     if (!document.documentElement!.contains(item)) {
       return mismatchDescription
         ..add('is not attached to the document, and thus cannot be focused.')
-        ..add(' If testing with React, you should use the `render` utility function '
-            'provided by react_testing_library to ensure the tree is attached to the document when rendered.');
+        ..add(
+          ' If testing with React, you should use the `render` utility function '
+          'provided by react_testing_library to ensure the tree is attached to the document when rendered.',
+        );
     }
 
     mismatchDescription.add('is not focused; ');

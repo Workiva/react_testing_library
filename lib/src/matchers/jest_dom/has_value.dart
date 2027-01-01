@@ -102,8 +102,11 @@ class _HasValue extends CustomMatcher {
   final dynamic Function(OptionElement option)? getOptionValue;
 
   _HasValue(this.expectedValue, {this.getOptionValue, String valueDescription = 'value'})
-      : super('An element with ${expectedValue == null ? 'no $valueDescription' : 'a $valueDescription of'}', 'element',
-            expectedValue);
+    : super(
+        'An element with ${expectedValue == null ? 'no $valueDescription' : 'a $valueDescription of'}',
+        'element',
+        expectedValue,
+      );
 
   @override
   bool matches(dynamic item, Map matchState) {
@@ -135,9 +138,10 @@ class _HasValue extends CustomMatcher {
     if (item is! Element) {
       return mismatchDescription..add(notAnElementMismatchDescription);
     } else if (itemIsCheckboxOrRadioInput(item)) {
-      return mismatchDescription
-        ..add('is a checkbox/radio input, which cannot be used with a '
-            'hasValue / hasDisplayValue matcher. Use either the isChecked or hasFormValues matcher instead.');
+      return mismatchDescription..add(
+        'is a checkbox/radio input, which cannot be used with a '
+        'hasValue / hasDisplayValue matcher. Use either the isChecked or hasFormValues matcher instead.',
+      );
     }
 
     return super.describeMismatch(item, mismatchDescription, matchState, verbose);

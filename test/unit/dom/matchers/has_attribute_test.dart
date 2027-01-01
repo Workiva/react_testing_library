@@ -50,22 +50,24 @@ void main() {
     group('provides a useful failure message when', () {
       test('the first argument of `expect()` is not a valid HTML Element', () {
         shouldFail(
-            'Not an HTML Element',
-            hasAttribute('index'),
-            allOf(
-              contains('Expected: Element with "index" attribute value of not null'),
-              contains('Actual: \'Not an HTML Element\''),
-              contains('Which: $notAnElementMismatchDescription'),
-            ));
+          'Not an HTML Element',
+          hasAttribute('index'),
+          allOf(
+            contains('Expected: Element with "index" attribute value of not null'),
+            contains('Actual: \'Not an HTML Element\''),
+            contains('Which: $notAnElementMismatchDescription'),
+          ),
+        );
 
         shouldFail(
-            'Not an HTML Element',
-            hasAttribute('index', '1'),
-            allOf(
-              contains('Expected: Element with "index" attribute value of \'1\''),
-              contains('Actual: \'Not an HTML Element\''),
-              contains('Which: $notAnElementMismatchDescription'),
-            ));
+          'Not an HTML Element',
+          hasAttribute('index', '1'),
+          allOf(
+            contains('Expected: Element with "index" attribute value of \'1\''),
+            contains('Actual: \'Not an HTML Element\''),
+            contains('Which: $notAnElementMismatchDescription'),
+          ),
+        );
       });
 
       test('the element does not have the attribute set', () {

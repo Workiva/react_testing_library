@@ -35,7 +35,8 @@ void main() {
       group('ByAltText query', () {
         const actualText = 'Johnny Be Good';
         const expectedText = 'William';
-        const byAltTextSharedFailureExplanation = '''
+        const byAltTextSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -51,7 +52,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an element with the alt text: RegExp/^$expectedText/
               
               $byAltTextSharedFailureExplanation''';
@@ -70,13 +72,15 @@ void main() {
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element with the alt text: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byAltTextSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -101,7 +105,8 @@ void main() {
       group('ByDisplayValue query', () {
         const actualValue = 'Johnny Be Good';
         const expectedValue = 'William';
-        const byDisplayValueSharedFailureExplanation = '''
+        const byDisplayValueSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -117,7 +122,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an element with the display value: RegExp/^$expectedValue/.
               
               $byDisplayValueSharedFailureExplanation''';
@@ -136,13 +142,15 @@ void main() {
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element with the display value: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byDisplayValueSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -167,7 +175,8 @@ void main() {
       group('ByLabelText query', () {
         const actualText = 'Johnny Be Good';
         const expectedText = 'William';
-        const byLabelTextFailureExplanation = '''
+        const byLabelTextFailureExplanation =
+            '''
 <body>
 
 
@@ -180,17 +189,12 @@ void main() {
 </body>$stackTraceHeading''';
 
         setUp(() {
-          view = rtl.render(
-            react.label(
-              {},
-              actualText,
-              react.input({}),
-            ),
-          );
+          view = rtl.render(react.label({}, actualText, react.input({})));
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find a label with the text of: RegExp/^$expectedText/
               
               $byLabelTextFailureExplanation''';
@@ -209,13 +213,15 @@ void main() {
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find a label with the text of: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byLabelTextFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -240,7 +246,8 @@ void main() {
       group('ByPlaceholderText query', () {
         const actualText = 'Johnny Be Good';
         const expectedText = 'William';
-        const byPlaceholderTextSharedFailureExplanation = '''
+        const byPlaceholderTextSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -257,7 +264,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an element with the placeholder text of: RegExp/^$expectedText/
               
               $byPlaceholderTextSharedFailureExplanation''';
@@ -276,13 +284,15 @@ void main() {
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element with the placeholder text of: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byPlaceholderTextSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -322,7 +332,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an accessible element with the role "RegExp/^$expectedRole/"
               
               $byRoleSharedFailureExplanation''';
@@ -339,15 +350,18 @@ void main() {
         });
 
         test('with a Function TextMatch arg value', () {
-          const firstSentence = 'Unable to find an accessible element with the role that would result '
+          const firstSentence =
+              'Unable to find an accessible element with the role that would result '
               'in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   "$dart2JsFunctionSignatureStr"
               
               $byRoleSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   "Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)"
@@ -372,7 +386,8 @@ void main() {
       group('ByRole query (name)', () {
         const actualName = 'Johnny Be Good';
         const expectedName = 'William';
-        const byRoleSharedFailureExplanation = '''
+        const byRoleSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -388,7 +403,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an accessible element with the role "button" and name "RegExp/^$expectedName/"
               
               $byRoleSharedFailureExplanation''';
@@ -405,15 +421,18 @@ void main() {
         });
 
         test('with a Function TextMatch arg value', () {
-          const firstSentence = 'Unable to find an accessible element with the role "button" and name that '
+          const firstSentence =
+              'Unable to find an accessible element with the role "button" and name that '
               'would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   "$dart2JsFunctionSignatureStr"
               
               $byRoleSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   "Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)"
@@ -438,7 +457,8 @@ void main() {
       group('ByTestId query', () {
         const actualTestId = 'JohnnyBeGood';
         const expectedTestId = 'William';
-        const byTestIdSharedFailureExplanation = '''
+        const byTestIdSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -456,7 +476,8 @@ void main() {
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an element by: [$defaultTestIdKey="RegExp/^$expectedTestId/"]
               
               $byTestIdSharedFailureExplanation''';
@@ -475,7 +496,8 @@ void main() {
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element by: [$defaultTestIdKey=that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   "$dart2JsFunctionSignatureStr"
@@ -483,7 +505,8 @@ void main() {
               ]
               
               $byTestIdSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   "Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)"
@@ -510,7 +533,8 @@ void main() {
       group('ByText query', () {
         const actualText = 'Johnny Be Good';
         const expectedText = 'William';
-        const byTextSharedFailureExplanation = '''
+        const byTextSharedFailureExplanation =
+            '''
 This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
 
 <body>
@@ -545,13 +569,15 @@ This could be because the text is broken up by multiple elements. In this case, 
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element with the text: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byTextSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -576,7 +602,8 @@ This could be because the text is broken up by multiple elements. In this case, 
       group('ByTitle query', () {
         const actualTitle = 'Johnny Be Good';
         const expectedTitle = 'William';
-        const byTitleSharedFailureExplanation = '''
+        const byTitleSharedFailureExplanation =
+            '''
 <body>
 
 
@@ -594,7 +621,8 @@ This could be because the text is broken up by multiple elements. In this case, 
         });
 
         test('with a RegExp TextMatch arg value', () {
-          const expectedFailureMessage = '''
+          const expectedFailureMessage =
+              '''
               Unable to find an element with the title: RegExp/^$expectedTitle/.
               
               $byTitleSharedFailureExplanation''';
@@ -613,13 +641,15 @@ This could be because the text is broken up by multiple elements. In this case, 
         test('with a Function TextMatch arg value', () {
           const firstSentence =
               'Unable to find an element with the title: that would result in the following conditional returning true:';
-          const expectedDart2JsFailureMessage = '''
+          const expectedDart2JsFailureMessage =
+              '''
               $firstSentence
               
                   $dart2JsFunctionSignatureStr
               
               $byTitleSharedFailureExplanation''';
-          const expectedDDCFailureMessage = '''
+          const expectedDDCFailureMessage =
+              '''
               $firstSentence
               
                   Closure: (dynamic, dynamic) => bool from: (content, el) => dart.equals(content, expectedValue)
@@ -644,4 +674,5 @@ This could be because the text is broken up by multiple elements. In this case, 
   });
 }
 
-bool Function(dynamic, dynamic) textMatchQueryFn(String expectedValue) => (content, el) => content == expectedValue;
+bool Function(dynamic, dynamic) textMatchQueryFn(String expectedValue) =>
+    (content, el) => content == expectedValue;

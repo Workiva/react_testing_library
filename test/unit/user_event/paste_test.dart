@@ -93,21 +93,12 @@ void main() {
 
       test('with setSelectionRange set to zero', () {
         input.setSelectionRange(0, 0);
-        UserEvent.paste(
-          input,
-          'good',
-          initialSelectionStart: 0,
-          initialSelectionEnd: 0,
-        );
+        UserEvent.paste(input, 'good', initialSelectionStart: 0, initialSelectionEnd: 0);
         expect(input, hasValue('goodthis is a bad example'));
         _verifyPasteEvent();
       });
     });
 
-    testEventHandlerErrors(
-      ['onPaste'],
-      (el) => UserEvent.paste(el, 'something!'),
-      react.input,
-    );
+    testEventHandlerErrors(['onPaste'], (el) => UserEvent.paste(el, 'something!'), react.input);
   });
 }

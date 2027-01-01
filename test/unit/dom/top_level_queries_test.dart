@@ -89,13 +89,11 @@ void main() {
         expectedPrettyDom = null;
       });
 
-      Function _renderForQuery(
-        Function query, {
-        bool testAsyncQuery = false,
-        bool? renderMultipleElsMatchingQuery,
-      }) {
-        final elsForQuerying =
-            elementsForQuerying(scopeName, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery);
+      Function _renderForQuery(Function query, {bool testAsyncQuery = false, bool? renderMultipleElsMatchingQuery}) {
+        final elsForQuerying = elementsForQuerying(
+          scopeName,
+          renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+        );
         final els = testAsyncQuery ? DelayedRenderOf({'childrenToRenderAfterDelay': elsForQuerying}) : elsForQuerying;
         // TODO: Someday, we should update the logic when `testAsyncQuery` is true to not rely on legacyRoot. Currently it does not work - most likely due to timing differences.
         final view = rtl.render(els, legacyRoot: testAsyncQuery);
@@ -104,18 +102,26 @@ void main() {
 
         if (testAsyncQuery) {
           final delayedRenderOfRootNode = querySelector('[$defaultTestIdKey="delayed-render-of-root"]')!;
-          expect(delayedRenderOfRootNode, isNotNull,
-              reason:
-                  'Async queries should be tested on DOM wrapped by / controlled by the DelayedRenderOf component.');
-          expect(delayedRenderOfRootNode.children, isEmpty,
-              reason: 'Async queries should be tested with DOM that appears only after the query is called.');
+          expect(
+            delayedRenderOfRootNode,
+            isNotNull,
+            reason: 'Async queries should be tested on DOM wrapped by / controlled by the DelayedRenderOf component.',
+          );
+          expect(
+            delayedRenderOfRootNode.children,
+            isEmpty,
+            reason: 'Async queries should be tested with DOM that appears only after the query is called.',
+          );
 
           // If we're testing an async query, we'll set expectedPrettyDom using the
           // DelayedRenderOf wrapper that async tests use, but with the `delay` hardcoded
           // to zero so we can see what DOM to expect when the future completes in the
           // actual query test.
-          final tempRenderResult = rtl.render(cloneElement(view.renderedElement, {'delay': Duration.zero}),
-              autoTearDown: false, legacyRoot: true);
+          final tempRenderResult = rtl.render(
+            cloneElement(view.renderedElement, {'delay': Duration.zero}),
+            autoTearDown: false,
+            legacyRoot: true,
+          );
           expectedPrettyDom = rtl.prettyDOM(tempRenderResult.container);
           tempRenderResult.unmount();
           tempRenderResult.container.remove();
@@ -142,10 +148,16 @@ void main() {
               _renderForQuery(rtl.getAllByAltText, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByAltText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByAltText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByAltText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByAltText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByAltText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByAltText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByAltText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByAltText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'alt text: $valueNotFoundPlaceholder',
@@ -159,8 +171,10 @@ void main() {
         topLevelQueryQueriesByName: {
           'queryByDisplayValue': ({renderMultipleElsMatchingQuery}) =>
               _renderForQuery(rtl.queryByDisplayValue, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
-          'queryAllByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.queryAllByDisplayValue,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
+          'queryAllByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.queryAllByDisplayValue,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ),
         },
         topLevelGetQueriesByName: {
           'getByDisplayValue': ({renderMultipleElsMatchingQuery}) =>
@@ -169,10 +183,16 @@ void main() {
               _renderForQuery(rtl.getAllByDisplayValue, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByDisplayValue,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByDisplayValue,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByDisplayValue,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByDisplayValue': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByDisplayValue,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'display value: $valueNotFoundPlaceholder',
@@ -196,10 +216,16 @@ void main() {
               _renderForQuery(rtl.getAllByLabelText, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByLabelText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByLabelText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByLabelText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByLabelText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByLabelText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByLabelText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByLabelText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByLabelText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'label with the text of: $valueNotFoundPlaceholder',
@@ -211,25 +237,34 @@ void main() {
         queryShouldMatchOn: scopeName,
         getContainerForTopLevelQueries: () => container!,
         topLevelQueryQueriesByName: {
-          'queryByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.queryByPlaceholderText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
+          'queryByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.queryByPlaceholderText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ),
           'queryAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
-              rtl.queryAllByPlaceholderText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
+            rtl.queryAllByPlaceholderText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ),
         },
         topLevelGetQueriesByName: {
           'getByPlaceholderText': ({renderMultipleElsMatchingQuery}) =>
               _renderForQuery(rtl.getByPlaceholderText, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
-          'getAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.getAllByPlaceholderText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
+          'getAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.getAllByPlaceholderText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+          ),
         },
         topLevelFindQueriesByName: {
-          'findByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByPlaceholderText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByPlaceholderText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
           'findAllByPlaceholderText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
-              rtl.findAllByPlaceholderText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
-              testAsyncQuery: true),
+            rtl.findAllByPlaceholderText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'placeholder text of: $valueNotFoundPlaceholder',
@@ -254,10 +289,16 @@ void main() {
               _renderForQuery(rtl.getAllByRole, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByRole,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByRole,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByRole,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByRole,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'with the role "$valueNotFoundPlaceholder"',
@@ -282,10 +323,16 @@ void main() {
               _renderForQuery(rtl.getAllByRole, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByRole,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByRole,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByRole,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByRole': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByRole,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'with the role "$validRoleInDom" and name "$valueNotFoundPlaceholder"',
@@ -309,10 +356,16 @@ void main() {
               _renderForQuery(rtl.getAllByTestId, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByTestId': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByTestId,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByTestId': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByTestId,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByTestId': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByTestId,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByTestId': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByTestId,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'an element by: [data-test-id="$valueNotFoundPlaceholder"',
@@ -336,10 +389,16 @@ void main() {
               _renderForQuery(rtl.getAllByText, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByText,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByText': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByText,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'an element with the text: $valueNotFoundPlaceholder',
@@ -363,10 +422,16 @@ void main() {
               _renderForQuery(rtl.getAllByTitle, renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery),
         },
         topLevelFindQueriesByName: {
-          'findByTitle': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findByTitle,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
-          'findAllByTitle': ({renderMultipleElsMatchingQuery}) => _renderForQuery(rtl.findAllByTitle,
-              renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery, testAsyncQuery: true),
+          'findByTitle': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findByTitle,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
+          'findAllByTitle': ({renderMultipleElsMatchingQuery}) => _renderForQuery(
+            rtl.findAllByTitle,
+            renderMultipleElsMatchingQuery: renderMultipleElsMatchingQuery,
+            testAsyncQuery: true,
+          ),
         },
         getExpectedPrettyDom: () => expectedPrettyDom!,
         failureSnapshotPattern: 'title: $valueNotFoundPlaceholder',

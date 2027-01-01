@@ -85,11 +85,14 @@ void main() {
         final logCallZones = <Zone>[];
         final testZone = Zone.current.fork()
           ..run(() {
-            spyOnConsoleLogs(() {
-              window.console.log('foo');
-            }, onLog: (_) {
-              logCallZones.add(Zone.current);
-            });
+            spyOnConsoleLogs(
+              () {
+                window.console.log('foo');
+              },
+              onLog: (_) {
+                logCallZones.add(Zone.current);
+              },
+            );
           });
         expect(logCallZones, [same(testZone)]);
       });
@@ -167,7 +170,7 @@ void main() {
                 'Hello',
                 5,
                 jsify({'doWeComeInPeace': false}),
-                'additional'
+                'additional',
               ]);
             });
           });
@@ -207,16 +210,20 @@ void main() {
 
         void sharedTest(Zone parentZone) {
           final onErrorCalls = <List<dynamic>>[];
-          parentZone.fork(specification: ZoneSpecification(
-            handleUncaughtError: (_, __, ___, e, st) {
-              onErrorCalls.add([e, st]);
-            },
-          )).runGuarded(() {
-            printConsoleLogs(() {
-              window.console.log('foo');
-              window.console.log('bar');
-            });
-          });
+          parentZone
+              .fork(
+                specification: ZoneSpecification(
+                  handleUncaughtError: (_, __, ___, e, st) {
+                    onErrorCalls.add([e, st]);
+                  },
+                ),
+              )
+              .runGuarded(() {
+                printConsoleLogs(() {
+                  window.console.log('foo');
+                  window.console.log('bar');
+                });
+              });
           expect(onErrorCalls, isEmpty, reason: 'no errors should have been thrown by zone');
         }
 
@@ -243,13 +250,7 @@ void main() {
         if (runtimeSupportsPropTypeWarnings()) {
           expect(
             logs,
-            unorderedEquals(
-              [
-                ...expectedLogs,
-                contains('shouldNeverBeNull is necessary.'),
-                contains('⚠️  Warning:'),
-              ],
-            ),
+            unorderedEquals([...expectedLogs, contains('shouldNeverBeNull is necessary.'), contains('⚠️  Warning:')]),
           );
         } else {
           expect(logs, unorderedEquals(expectedLogs));
@@ -293,11 +294,12 @@ void main() {
           );
 
           expect(
-              logs,
-              unorderedEquals([
-                contains('shouldNeverBeNull is necessary.'),
-                contains('shouldAlwaysBeFalse should never equal true.'),
-              ]));
+            logs,
+            unorderedEquals([
+              contains('shouldNeverBeNull is necessary.'),
+              contains('shouldAlwaysBeFalse should never equal true.'),
+            ]),
+          );
         });
 
         test('when re-rendering', () {
@@ -317,25 +319,19 @@ void main() {
           final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample2({}))), configuration: ConsoleConfig.error);
 
           expect(
-              logs,
-              unorderedEquals([
-                contains('shouldNeverBeNull is necessary.'),
-                contains('shouldNeverBeNull is required.'),
-              ]));
+            logs,
+            unorderedEquals([contains('shouldNeverBeNull is necessary.'), contains('shouldNeverBeNull is required.')]),
+          );
         });
 
         test('with nested components that are the same', () {
-          final logs = recordConsoleLogs(
-            () => rtl.render(Sample({}, Sample({}))),
-            configuration: ConsoleConfig.error,
-          );
+          final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample({}))), configuration: ConsoleConfig.error);
 
           expect(
-              logs,
-              equals([
-                contains('shouldNeverBeNull is necessary.'),
-              ]),
-              reason: 'React will only show a particular props error once');
+            logs,
+            equals([contains('shouldNeverBeNull is necessary.')]),
+            reason: 'React will only show a particular props error once',
+          );
         });
       });
     }
@@ -347,10 +343,7 @@ void main() {
         if (runtimeSupportsPropTypeWarnings()) {
           expect(
             logs,
-            unorderedEquals([
-              contains('Logging a standard log'),
-              contains('⚠️  Warning:'),
-            ]),
+            unorderedEquals([contains('Logging a standard log'), contains('⚠️  Warning:')]),
             reason: 'rtl.render re-prints prop type warnings',
           );
         } else {
@@ -368,19 +361,11 @@ void main() {
           configuration: ConsoleConfig.log,
         );
 
-        expect(
-            logs,
-            unorderedEquals([
-              contains('Logging a standard log'),
-              contains('Extra Log'),
-            ]));
+        expect(logs, unorderedEquals([contains('Logging a standard log'), contains('Extra Log')]));
       });
 
       test('with nested components', () {
-        final logs = recordConsoleLogs(
-          () => rtl.render(Sample({}, Sample2({}))),
-          configuration: ConsoleConfig.log,
-        );
+        final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample2({}))), configuration: ConsoleConfig.log);
 
         if (runtimeSupportsPropTypeWarnings()) {
           expect(
@@ -394,21 +379,12 @@ void main() {
             reason: 'rtl.render re-prints prop type warnings',
           );
         } else {
-          expect(
-            logs,
-            unorderedEquals([
-              contains('Logging a standard log'),
-              contains('Logging a standard log'),
-            ]),
-          );
+          expect(logs, unorderedEquals([contains('Logging a standard log'), contains('Logging a standard log')]));
         }
       });
 
       test('with nested components that are the same', () {
-        final logs = recordConsoleLogs(
-          () => rtl.render(Sample({}, Sample({}))),
-          configuration: ConsoleConfig.log,
-        );
+        final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample({}))), configuration: ConsoleConfig.log);
 
         if (runtimeSupportsPropTypeWarnings()) {
           expect(
@@ -421,13 +397,7 @@ void main() {
             reason: 'rtl.render re-prints warnings and only shows a particular props error once',
           );
         } else {
-          expect(
-            logs,
-            unorderedEquals([
-              contains('Logging a standard log'),
-              contains('Logging a standard log'),
-            ]),
-          );
+          expect(logs, unorderedEquals([contains('Logging a standard log'), contains('Logging a standard log')]));
         }
       });
     });
@@ -437,12 +407,9 @@ void main() {
         final logs = recordConsoleLogs(() => rtl.render(Sample({})), configuration: ConsoleConfig.warn);
 
         expect(
-            logs,
-            unorderedEquals([
-              contains('A second warning'),
-              contains('And a third'),
-              contains('Just a lil warning'),
-            ]));
+          logs,
+          unorderedEquals([contains('A second warning'), contains('And a third'), contains('Just a lil warning')]),
+        );
       });
 
       test('when re-rendering', () {
@@ -455,29 +422,17 @@ void main() {
           configuration: ConsoleConfig.warn,
         );
 
-        expect(
-            logs,
-            unorderedEquals([
-              contains('A second warning'),
-              contains('And a third'),
-              contains('Extra Warn'),
-            ]));
+        expect(logs, unorderedEquals([contains('A second warning'), contains('And a third'), contains('Extra Warn')]));
       });
 
       test('with nested components', () {
-        final logs = recordConsoleLogs(
-          () => rtl.render(Sample({}, Sample2({}))),
-          configuration: ConsoleConfig.warn,
-        );
+        final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample2({}))), configuration: ConsoleConfig.warn);
 
         expect(logs, hasLength(6));
       });
 
       test('with nested components that are the same', () {
-        final logs = recordConsoleLogs(
-          () => rtl.render(Sample({}, Sample({}))),
-          configuration: ConsoleConfig.warn,
-        );
+        final logs = recordConsoleLogs(() => rtl.render(Sample({}, Sample({}))), configuration: ConsoleConfig.warn);
 
         expect(logs, hasLength(6));
       });
@@ -494,8 +449,11 @@ void main() {
         // Don't use recordConsoleLogs since we can't get the returned logs if this throws
         final logs = <String>[];
         try {
-          spyOnConsoleLogs(() => rtl.render(Sample({'shouldErrorInRender': true})),
-              configuration: ConsoleConfig.error, onLog: logs.add);
+          spyOnConsoleLogs(
+            () => rtl.render(Sample({'shouldErrorInRender': true})),
+            configuration: ConsoleConfig.error,
+            onLog: logs.add,
+          );
         } catch (_) {}
         expect(logs, hasLength(2));
       });
@@ -506,39 +464,39 @@ void main() {
 class _SampleComponent extends react.Component2 {
   @override
   Map get defaultProps => {
-        'shouldAlwaysBeFalse': false,
-        'shouldErrorInRender': false,
-        'shouldErrorInMount': false,
-        'shouldErrorInUnmount': false,
-        'addExtraLogAndWarn': false,
-        'shouldLog': true
-      };
+    'shouldAlwaysBeFalse': false,
+    'shouldErrorInRender': false,
+    'shouldErrorInMount': false,
+    'shouldErrorInUnmount': false,
+    'addExtraLogAndWarn': false,
+    'shouldLog': true,
+  };
 
   @override
   Map<String, react.PropValidator<Map>> get propTypes => {
-        'shouldNeverBeNull': (props, info) {
-          if (props['shouldNeverBeNull'] == null) {
-            return ArgumentError('${info.propName} is necessary.');
-          }
+    'shouldNeverBeNull': (props, info) {
+      if (props['shouldNeverBeNull'] == null) {
+        return ArgumentError('${info.propName} is necessary.');
+      }
 
-          if (props['shouldLog'] == false && props['shouldAlwaysBeFalse'] == false) {
-            return ArgumentError('logging is required.');
-          }
+      if (props['shouldLog'] == false && props['shouldAlwaysBeFalse'] == false) {
+        return ArgumentError('logging is required.');
+      }
 
-          if (props['shouldNeverBeNull'] == false) {
-            return ArgumentError('${info.propName} should not be false.');
-          }
+      if (props['shouldNeverBeNull'] == false) {
+        return ArgumentError('${info.propName} should not be false.');
+      }
 
-          return null;
-        },
-        'shouldAlwaysBeFalse': (props, info) {
-          if (props['shouldAlwaysBeFalse'] as bool) {
-            return ArgumentError('${info.propName} should never equal true.');
-          }
+      return null;
+    },
+    'shouldAlwaysBeFalse': (props, info) {
+      if (props['shouldAlwaysBeFalse'] as bool) {
+        return ArgumentError('${info.propName} should never equal true.');
+      }
 
-          return null;
-        },
-      };
+      return null;
+    },
+  };
 
   @override
   void componentDidMount() {
@@ -562,7 +520,7 @@ class _SampleComponent extends react.Component2 {
       window.console.warn('And a third');
       return react.div({}, [
         react.button({'onClick': _handleOnClick, defaultTestIdKey: 'ort_sample_component_button', 'key': 'button'}),
-        props['children']
+        props['children'],
       ]);
     }
   }
@@ -586,14 +544,14 @@ final Sample = react.registerComponent2(() => _SampleComponent());
 class _Sample2Component extends react.Component2 {
   @override
   Map<String, react.PropValidator<Map>> get propTypes => {
-        'shouldNeverBeNull': (props, info) {
-          if (props['shouldNeverBeNull'] == null) {
-            return ArgumentError('shouldNeverBeNull is required.');
-          }
+    'shouldNeverBeNull': (props, info) {
+      if (props['shouldNeverBeNull'] == null) {
+        return ArgumentError('shouldNeverBeNull is required.');
+      }
 
-          return null;
-        },
-      };
+      return null;
+    },
+  };
 
   @override
   void componentDidMount() {

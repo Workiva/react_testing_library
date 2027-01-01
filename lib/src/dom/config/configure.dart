@@ -41,15 +41,19 @@ void configure({
   }
 
   final existingConfig = getConfig();
-  return jsConfigure(JsConfig()
-    ..testIdAttribute = testIdAttribute ?? existingConfig.testIdAttribute
-    ..asyncUtilTimeout = asyncUtilTimeout ?? existingConfig.asyncUtilTimeout
-    ..computedStyleSupportsPseudoElements =
-        computedStyleSupportsPseudoElements ?? existingConfig.computedStyleSupportsPseudoElements
-    ..defaultHidden = defaultHidden ?? existingConfig.defaultHidden
-    ..showOriginalStackTrace = showOriginalStackTrace ?? existingConfig.showOriginalStackTrace
-    ..throwSuggestions = throwSuggestions ?? existingConfig.throwSuggestions
-    ..getElementError = getElementError != null ? allowInterop(_getJsGetElementError) : existingConfig.getElementError);
+  return jsConfigure(
+    JsConfig()
+      ..testIdAttribute = testIdAttribute ?? existingConfig.testIdAttribute
+      ..asyncUtilTimeout = asyncUtilTimeout ?? existingConfig.asyncUtilTimeout
+      ..computedStyleSupportsPseudoElements =
+          computedStyleSupportsPseudoElements ?? existingConfig.computedStyleSupportsPseudoElements
+      ..defaultHidden = defaultHidden ?? existingConfig.defaultHidden
+      ..showOriginalStackTrace = showOriginalStackTrace ?? existingConfig.showOriginalStackTrace
+      ..throwSuggestions = throwSuggestions ?? existingConfig.throwSuggestions
+      ..getElementError = getElementError != null
+          ? allowInterop(_getJsGetElementError)
+          : existingConfig.getElementError,
+  );
 }
 
 @JS('rtl.configure')

@@ -31,16 +31,16 @@ void main() {
 
     setUp(() {
       calls = [];
-      view = rtl.render(react.div({}, [
-        HoverTestComponent({'calls': calls})
-      ]));
+      view = rtl.render(
+        react.div({}, [
+          HoverTestComponent({'calls': calls}),
+        ]),
+      );
       // Sanity check.
       expect(view.queryByText('Hello!'), isNull);
     });
 
-    void _verifyHoverEvent({
-      bool hasEventInit = false,
-    }) {
+    void _verifyHoverEvent({bool hasEventInit = false}) {
       // Verify mouse events.
       expect(calls, hasLength(2));
       for (final event in calls) {
@@ -58,26 +58,25 @@ void main() {
     });
 
     test('eventInit', () {
-      UserEvent.hover(
-        view.getByRole('button'),
-        eventInit: {'shiftKey': true},
-      );
+      UserEvent.hover(view.getByRole('button'), eventInit: {'shiftKey': true});
       expect(view.getByText('Hello!'), isInTheDocument);
 
-      UserEvent.unhover(
-        view.getByRole('button'),
-        eventInit: {'shiftKey': true},
-      );
+      UserEvent.unhover(view.getByRole('button'), eventInit: {'shiftKey': true});
       expect(view.queryByText('Hello!'), isNull);
       _verifyHoverEvent(hasEventInit: true);
     });
 
     test('skipPointerEventsCheck', () {
-      view.rerender(react.div({
-        'style': {'pointerEvents': 'none'}
-      }, [
-        HoverTestComponent({'calls': calls})
-      ]));
+      view.rerender(
+        react.div(
+          {
+            'style': {'pointerEvents': 'none'},
+          },
+          [
+            HoverTestComponent({'calls': calls}),
+          ],
+        ),
+      );
 
       UserEvent.hover(view.getByRole('button'), skipPointerEventsCheck: true);
       expect(view.getByText('Hello!'), isInTheDocument);
@@ -86,30 +85,26 @@ void main() {
       expect(view.queryByText('Hello!'), isNull);
     });
 
-    testEventHandlerErrors(
-      ['onMouseOver', 'onMouseOut'],
-      UserEvent.hover,
-      react.button,
-      children: 'well hello there',
-    );
+    testEventHandlerErrors(['onMouseOver', 'onMouseOut'], UserEvent.hover, react.button, children: 'well hello there');
   });
 }
 
 ReactDartFunctionComponentFactoryProxy HoverTestComponent = react.registerFunctionComponent((props) {
   final isShown = useState(false);
   return react.div({}, [
-    react.button({
-      'onMouseOver': (e) {
-        isShown.set(true);
-        props['calls'].add((e as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
+    react.button(
+      {
+        'onMouseOver': (e) {
+          isShown.set(true);
+          props['calls'].add((e as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
+        },
+        'onMouseOut': (e) {
+          isShown.set(false);
+          props['calls'].add((e as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
+        },
       },
-      'onMouseOut': (e) {
-        isShown.set(false);
-        props['calls'].add((e as react.SyntheticMouseEvent).nativeEvent as MouseEvent);
-      }
-    }, [
-      'Hover over me!'
-    ]),
+      ['Hover over me!'],
+    ),
     if (isShown.value) react.span({}, ['Hello!']) else null,
   ]);
 });

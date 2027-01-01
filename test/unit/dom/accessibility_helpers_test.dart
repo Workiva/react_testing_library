@@ -26,11 +26,13 @@ void main() {
     group('getRoles', () {
       group('returns a map of roles with elements sorted', () {
         test('for view.container', () {
-          final view = rtl.render(react.div({}, [
-            react.input({}),
-            react.img({}),
-            react.a({'href': '/'}),
-          ]));
+          final view = rtl.render(
+            react.div({}, [
+              react.input({}),
+              react.img({}),
+              react.a({'href': '/'}),
+            ]),
+          );
           expect(
             rtl.getRoles(view.container),
             equals({
@@ -44,11 +46,13 @@ void main() {
         });
 
         test('for screen.container', () {
-          rtl.render(react.div({}, [
-            react.input({'type': 'number'}),
-            react.table({}),
-            react.h1({}),
-          ]));
+          rtl.render(
+            react.div({}, [
+              react.input({'type': 'number'}),
+              react.table({}),
+              react.h1({}),
+            ]),
+          );
           expect(
             rtl.getRoles(rtl.screen.container),
             equals({
@@ -63,10 +67,7 @@ void main() {
         });
 
         test('for an individual element', () {
-          final view = rtl.render(react.div({}, [
-            react.button({}),
-            react.img({}),
-          ]));
+          final view = rtl.render(react.div({}, [react.button({}), react.img({})]));
           final button = view.getByRole('button');
           expect(
             rtl.getRoles(button),
@@ -81,10 +82,12 @@ void main() {
         late rtl.RenderResult view;
 
         setUp(() {
-          view = rtl.render(react.div({}, [
-            react.div({'aria-hidden': true}, react.img({})),
-            react.div({}, react.button({})),
-          ]));
+          view = rtl.render(
+            react.div({}, [
+              react.div({'aria-hidden': true}, react.img({})),
+              react.div({}, react.button({})),
+            ]),
+          );
         });
 
         test('when `hidden` option is false (default)', () {
@@ -112,11 +115,13 @@ void main() {
       });
 
       test('does not include elements with no role', () {
-        final view = rtl.render(react.div({}, [
-          react.input({'type': 'color'}),
-          react.i({}),
-          react.a({}),
-        ]));
+        final view = rtl.render(
+          react.div({}, [
+            react.input({'type': 'color'}),
+            react.i({}),
+            react.a({}),
+          ]),
+        );
         expect(
           rtl.getRoles(view.container),
           equals({
@@ -131,43 +136,63 @@ void main() {
       late rtl.RenderResult view;
 
       setUp(() {
-        view = rtl.render(react.div({}, [
-          // Accessible elements
-          react.img({}),
-          react.button({}, 'Click me!'),
-          react.p({}, 'Hello World!'),
-          react.i({'data-test-id': 'i-element'}),
-          // Inaccessible elements
-          react.div({
-            'style': {'display': 'none'},
-            'data-test-id': 'no-display'
-          }, react.input({})),
-          react.div({
-            'style': {'visibility': 'hidden'},
-            'data-test-id': 'visibility-hidden'
-          }, react.select({})),
-          react.div({'hidden': true, 'data-test-id': 'hidden'}, react.button({}, 'Hidden Button')),
-          react.div({'aria-hidden': true, 'data-test-id': 'aria-hidden'}, react.p({}, 'Hidden Text')),
-        ]));
+        view = rtl.render(
+          react.div({}, [
+            // Accessible elements
+            react.img({}),
+            react.button({}, 'Click me!'),
+            react.p({}, 'Hello World!'),
+            react.i({'data-test-id': 'i-element'}),
+            // Inaccessible elements
+            react.div({
+              'style': {'display': 'none'},
+              'data-test-id': 'no-display',
+            }, react.input({})),
+            react.div({
+              'style': {'visibility': 'hidden'},
+              'data-test-id': 'visibility-hidden',
+            }, react.select({})),
+            react.div({'hidden': true, 'data-test-id': 'hidden'}, react.button({}, 'Hidden Button')),
+            react.div({'aria-hidden': true, 'data-test-id': 'aria-hidden'}, react.p({}, 'Hidden Text')),
+          ]),
+        );
       });
 
       test('for inaccessible elements', () {
-        expect(rtl.isInaccessible(view.getByTestId('no-display')), isTrue,
-            reason: 'the `display` style attribute is set to `none`');
-        expect(rtl.isInaccessible(view.getByRole('textbox', hidden: true)), isTrue,
-            reason: 'dependent of a hidden div');
+        expect(
+          rtl.isInaccessible(view.getByTestId('no-display')),
+          isTrue,
+          reason: 'the `display` style attribute is set to `none`',
+        );
+        expect(
+          rtl.isInaccessible(view.getByRole('textbox', hidden: true)),
+          isTrue,
+          reason: 'dependent of a hidden div',
+        );
 
-        expect(rtl.isInaccessible(view.getByTestId('visibility-hidden')), isTrue,
-            reason: 'the `visibility` style attribute is set to `hidden`');
-        expect(rtl.isInaccessible(view.getByRole('combobox', hidden: true)), isTrue,
-            reason: 'dependent of a hidden div');
+        expect(
+          rtl.isInaccessible(view.getByTestId('visibility-hidden')),
+          isTrue,
+          reason: 'the `visibility` style attribute is set to `hidden`',
+        );
+        expect(
+          rtl.isInaccessible(view.getByRole('combobox', hidden: true)),
+          isTrue,
+          reason: 'dependent of a hidden div',
+        );
 
         expect(rtl.isInaccessible(view.getByTestId('hidden')), isTrue, reason: 'the `hidden` prop is set to true');
-        expect(rtl.isInaccessible(view.getByRole('button', name: 'Hidden Button', hidden: true)), isTrue,
-            reason: 'dependent of a hidden div');
+        expect(
+          rtl.isInaccessible(view.getByRole('button', name: 'Hidden Button', hidden: true)),
+          isTrue,
+          reason: 'dependent of a hidden div',
+        );
 
-        expect(rtl.isInaccessible(view.getByTestId('aria-hidden')), isTrue,
-            reason: 'the `aria-hidden` prop is set to true');
+        expect(
+          rtl.isInaccessible(view.getByTestId('aria-hidden')),
+          isTrue,
+          reason: 'the `aria-hidden` prop is set to true',
+        );
         expect(rtl.isInaccessible(view.getByText('Hidden Text')), isTrue, reason: 'dependent of a hidden div');
       });
 
@@ -178,7 +203,8 @@ void main() {
         expect(
           rtl.isInaccessible(view.getByTestId('i-element')),
           isFalse,
-          reason: 'still returns false even though the element has no role '
+          reason:
+              'still returns false even though the element has no role '
               'because isInaccessible does not check the role attribute',
         );
       });
@@ -189,18 +215,18 @@ void main() {
         final rolePattern = RegExp(r'(\w*):\n\n((.|(\n(?!-)))*)\n\n---');
         final printCalls = recordPrintCalls(() => rtl.logRoles(dom, hidden: hidden));
         expect(printCalls, hasLength(1));
-        return {
-          for (final match in rolePattern.allMatches(printCalls[0])) match[1]!: match[2]!,
-        };
+        return {for (final match in rolePattern.allMatches(printCalls[0])) match[1]!: match[2]!};
       }
 
       group('prints roles', () {
         test('for view.container', () {
-          final view = rtl.render(react.div({}, [
-            react.input({}),
-            react.img({}),
-            react.a({'href': '/'}, 'click me!'),
-          ]));
+          final view = rtl.render(
+            react.div({}, [
+              react.input({}),
+              react.img({}),
+              react.a({'href': '/'}, 'click me!'),
+            ]),
+          );
 
           final roleMatches = _getLoggedRoleMatches(view.container);
           expect(roleMatches, hasLength(3), reason: 'there are 3 roles in view');
@@ -210,11 +236,13 @@ void main() {
         });
 
         test('for screen.container', () {
-          rtl.render(react.div({}, [
-            react.input({}),
-            react.img({}),
-            react.a({'href': '/'}, 'click me!'),
-          ]));
+          rtl.render(
+            react.div({}, [
+              react.input({}),
+              react.img({}),
+              react.a({'href': '/'}, 'click me!'),
+            ]),
+          );
 
           final roleMatches = _getLoggedRoleMatches(rtl.screen.container);
           expect(roleMatches, hasLength(4), reason: 'there are 4 roles in screen');
@@ -225,11 +253,13 @@ void main() {
         });
 
         test('when there are multiple of the same role', () {
-          final view = rtl.render(react.div({}, [
-            react.button({}, 'Submit'),
-            react.input({'type': 'number'}),
-            react.button({}, 'Another button'),
-          ]));
+          final view = rtl.render(
+            react.div({}, [
+              react.button({}, 'Submit'),
+              react.input({'type': 'number'}),
+              react.button({}, 'Another button'),
+            ]),
+          );
 
           final roleMatches = _getLoggedRoleMatches(view.container);
           expect(roleMatches, hasLength(2), reason: 'there are 2 roles in view');
@@ -239,15 +269,18 @@ void main() {
         });
 
         test('for a container', () {
-          final view = rtl.render(react.div({}, [
-            react.button({}),
-            react.div({
-              defaultTestIdKey: 'container'
-            }, [
-              react.img({}),
-              react.input({'type': 'radio'}),
+          final view = rtl.render(
+            react.div({}, [
+              react.button({}),
+              react.div(
+                {defaultTestIdKey: 'container'},
+                [
+                  react.img({}),
+                  react.input({'type': 'radio'}),
+                ],
+              ),
             ]),
-          ]));
+          );
 
           final roleMatches = _getLoggedRoleMatches(view.getByTestId('container'));
           expect(roleMatches, hasLength(2), reason: 'there are 2 roles in container');
@@ -256,10 +289,7 @@ void main() {
         });
 
         test('for an individual element', () {
-          final view = rtl.render(react.div({}, [
-            react.button({}, 'Click here!'),
-            react.img({}),
-          ]));
+          final view = rtl.render(react.div({}, [react.button({}, 'Click here!'), react.img({})]));
 
           final roleMatches = _getLoggedRoleMatches(view.getByRole('button', name: 'Click here!'));
           expect(roleMatches, hasLength(1), reason: 'the button has one role');
@@ -271,10 +301,12 @@ void main() {
         late rtl.RenderResult view;
 
         setUp(() {
-          view = rtl.render(react.div({}, [
-            react.div({'aria-hidden': true}, react.img({})),
-            react.div({}, react.button({})),
-          ]));
+          view = rtl.render(
+            react.div({}, [
+              react.div({'aria-hidden': true}, react.img({})),
+              react.div({}, react.button({})),
+            ]),
+          );
         });
 
         test('when `hidden` option is false (default)', () {
@@ -292,11 +324,13 @@ void main() {
       });
 
       test('Prints no roles when there are no roles', () {
-        final view = rtl.render(react.div({}, [
-          react.input({'type': 'color'}),
-          react.i({}),
-          react.a({}),
-        ]));
+        final view = rtl.render(
+          react.div({}, [
+            react.input({'type': 'color'}),
+            react.i({}),
+            react.a({}),
+          ]),
+        );
         final roleMatches = _getLoggedRoleMatches(view.container);
         expect(roleMatches, isEmpty, reason: 'there is are no roles in view');
       });

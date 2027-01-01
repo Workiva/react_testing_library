@@ -25,18 +25,14 @@ import '../util/event_handler_error.dart';
 void main() {
   group('UserEvent.clear', () {
     test('on an InputElement', () {
-      final view = rtl.render(react.input({
-        'defaultValue': 'Hello, World!',
-      }));
+      final view = rtl.render(react.input({'defaultValue': 'Hello, World!'}));
       final input = view.getByRole('textbox') as InputElement;
       UserEvent.clear(input);
       expect(input, hasValue(''));
     });
 
     test('on an TextAreaElement', () {
-      final view = rtl.render(react.textarea({
-        'defaultValue': 'Hello, World!',
-      }));
+      final view = rtl.render(react.textarea({'defaultValue': 'Hello, World!'}));
       final textarea = view.getByRole('textbox') as TextAreaElement;
       expect(textarea, hasValue('Hello, World!'), reason: 'sanity check');
       UserEvent.clear(textarea);

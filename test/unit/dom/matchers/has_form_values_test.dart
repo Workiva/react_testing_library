@@ -36,7 +36,9 @@ void main() {
   group('hasFormValues matcher', () {
     const rootElemTestId = 'root-of-test-form';
     RenderResult renderFormWithValues(
-        /*ReactDomComponentFactoryProxy*/ dynamic rootElem, List<_FormElemDefinition> els) {
+      /*ReactDomComponentFactoryProxy*/ dynamic rootElem,
+      List<_FormElemDefinition> els,
+    ) {
       assert(rootElem == react.form || rootElem == react.fieldset);
 
       final vDom = rootElem(
@@ -66,11 +68,7 @@ void main() {
 
         setUp(() {
           view = renderFormWithValues(react.form, [
-            _FormElemDefinition(react.input, {
-              'type': 'text',
-              'name': 'firstName',
-              'defaultValue': 'John',
-            }),
+            _FormElemDefinition(react.input, {'type': 'text', 'name': 'firstName', 'defaultValue': 'John'}),
             unTestedChildFormElemThatShouldNotCauseFailure,
           ]);
         });
@@ -81,13 +79,9 @@ void main() {
 
         test('fuzzy string matcher(s)', () {
           shouldPass(
-              view.getByTestId(rootElemTestId),
-              hasFormValues({
-                'firstName': allOf(
-                  startsWith('Jo'),
-                  endsWith('hn'),
-                )
-              }));
+            view.getByTestId(rootElemTestId),
+            hasFormValues({'firstName': allOf(startsWith('Jo'), endsWith('hn'))}),
+          );
         });
       });
 
@@ -96,20 +90,19 @@ void main() {
 
         setUp(() {
           view = renderFormWithValues(react.form, [
-            _FormElemDefinition(
-              react.textarea,
-              {
-                'name': 'comment',
-                'defaultValue': 'I am here to say something nice about you',
-              },
-            ),
+            _FormElemDefinition(react.textarea, {
+              'name': 'comment',
+              'defaultValue': 'I am here to say something nice about you',
+            }),
             unTestedChildFormElemThatShouldNotCauseFailure,
           ]);
         });
 
         test('exact match', () {
-          shouldPass(view.getByTestId(rootElemTestId),
-              hasFormValues({'comment': 'I am here to say something nice about you'}));
+          shouldPass(
+            view.getByTestId(rootElemTestId),
+            hasFormValues({'comment': 'I am here to say something nice about you'}),
+          );
         });
 
         test('fuzzy string matcher(s)', () {
@@ -122,11 +115,7 @@ void main() {
 
         setUp(() {
           view = renderFormWithValues(react.form, [
-            _FormElemDefinition(react.input, {
-              'type': 'number',
-              'name': 'age',
-              'defaultValue': 35,
-            }),
+            _FormElemDefinition(react.input, {'type': 'number', 'name': 'age', 'defaultValue': 35}),
             unTestedChildFormElemThatShouldNotCauseFailure,
           ]);
         });
@@ -143,11 +132,7 @@ void main() {
       group('CheckboxInputElement', () {
         test('when each has a unique name', () {
           final view = renderFormWithValues(react.form, [
-            _FormElemDefinition(react.input, {
-              'type': 'checkbox',
-              'name': 'business-in-front',
-              'defaultChecked': true,
-            }),
+            _FormElemDefinition(react.input, {'type': 'checkbox', 'name': 'business-in-front', 'defaultChecked': true}),
             _FormElemDefinition(react.input, {
               'type': 'checkbox',
               'name': 'party-in-the-back',
@@ -163,12 +148,9 @@ void main() {
           ]);
 
           shouldPass(
-              view.getByTestId(rootElemTestId),
-              hasFormValues({
-                'business-in-front': isTrue,
-                'party-in-the-back': isFalse,
-                'has-mullet': isFalse,
-              }));
+            view.getByTestId(rootElemTestId),
+            hasFormValues({'business-in-front': isTrue, 'party-in-the-back': isFalse, 'has-mullet': isFalse}),
+          );
         });
 
         group('when they have the same names', () {
@@ -194,11 +176,7 @@ void main() {
                 'value': 'black olives',
                 'defaultChecked': true,
               }),
-              _FormElemDefinition(react.input, {
-                'type': 'checkbox',
-                'name': 'pizza-toppings',
-                'value': 'mushroom',
-              }),
+              _FormElemDefinition(react.input, {'type': 'checkbox', 'name': 'pizza-toppings', 'value': 'mushroom'}),
               _FormElemDefinition(react.input, {
                 'type': 'checkbox',
                 'name': 'pizza-toppings',
@@ -217,22 +195,18 @@ void main() {
 
           test('exact match', () {
             shouldPass(
-                view.getByTestId(rootElemTestId),
-                hasFormValues({
-                  'pizza-toppings': [
-                    'pepperoni',
-                    'sausage',
-                    'black olives',
-                  ],
-                }));
+              view.getByTestId(rootElemTestId),
+              hasFormValues({
+                'pizza-toppings': ['pepperoni', 'sausage', 'black olives'],
+              }),
+            );
           });
 
           test('fuzzy iterable matcher', () {
             shouldPass(
-                view.getByTestId(rootElemTestId),
-                hasFormValues({
-                  'pizza-toppings': isNot(contains('pineapple')),
-                }));
+              view.getByTestId(rootElemTestId),
+              hasFormValues({'pizza-toppings': isNot(contains('pineapple'))}),
+            );
           });
         });
       });
@@ -248,21 +222,13 @@ void main() {
               'value': 'personal',
               'defaultChecked': true,
             }),
-            _FormElemDefinition(react.input, {
-              'type': 'radio',
-              'name': 'account-type',
-              'value': 'business',
-            }),
+            _FormElemDefinition(react.input, {'type': 'radio', 'name': 'account-type', 'value': 'business'}),
             unTestedChildFormElemThatShouldNotCauseFailure,
           ]);
         });
 
         test('exact match', () {
-          shouldPass(
-              view.getByTestId(rootElemTestId),
-              hasFormValues({
-                'account-type': 'personal',
-              }));
+          shouldPass(view.getByTestId(rootElemTestId), hasFormValues({'account-type': 'personal'}));
         });
       });
 
@@ -271,78 +237,54 @@ void main() {
           group('and a single option is selected', () {
             test('exact match', () {
               final view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'account-type',
-                  'defaultValue': 'business',
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'personal',
-                  }, 'personal'),
-                  react.option({
-                    'key': 2,
-                    'value': 'business',
-                  }, 'business'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {'name': 'account-type', 'defaultValue': 'business'},
+                  [
+                    react.option({'key': 1, 'value': 'personal'}, 'personal'),
+                    react.option({'key': 2, 'value': 'business'}, 'business'),
+                  ],
+                ),
                 unTestedChildFormElemThatShouldNotCauseFailure,
               ]);
 
-              shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'account-type': 'business',
-                  }));
+              shouldPass(view.getByTestId(rootElemTestId), hasFormValues({'account-type': 'business'}));
             });
 
             test('using a matcher', () {
               final view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'account-type',
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'personal',
-                  }, 'personal'),
-                  react.option({
-                    'key': 2,
-                    'value': 'business',
-                  }, 'business'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {'name': 'account-type'},
+                  [
+                    react.option({'key': 1, 'value': 'personal'}, 'personal'),
+                    react.option({'key': 2, 'value': 'business'}, 'business'),
+                  ],
+                ),
                 unTestedChildFormElemThatShouldNotCauseFailure,
               ]);
 
               shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'account-type': allOf(isNotNull, isNot('business')),
-                  }));
+                view.getByTestId(rootElemTestId),
+                hasFormValues({'account-type': allOf(isNotNull, isNot('business'))}),
+              );
             });
           });
 
           test('and no option is selected', () {
             final view = renderFormWithValues(react.form, [
-              _FormElemDefinition(react.select, {
-                'name': 'account-type',
-              }, [
-                react.option({
-                  'key': 1,
-                  'value': 'personal',
-                  'disabled': true,
-                }, 'personal'),
-                react.option({
-                  'key': 2,
-                  'value': 'business',
-                  'disabled': true,
-                }, 'business'),
-              ]),
+              _FormElemDefinition(
+                react.select,
+                {'name': 'account-type'},
+                [
+                  react.option({'key': 1, 'value': 'personal', 'disabled': true}, 'personal'),
+                  react.option({'key': 2, 'value': 'business', 'disabled': true}, 'business'),
+                ],
+              ),
               unTestedChildFormElemThatShouldNotCauseFailure,
             ]);
 
-            shouldPass(
-                view.getByTestId(rootElemTestId),
-                hasFormValues({
-                  'account-type': isNull,
-                }));
+            shouldPass(view.getByTestId(rootElemTestId), hasFormValues({'account-type': isNull}));
           });
         });
 
@@ -352,44 +294,38 @@ void main() {
 
             setUp(() {
               view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'pizza-toppings',
-                  'multiple': true,
-                  'defaultValue': ['sausage'],
-                  'key': 4,
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'pepperoni',
-                  }, 'pepperoni'),
-                  react.option({
-                    'key': 2,
-                    'value': 'sausage',
-                  }, 'sausage'),
-                  react.option({
-                    'key': 13,
-                    'value': 'pineapple',
-                    'disabled': true,
-                  }, 'pineapple'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {
+                    'name': 'pizza-toppings',
+                    'multiple': true,
+                    'defaultValue': ['sausage'],
+                    'key': 4,
+                  },
+                  [
+                    react.option({'key': 1, 'value': 'pepperoni'}, 'pepperoni'),
+                    react.option({'key': 2, 'value': 'sausage'}, 'sausage'),
+                    react.option({'key': 13, 'value': 'pineapple', 'disabled': true}, 'pineapple'),
+                  ],
+                ),
                 unTestedChildFormElemThatShouldNotCauseFailure,
               ]);
             });
 
             test('exact match', () {
               shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'pizza-toppings': ['sausage'],
-                  }));
+                view.getByTestId(rootElemTestId),
+                hasFormValues({
+                  'pizza-toppings': ['sausage'],
+                }),
+              );
             });
 
             test('using a matcher', () {
               shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'pizza-toppings': allOf(isNotEmpty, isNot('pineapple')),
-                  }));
+                view.getByTestId(rootElemTestId),
+                hasFormValues({'pizza-toppings': allOf(isNotEmpty, isNot('pineapple'))}),
+              );
             });
           });
 
@@ -398,77 +334,58 @@ void main() {
 
             setUp(() {
               view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'pizza-toppings',
-                  'multiple': true,
-                  'defaultValue': ['pepperoni', 'sausage'],
-                  'key': 4,
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'pepperoni',
-                  }, 'pepperoni'),
-                  react.option({
-                    'key': 2,
-                    'value': 'sausage',
-                  }, 'sausage'),
-                  react.option({
-                    'key': 13,
-                    'value': 'pineapple',
-                    'disabled': true,
-                  }, 'pineapple'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {
+                    'name': 'pizza-toppings',
+                    'multiple': true,
+                    'defaultValue': ['pepperoni', 'sausage'],
+                    'key': 4,
+                  },
+                  [
+                    react.option({'key': 1, 'value': 'pepperoni'}, 'pepperoni'),
+                    react.option({'key': 2, 'value': 'sausage'}, 'sausage'),
+                    react.option({'key': 13, 'value': 'pineapple', 'disabled': true}, 'pineapple'),
+                  ],
+                ),
                 unTestedChildFormElemThatShouldNotCauseFailure,
               ]);
             });
 
             test('exact match', () {
               shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'pizza-toppings': ['pepperoni', 'sausage'],
-                  }));
+                view.getByTestId(rootElemTestId),
+                hasFormValues({
+                  'pizza-toppings': ['pepperoni', 'sausage'],
+                }),
+              );
             });
 
             test('using a matcher', () {
               shouldPass(
-                  view.getByTestId(rootElemTestId),
-                  hasFormValues({
-                    'pizza-toppings': unorderedEquals(['sausage', 'pepperoni']),
-                  }));
+                view.getByTestId(rootElemTestId),
+                hasFormValues({
+                  'pizza-toppings': unorderedEquals(['sausage', 'pepperoni']),
+                }),
+              );
             });
           });
 
           test('and no option is selected', () {
             final view = renderFormWithValues(react.form, [
-              _FormElemDefinition(react.select, {
-                'name': 'pizza-toppings',
-                'multiple': true,
-              }, [
-                react.option({
-                  'key': 1,
-                  'value': 'white sauce',
-                  'disabled': true,
-                }, 'white sauce'),
-                react.option({
-                  'key': 2,
-                  'value': 'bbq chicken',
-                  'disabled': true,
-                }, 'bbq chicken'),
-                react.option({
-                  'key': 13,
-                  'value': 'pineapple',
-                  'disabled': true,
-                }, 'pineapple'),
-              ]),
+              _FormElemDefinition(
+                react.select,
+                {'name': 'pizza-toppings', 'multiple': true},
+                [
+                  react.option({'key': 1, 'value': 'white sauce', 'disabled': true}, 'white sauce'),
+                  react.option({'key': 2, 'value': 'bbq chicken', 'disabled': true}, 'bbq chicken'),
+                  react.option({'key': 13, 'value': 'pineapple', 'disabled': true}, 'pineapple'),
+                ],
+              ),
               unTestedChildFormElemThatShouldNotCauseFailure,
             ]);
 
-            shouldPass(
-                view.getByTestId(rootElemTestId),
-                hasFormValues({
-                  'pizza-toppings': isEmpty,
-                }));
+            shouldPass(view.getByTestId(rootElemTestId), hasFormValues({'pizza-toppings': isEmpty}));
           });
         });
       });
@@ -476,8 +393,11 @@ void main() {
 
     group('provides a useful failure message when', () {
       test('the first argument of `expect()` is not a valid HTML Element', () {
-        shouldFail('Not an HTML Element', hasFormValues({'something': 'anything'}),
-            contains('Which: $notAnElementMismatchDescription'));
+        shouldFail(
+          'Not an HTML Element',
+          hasFormValues({'something': 'anything'}),
+          contains('Which: $notAnElementMismatchDescription'),
+        );
       });
 
       group('provided with a valid name/value combination for a', () {
@@ -486,10 +406,14 @@ void main() {
               .encode(expected)
               .replaceAll(',', ', ')
               .replaceAllMapped(
-                  RegExp(r':("*)(\D+)("*)\}'), (match) => ': <${match.group(1)}${match.group(2)}${match.group(3)}>}')
+                RegExp(r':("*)(\D+)("*)\}'),
+                (match) => ': <${match.group(1)}${match.group(2)}${match.group(3)}>}',
+              )
               .replaceAllMapped(RegExp(r':(\d+)'), (match) => ': <<${match.group(1)}>>');
-          final actualFormValuesAsMatcherToStringValue =
-              json.encode(actual).replaceAll(':', ': ').replaceAll(',', ', ');
+          final actualFormValuesAsMatcherToStringValue = json
+              .encode(actual)
+              .replaceAll(':', ': ')
+              .replaceAll(',', ', ');
           return allOf(
             contains(
               'Expected: A form or fieldset with elements matching $expectedFormValuesAsMatcherToStringValue '
@@ -503,11 +427,7 @@ void main() {
 
         test('element which has a name not used as a key in the provided map', () {
           final view = renderFormWithValues(react.form, [
-            _FormElemDefinition(react.input, {
-              'type': 'text',
-              'name': 'firstName',
-              'defaultValue': 'John',
-            }),
+            _FormElemDefinition(react.input, {'type': 'text', 'name': 'firstName', 'defaultValue': 'John'}),
           ]);
 
           shouldFail(
@@ -521,11 +441,7 @@ void main() {
         group('which has a name found in the provided map, but different value(s):', () {
           test('TextInputElement', () {
             final view = renderFormWithValues(react.form, [
-              _FormElemDefinition(react.input, {
-                'type': 'text',
-                'name': 'firstName',
-                'defaultValue': 'John',
-              }),
+              _FormElemDefinition(react.input, {'type': 'text', 'name': 'firstName', 'defaultValue': 'John'}),
             ]);
 
             shouldFail(
@@ -538,29 +454,23 @@ void main() {
 
           test('TextAreaElement', () {
             final view = renderFormWithValues(react.form, [
-              _FormElemDefinition(react.textarea, {
-                'name': 'comments',
-                'defaultValue': 'I have nothing nice to say',
-              }),
+              _FormElemDefinition(react.textarea, {'name': 'comments', 'defaultValue': 'I have nothing nice to say'}),
             ]);
 
             shouldFail(
               view.getByTestId(rootElemTestId),
               hasFormValues({'comments': 'I have something nice to say'}),
               getMatcherForExpectedCustomMatcherMessage(
-                  expected: {'comments': 'I have something nice to say'},
-                  actual: {'comments': 'I have nothing nice to say'}),
+                expected: {'comments': 'I have something nice to say'},
+                actual: {'comments': 'I have nothing nice to say'},
+              ),
               useDoubleQuotes: true,
             );
           });
 
           test('NumberInputElement', () {
             final view = renderFormWithValues(react.form, [
-              _FormElemDefinition(react.input, {
-                'type': 'number',
-                'name': 'age',
-                'defaultValue': 35,
-              }),
+              _FormElemDefinition(react.input, {'type': 'number', 'name': 'age', 'defaultValue': 35}),
             ]);
 
             shouldFail(
@@ -596,7 +506,9 @@ void main() {
                 view.getByTestId(rootElemTestId),
                 hasFormValues({'business-in-front': isFalse}),
                 getMatcherForExpectedCustomMatcherMessage(
-                    expected: {'business-in-front': false}, actual: {'business-in-front': true}),
+                  expected: {'business-in-front': false},
+                  actual: {'business-in-front': true},
+                ),
                 useDoubleQuotes: true,
               );
             });
@@ -621,11 +533,7 @@ void main() {
                   'value': 'black olives',
                   'defaultChecked': true,
                 }),
-                _FormElemDefinition(react.input, {
-                  'type': 'checkbox',
-                  'name': 'pizza-toppings',
-                  'value': 'mushroom',
-                }),
+                _FormElemDefinition(react.input, {'type': 'checkbox', 'name': 'pizza-toppings', 'value': 'mushroom'}),
                 _FormElemDefinition(react.input, {
                   'type': 'checkbox',
                   'name': 'pizza-toppings',
@@ -643,21 +551,14 @@ void main() {
               shouldFail(
                 view.getByTestId(rootElemTestId),
                 hasFormValues({
-                  'pizza-toppings': ['pineapple', 'bbq chicken']
+                  'pizza-toppings': ['pineapple', 'bbq chicken'],
                 }),
                 getMatcherForExpectedCustomMatcherMessage(
                   expected: {
-                    'pizza-toppings': [
-                      'pineapple',
-                      'bbq chicken',
-                    ],
+                    'pizza-toppings': ['pineapple', 'bbq chicken'],
                   },
                   actual: {
-                    'pizza-toppings': [
-                      'pepperoni',
-                      'sausage',
-                      'black olives',
-                    ],
+                    'pizza-toppings': ['pepperoni', 'sausage', 'black olives'],
                   },
                 ),
                 useDoubleQuotes: true,
@@ -673,18 +574,16 @@ void main() {
                 'value': 'personal',
                 'defaultChecked': true,
               }),
-              _FormElemDefinition(react.input, {
-                'type': 'radio',
-                'name': 'account-type',
-                'value': 'business',
-              }),
+              _FormElemDefinition(react.input, {'type': 'radio', 'name': 'account-type', 'value': 'business'}),
             ]);
 
             shouldFail(
               view.getByTestId(rootElemTestId),
               hasFormValues({'account-type': 'business'}),
               getMatcherForExpectedCustomMatcherMessage(
-                  expected: {'account-type': 'business'}, actual: {'account-type': 'personal'}),
+                expected: {'account-type': 'business'},
+                actual: {'account-type': 'personal'},
+              ),
               useDoubleQuotes: true,
             );
           });
@@ -692,70 +591,55 @@ void main() {
           group('SelectElement', () {
             test('when only a single option can be selected', () {
               final view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'account-type',
-                  'defaultValue': 'business',
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'personal',
-                  }, 'personal'),
-                  react.option({
-                    'key': 2,
-                    'value': 'business',
-                  }, 'business'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {'name': 'account-type', 'defaultValue': 'business'},
+                  [
+                    react.option({'key': 1, 'value': 'personal'}, 'personal'),
+                    react.option({'key': 2, 'value': 'business'}, 'business'),
+                  ],
+                ),
               ]);
 
               shouldFail(
                 view.getByTestId(rootElemTestId),
                 hasFormValues({'account-type': 'personal'}),
                 getMatcherForExpectedCustomMatcherMessage(
-                    expected: {'account-type': 'personal'}, actual: {'account-type': 'business'}),
+                  expected: {'account-type': 'personal'},
+                  actual: {'account-type': 'business'},
+                ),
                 useDoubleQuotes: true,
               );
             });
 
             test('when multiple options can be selected', () {
               final view = renderFormWithValues(react.form, [
-                _FormElemDefinition(react.select, {
-                  'name': 'pizza-toppings',
-                  'multiple': true,
-                  'defaultValue': ['pepperoni', 'sausage'],
-                }, [
-                  react.option({
-                    'key': 1,
-                    'value': 'pepperoni',
-                  }, 'pepperoni'),
-                  react.option({
-                    'key': 2,
-                    'value': 'sausage',
-                  }, 'sausage'),
-                  react.option({
-                    'key': 13,
-                    'value': 'pineapple',
-                    'disabled': true,
-                  }, 'pineapple'),
-                ]),
+                _FormElemDefinition(
+                  react.select,
+                  {
+                    'name': 'pizza-toppings',
+                    'multiple': true,
+                    'defaultValue': ['pepperoni', 'sausage'],
+                  },
+                  [
+                    react.option({'key': 1, 'value': 'pepperoni'}, 'pepperoni'),
+                    react.option({'key': 2, 'value': 'sausage'}, 'sausage'),
+                    react.option({'key': 13, 'value': 'pineapple', 'disabled': true}, 'pineapple'),
+                  ],
+                ),
               ]);
 
               shouldFail(
                 view.getByTestId(rootElemTestId),
                 hasFormValues({
-                  'pizza-toppings': ['pineapple', 'pepperoni']
+                  'pizza-toppings': ['pineapple', 'pepperoni'],
                 }),
                 getMatcherForExpectedCustomMatcherMessage(
                   expected: {
-                    'pizza-toppings': [
-                      'pineapple',
-                      'pepperoni',
-                    ],
+                    'pizza-toppings': ['pineapple', 'pepperoni'],
                   },
                   actual: {
-                    'pizza-toppings': [
-                      'pepperoni',
-                      'sausage',
-                    ],
+                    'pizza-toppings': ['pepperoni', 'sausage'],
                   },
                 ),
                 useDoubleQuotes: true,

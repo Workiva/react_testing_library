@@ -118,7 +118,8 @@ class _IsPartiallyChecked extends Matcher {
 
   void setMatchState(dynamic item, Map matchState) {
     matchState['isElement'] = item is Element;
-    matchState['canBePartiallyChecked'] = (item is InputElement && item.getAttribute('type') == 'checkbox') ||
+    matchState['canBePartiallyChecked'] =
+        (item is InputElement && item.getAttribute('type') == 'checkbox') ||
         (item is Element && item.getAttribute('role') == 'checkbox');
   }
 

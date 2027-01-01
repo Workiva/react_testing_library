@@ -114,7 +114,8 @@ class _IsChecked extends Matcher {
 
   void setMatchState(dynamic item, Map matchState) {
     matchState['isElement'] = item is Element;
-    matchState['canBeChecked'] = (item is InputElement && _validTypes.contains(item.getAttribute('type'))) ||
+    matchState['canBeChecked'] =
+        (item is InputElement && _validTypes.contains(item.getAttribute('type'))) ||
         (item is Element && _validRoles.contains(item.getAttribute('role')));
   }
 
