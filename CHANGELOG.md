@@ -2,6 +2,7 @@
 
 ## 3.1.3
 * [#103](https://github.com/Workiva/react_testing_library/pull/103) Upgrade project to Dart 3.13
+* [#104](https://github.com/Workiva/react_testing_library/pull/104) Format with Dart 3.13
 
 ## 3.1.3
 * [#92](https://github.com/Workiva/react_testing_library/pull/92) Update README to use React 18 JS files
